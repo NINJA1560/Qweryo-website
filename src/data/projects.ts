@@ -47,9 +47,9 @@ export const projects: readonly Project[] = [
     url: 'https://www.tokar.co.il',
     category: 'אתר תדמית והנדסה',
     description:
-      'אתר דגל מתקדם לחברת הנדסה ותשתיות, כולל אופטימיזציית ביצועים, ארכיטקטורה מהירה ו-SEO מלא.',
-    screenshotUrl: '',
-    tags: ['ביצועים', 'ארכיטקטורה מהירה', 'SEO מלא'],
+      'אתר דגל מתקדם לחברת הנדסה ותשתיות, כולל ארכיטקטורה מהירה, חוויית משתמש מוקפדת ו-SEO טכני מלא.',
+    screenshotUrl: '/projects/tokar-engineering.webp',
+    tags: ['ארכיטקטורה מהירה', 'חוויית משתמש', 'SEO טכני'],
     accent: 'blue',
     coverStyle: 'engineering',
     qwerControl: false,
@@ -59,24 +59,26 @@ export const projects: readonly Project[] = [
     id: 'tokar-moreshet',
     title: 'טוקר מורשת',
     url: 'https://moreshet.tokar.co.il',
-    category: 'מרכז תוכן וקהילה',
-    description: 'אתר מקביל ומותאם אישית למורשת וקהילה, בנוי במהירות קצה ובממשק נקי ונגיש.',
-    screenshotUrl: '',
-    tags: ['מהירות קצה', 'ממשק נקי', 'נגישות'],
+    category: 'אתר תוכן ומורשת',
+    description:
+      'פלטפורמת תוכן וקהילה מקבילה לחברת תוקאר, בנויה במהירות שיא, היררכיית מידע ברורה והתאמה מלאה למובייל.',
+    screenshotUrl: '/projects/tokar-moreshet.webp',
+    tags: ['מהירות שיא', 'היררכיית מידע', 'מובייל'],
     accent: 'gold',
     coverStyle: 'community',
     qwerControl: false,
     isPlaceholder: false,
   },
 
-  // ── Reserved slot #1 ─────────────────────────────────────────────────────
-  // Screenshot → /public/projects/<file>.webp, then set screenshotUrl: '/projects/<file>.webp',
-  // put the live link in `url`, fill the texts and flip isPlaceholder to false.
+  // ── Reserved slot #1 — "מקום שמור לפרויקט הבא" ─────────────────────────────
+  // 1. Screenshot → /public/projects/<file>.webp
+  // 2. screenshotUrl: '/projects/<file>.webp'   url: 'https://…'
+  // 3. Fill title / category / description / tags and flip isPlaceholder to false.
   {
     id: 'reserved-slot-1',
-    title: 'פרויקט בפיתוח',
+    title: 'מקום שמור לפרויקט הבא',
     url: '',
-    category: 'מקום שמור לעבודה הבאה',
+    category: 'בקרוב',
     description: '',
     screenshotUrl: '',
     tags: [],
@@ -86,13 +88,13 @@ export const projects: readonly Project[] = [
     isPlaceholder: true,
   },
 
-  // ── Reserved slot #2 ─────────────────────────────────────────────────────
-  // Same as slot #1: /public/projects/<file>.webp + live URL, then isPlaceholder: false.
+  // ── Reserved slot #2 — "מקום שמור לפרויקט הבא" ─────────────────────────────
+  // Same steps as slot #1: screenshot in /public/projects/, set screenshotUrl + url, isPlaceholder: false.
   {
     id: 'reserved-slot-2',
-    title: 'פרויקט בפיתוח',
+    title: 'מקום שמור לפרויקט הבא',
     url: '',
-    category: 'מקום שמור לעבודה הבאה',
+    category: 'בקרוב',
     description: '',
     screenshotUrl: '',
     tags: [],

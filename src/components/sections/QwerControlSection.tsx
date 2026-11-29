@@ -68,13 +68,13 @@ export function QwerControlSection() {
               </span>
               <p className="flex-1 text-[1.08rem] font-medium leading-relaxed text-white/90 md:text-lg">
                 <strong className="font-semibold text-white">
-                  כל לקוח שבונה אתר מעל {qwerControlThreshold} מקבל את אפליקציית{' '}
+                  כל לקוח שבונה אתר או פתרון תוכנה מעל {qwerControlThreshold} מקבל את אפליקציית{' '}
                   <span lang="en" className="whitespace-nowrap font-brand">
                     {brand.productName}
                   </span>{' '}
                   למחשב ולטלפון
                 </strong>{' '}
-                — מותאמת אישית לניהול החנות, הבלוג או האתר שלו.
+                — מותאמת אישית לניהול החנות, הבלוג, האתר או המערכת שלו.
               </p>
               <QwerControlBadge note="כלול" className="shrink-0" />
             </div>

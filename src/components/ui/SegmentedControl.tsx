@@ -16,7 +16,7 @@ export interface SegmentedControlProps<T extends string> {
   /** Unique shared-layout id for the sliding pill. */
   layoutId: string;
   ariaLabel: string;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   className?: string;
 }
@@ -52,7 +52,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               'relative flex items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap transition-colors duration-300',
-              size === 'sm' ? 'h-8 px-3 text-[13px]' : 'h-10 px-4 text-[14px]',
+              size === 'sm' ? 'h-8 px-3 text-[13px]' : size === 'lg' ? 'h-12 px-6 text-[15.5px]' : 'h-10 px-4 text-[14px]',
               fullWidth && 'flex-1',
               active ? 'text-white' : 'text-white/55 hover:text-white/85',
             )}

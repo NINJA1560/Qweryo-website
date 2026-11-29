@@ -153,7 +153,7 @@ export function ProjectCover({ project, className }: { project: Project; classNa
             loading="lazy"
             decoding="async"
             onError={() => setImageFailed(true)}
-            className="size-full object-cover object-top"
+            className="size-full object-cover object-right-top"
           />
         ) : project.coverStyle === 'engineering' ? (
           <EngineeringMock project={project} />

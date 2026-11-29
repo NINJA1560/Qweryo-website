@@ -1,113 +1,120 @@
-# QWERYO (קווריו) — Flagship Agency Website
+# QWERYO (קווריו) — Flagship Website
 
 > **"תחשוב קדימה, תחשוב קווריו."**
 
-Israeli web-engineering & advanced UI/UX studio founded by **Avraham Rokni (אברהם רוקני)**,
-Founder & Lead Developer. This repo is the flagship marketing site, deployed to Vercel straight from
-GitHub (often edited from a tablet).
+## Brand identity
 
+- **QWERYO (קווריו)** — founded by **אברהם רוקני (Avraham Rokni)**, Founder & Lead Developer.
+- **Business scope: strictly Web Development & Software Solutions (בניית אתרים ופתרונות תוכנה).**
+  Never present QWERYO as a graphic-design / print studio and never mention its retired graphics
+  sub-brand anywhere — code, copy, metadata or assets.
 - **Production:** https://qweryo.vercel.app (Vercel project `qweryo`, auto-deploys on every push to the
-  production branch; other branches get preview deployments).
-- Absolute URLs in `index.html` (canonical, Open Graph, JSON-LD) point at the production domain — update
-  them if a custom domain is added.
+  production branch; other branches get preview deployments). Absolute URLs in `index.html` (canonical,
+  Open Graph, JSON-LD) point at the production domain — update them if a custom domain is added.
 
-## Positioning (drives all copy)
+## Core positioning (drives all copy)
 
-- **Mission:** the most advanced web development and UI/UX design in Israel at **fair, accessible prices**,
-  well below traditional overpriced studios — no inflated overhead, no middlemen.
-- **Signature offer:** every website from **10,000 ₪** includes **QWER Control** — a custom management app
-  for **desktop and mobile** to run the client's store, blog or business site.
+- The highest-craft engineering and custom UI/UX in Israel, at **fair, accessible prices** — no inflated
+  agency overhead, no middlemen.
+- **Tailored 100% to each client's requested style.** Clients get whatever aesthetic they want —
+  transparent glass, opaque / solid modern UI, minimalist, or complex and highly animated.
+  **Never force "Liquid Glass" in marketing copy**: Liquid Glass is only the CSS/UI identity of QWERYO's
+  own site, not a limitation on what we build for clients.
 
-## Design system — always load the skill first
+## Flagship rule — QWER Control (10,000 ₪+)
 
-Every UI change follows **`.claude/skills/qweryo-liquid-cinema/SKILL.md`** (Liquid Glass, Framer Motion
-springs, Lenis, icon roles, RTL rules, 60fps mobile GPU guardrails) — **in its Spatial OLED Dark variant**,
-which overrides the skill's pearl canvas:
+**Websites and software projects priced at 10,000 ₪ and above include custom access to QWER Control** —
+a dedicated management app for **desktop and mobile** (store, blog, website or system management).
+
+- The threshold lives in `brand.qwerControlMinPrice` (10000); format it with `qwerControlThreshold` /
+  `formatILS` from `src/lib/format.ts`. Never type "10,000 ₪" by hand.
+- Any copy that presents QWER Control as included must tie it to the 10,000 ₪+ threshold (pricing plans
+  from 10,000 ₪ include it; plans below do not).
+- Inside Hebrew sentences use `productNameNoBreak` (or `whitespace-nowrap`) so "QWER Control" never breaks.
+
+## Build check — always, before finishing
+
+```bash
+npx tsc --noEmit   # strict typecheck, zero errors / unused variables
+npm run build      # tsc + tsc (vite config) + vite build → dist/
+```
+
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npx tsc --noEmit` and `npm run build` on every push and PR.
+Install with `npm ci` only (the lockfile is the source of truth); `npm run dev` for local work.
+
+## Skills
+
+- **`.claude/skills/qweryo-design-arsenal/SKILL.md`** — the registered React/TypeScript arsenal, RTL Hebrew
+  standards and 60fps GPU guardrails. Use for every website / software UI (QWERYO's or a client's).
+- **`.claude/skills/qweryo-liquid-cinema/SKILL.md`** — QWERYO's own Liquid Glass visual identity, used here
+  in its **Spatial OLED Dark** variant:
 
 | Material | Value |
 | --- | --- |
 | Canvas | OLED obsidian `#05070B` (`bg-obsidian`), raised panels `#0A0E15` (`obsidian-raised`) |
 | Glass surface | `bg-white/[0.06]` + `backdrop-blur-2xl backdrop-saturate-[180%]` (`.liquid-blur`) |
-| Rim | `1px` diagonal specular rim, `border-white/15` |
-| Shadow | `inset 0 1px 1px rgba(255,255,255,0.28), 0 24px 48px -16px rgba(0,0,0,0.65)` |
-| Caustics | brand-colour glows at 10–16% opacity behind key surfaces (wrap glow boxes in `.glow-fade`) |
+| Rim / shadow | `1px` diagonal specular rim `border-white/15`; `inset 0 1px 1px rgba(255,255,255,0.28), 0 24px 48px -16px rgba(0,0,0,0.65)` |
+| Caustics | brand-colour glows at 10–16% behind key surfaces (wrap glow boxes in `.glow-fade`) — **never around the founder portrait** |
 
-All of it lives in `src/index.css` (`.liquid-surface`, `.liquid-blur`, `.liquid-sheen`, `.glass-lite`,
-`.liquid-rim-brand`, `.glow-fade`) and `src/components/ui/LiquidGlass.tsx`.
+All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx`.
 
 ## Brand constants (source of truth: `src/config/brand.ts`)
 
 | Token | Value |
 | --- | --- |
-| Hebrew / English name | קווריו / QWERYO |
-| Slogan | תחשוב קדימה, תחשוב קווריו. |
+| Names | קווריו / QWERYO · slogan "תחשוב קדימה, תחשוב קווריו." |
 | Founder | אברהם רוקני · Avraham Rokni — מייסד ומפתח ראשי / Founder & Lead Developer |
 | Cerulean Blue | `#2B88D8` (`brand-blue`; small text on dark: `brand-blue-soft` `#6CB2F0`) |
 | Solar Gold | `#F2CA38` (`brand-gold`) |
 | Emerald Green | `#5AC15A` (`brand-green`) |
 
-Never hard-code these strings or colours in components — import from `brand.ts` or use the Tailwind tokens.
-Text on the dark canvas: `text-white`, secondary `text-white/60`, never below `text-white/50` for real text.
-
-## Business rule — QWER Control (10,000 ₪+)
-
-**Every client whose website project is 10,000 ₪ or more receives the QWER Control app for desktop and
-phone, customized to manage their store, blog or website.**
-
-- The threshold lives in `brand.qwerControlMinPrice` (10000); format it with `qwerControlThreshold` from
-  `src/lib/format.ts`. Never type "10,000 ₪" by hand.
-- Any copy that presents QWER Control as included must tie it to the 10,000 ₪+ threshold.
-- Inside Hebrew sentences use `productNameNoBreak` (or `whitespace-nowrap`) so "QWER Control" never breaks.
-
-## Commands
-
-```bash
-npm ci            # install (lockfile is the source of truth)
-npm run dev       # local dev server
-npx tsc --noEmit  # strict typecheck (CI runs this)
-npm run build     # tsc + tsc (vite config) + vite build → dist/
-```
-
-`npm run build` must pass with zero TypeScript errors and zero unused variables before every commit.
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `npx tsc --noEmit` and `npm run build` on every push and PR.
+Never hard-code these strings or colours in components. Text on the dark canvas: `text-white`, secondary
+`text-white/60`, never below `text-white/50` for real text.
 
 ## Stack
 
 Vite 8 · React 18.3 · TypeScript 5.9 (strict) · Tailwind CSS 4 (CSS-first tokens in `src/index.css`) ·
 framer-motion · lenis · Phosphor / Lucide / Tabler icons · @number-flow/react · sonner ·
-react-wrap-balancer · clsx + tailwind-merge (`cn()`). No 3D runtime — depth comes from CSS perspective,
-scroll-linked transforms and glass.
+react-wrap-balancer · clsx + tailwind-merge (`cn()`). No 3D runtime is installed on this site; the arsenal
+skill documents the React-18-compatible versions if one is ever added.
 
-## Page structure (numbered section tags)
+## Page structure
 
-| # | Section (id) | Component |
+| # | Section (id) | Files |
 | --- | --- | --- |
-| — | Floating navbar | `components/layout/SiteHeader.tsx` (links in `navigation.ts`) |
-| — | Hero + interactive glass browser showcase (`top`) | `sections/Hero.tsx`, `showcase/BrowserShowcase.tsx` |
+| — | Floating navbar | `components/layout/SiteHeader.tsx`, `navigation.ts` |
+| — | Hero + interactive browser showcase (`top`) | `sections/Hero.tsx`, `showcase/*` |
 | 01 | היתרון שלנו (`advantage`) | `sections/AdvantageSection.tsx` |
 | 02 | QWER Control simulator (`control`) | `sections/QwerControlSection.tsx`, `simulator/*` |
 | 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/*`, `data/projects.ts` |
-| 04 | מי עומד מאחורי קווריו (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
-| 05 | Tiers + inquiry (`pricing`, `contact`) | `sections/PricingSection.tsx`, `pricing/*`, `data/tiers.ts` |
+| 04 | מי עומד מאחורי קווריו? (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
+| 05 | Pricing & gifts + inquiry (`pricing`, `contact`) | `sections/PricingSection.tsx`, `pricing/*`, `data/pricing.ts` |
 
-## Portfolio (tablet-friendly)
+## Pricing & gifts (`src/data/pricing.ts`)
 
-`src/data/projects.ts` holds every card. Real projects only — currently **תוקאר הנדסה** and **טוקר מורשת** —
-plus reserved slots (`isPlaceholder: true`) rendered as frosted "פרויקט בפיתוח" frames.
+Two modes behind a `layoutId` switch — **בניית אתרים** (Start, Business, Pro & Store, Enterprise) and
+**פתרונות תוכנה** (Automate & Tools, Custom App / SaaS, AI & Enterprise). Each plan has a typed price
+(`range` or `from`), "מתאים ל" items, a gifts list and an optional tag. The website "איזה אתר אתה צריך?"
+pills map to plans through `websiteNeeds`. "בחר מסלול זה" scrolls to `#contact` and pre-fills the plan in
+the inquiry form. Edit prices and texts only in `pricing.ts`.
 
-1. Upload a screenshot to `public/projects/` (e.g. `public/projects/my-site.webp`).
+## Portfolio (tablet-friendly, `src/data/projects.ts`)
+
+Real projects only — **תוקאר הנדסה** and **טוקר מורשת** — plus reserved slots (`isPlaceholder: true`)
+rendered as frosted "מקום שמור לפרויקט הבא" cards.
+
+1. Upload a screenshot to `public/projects/` (WebP preferred, e.g. `public/projects/my-site.webp`).
 2. Turn a reserved slot into a live project: `isPlaceholder: false`, fill `title`, `url`, `category`,
    `description`, `tags`, and set `screenshotUrl: '/projects/my-site.webp'`.
-3. Commit → CI → Vercel redeploys. Empty `screenshotUrl` renders a generated cover (never a broken image).
+3. Commit → CI → Vercel redeploys. An empty `screenshotUrl` renders a generated cover (never a broken image).
 
 ## Founder portrait
 
-- `public/images/founder.webp` (primary) + `public/images/founder.png` (fallback): a transparent cut-out
-  keyed from the original magenta-backdrop photo, so it melts into the OLED canvas; the base is feathered
-  with `.founder-feather`.
-- To replace it, upload new transparent files with the same names and update `portraitWidth`,
-  `portraitHeight` and `logoFocus` (the hovering logo position in %, which anchors its glow) in `brand.ts`.
-- If the files are missing, `FounderPortrait` shows a branded fallback instead of a broken image.
+- `public/images/founder.webp` (primary) + `founder.png` (fallback): a transparent cut-out of Avraham, keyed
+  from the original studio photo; edges feathered with `.founder-feather` (radial + base fade).
+- **Founder's request: just him — no glow, lights or scenery around his figure or the QWERYO logo.**
+- To replace it, upload new transparent files with the same names and update `portraitWidth` /
+  `portraitHeight` in `brand.ts`. If the files are missing, a plain branded fallback renders.
 - Never use stock or AI-generated imagery; all other visuals are inline SVG / React.
 
 ## Contact form
@@ -119,11 +126,10 @@ relying on it for real leads.
 ## Engineering guardrails
 
 - **RTL first**: `<html lang="he" dir="rtl">`; logical utilities (`ms-* me-* ps-* pe-* start-* end-*`). Wrap
-  Latin product names and numbers in `dir="ltr"` spans; prices/metrics use `tabular-nums`
-  (`AnimatedNumber` / `AnimatedPrice` already do).
+  Latin names, URLs and numbers in `dir="ltr"` spans; prices/metrics use `tabular-nums`.
 - **GPU budget**: only top-level surfaces get `.liquid-blur`; anything nested inside a blurred surface uses
   `.glass-lite` or `LiquidSurface blur={false}`. Never nest backdrop blurs. Animate transform/opacity only.
 - **Zero external assets**: logos are inline SVG (`QweryoLogo.tsx`); `brand.assets.logoSrc` can point to an
   override in `public/brand/` and falls back to the SVG if the file is missing.
-- Respect `prefers-reduced-motion` (MotionConfig `reducedMotion="user"`, Lenis smoothing off, no autoplay
-  in the hero showcase, no scroll tilt).
+- Respect `prefers-reduced-motion` (MotionConfig `reducedMotion="user"`, Lenis smoothing off, no autoplay,
+  no scroll tilt).

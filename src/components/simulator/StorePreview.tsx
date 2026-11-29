@@ -10,7 +10,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AnimatedNumber, AnimatedPrice } from '@/components/ui/AnimatedNumber';
 import { cn } from '@/lib/cn';
 import { spring } from '@/lib/motion';
-import { Flash } from './Flash';
+import { Flash } from '@/components/ui/Flash';
 import { LampArt } from './LampArt';
 import { demoStore, salePriceOf, SALE_RATE } from './simulatorData';
 import type { SimulatorState } from './useSimulator';

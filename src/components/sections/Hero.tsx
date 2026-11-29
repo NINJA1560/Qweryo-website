@@ -57,8 +57,8 @@ export function Hero() {
           className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl"
         >
           <Balancer>
-            הנדסת אתרים בהתאמה אישית, מהירים במיוחד ובחוויית UI/UX ברמה עולמית — בלי התמחור המנופח של
-            משרדים מסורתיים.
+            בניית אתרים ופתרונות תוכנה בהתאמה מלאה לחזון שלך — מהירים במיוחד, בחוויית UI/UX ברמה עולמית
+            ובלי התמחור המנופח של משרדים מסורתיים.
           </Balancer>
         </motion.p>
 

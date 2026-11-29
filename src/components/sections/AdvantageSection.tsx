@@ -1,10 +1,11 @@
-import { DiamondIcon, DropIcon, LightningIcon, SparkleIcon } from '@phosphor-icons/react';
+import { DiamondIcon, LightningIcon, PaletteIcon, SparkleIcon } from '@phosphor-icons/react';
 import { motion, useInView } from 'framer-motion';
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { LiquidCard } from '@/components/ui/LiquidGlass';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { cn } from '@/lib/cn';
 import { spring } from '@/lib/motion';
 
@@ -72,32 +73,99 @@ function AdvantageCard({
 
 /* ---------------- Visuals ---------------- */
 
-function GlassLayersVisual() {
-  const panes = [
-    { tone: 'from-brand-blue/40 to-brand-blue/5', rotate: -8, x: '-16%', y: 12, z: 1 },
-    { tone: 'from-brand-gold/35 to-brand-gold/5', rotate: 2, x: '0%', y: 0, z: 2 },
-    { tone: 'from-brand-green/35 to-brand-green/5', rotate: 10, x: '16%', y: 16, z: 3 },
-  ];
+type StyleKey = 'solid' | 'glass' | 'minimal';
+
+const styleOptions = [
+  { value: 'solid', label: 'אטום ומודרני' },
+  { value: 'glass', label: 'זכוכית שקופה' },
+  { value: 'minimal', label: 'מינימליסטי' },
+] as const;
+
+const cardLooks: Record<StyleKey, { backgroundColor: string; borderColor: string; borderRadius: number; boxShadow: string }> = {
+  solid: {
+    backgroundColor: 'rgb(22 28 40 / 1)',
+    borderColor: 'rgb(255 255 255 / 0.04)',
+    borderRadius: 16,
+    boxShadow: '0 22px 40px -22px rgb(0 0 0 / 0.9)',
+  },
+  glass: {
+    backgroundColor: 'rgb(255 255 255 / 0.08)',
+    borderColor: 'rgb(255 255 255 / 0.22)',
+    borderRadius: 26,
+    boxShadow: 'inset 0 1px 1px rgb(255 255 255 / 0.3), 0 22px 40px -22px rgb(0 0 0 / 0.75)',
+  },
+  minimal: {
+    backgroundColor: 'rgb(255 255 255 / 0)',
+    borderColor: 'rgb(255 255 255 / 0.16)',
+    borderRadius: 4,
+    boxShadow: '0 0 0 0 rgb(0 0 0 / 0)',
+  },
+};
+
+const ctaLooks: Record<StyleKey, string> = {
+  solid: 'rounded-lg bg-brand-blue text-white',
+  glass: 'rounded-full border border-white/25 bg-white/15 text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.35)]',
+  minimal: 'rounded-none border-b border-white/70 px-0 text-white',
+};
+
+const secondaryLooks: Record<StyleKey, string> = {
+  solid: 'rounded-lg bg-white/[0.08] text-white/80',
+  glass: 'rounded-full text-white/75',
+  minimal: 'rounded-none px-0 text-white/55',
+};
+
+/** One component, three aesthetics — whatever the client asks for. */
+function StyleVarietyVisual() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: '-10%' });
+  const [style, setStyle] = useState<StyleKey>('solid');
+  const [autoplay, setAutoplay] = useState(true);
+
+  useEffect(() => {
+    if (!autoplay || !inView) return;
+    const timer = window.setInterval(() => {
+      setStyle((current) => {
+        const index = styleOptions.findIndex((option) => option.value === current);
+        return styleOptions[(index + 1) % styleOptions.length].value;
+      });
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [autoplay, inView]);
+
   return (
-    <div aria-hidden className="relative flex h-48 items-center justify-center">
-      {panes.map((pane, index) => (
+    <div ref={ref} className="flex flex-col items-center gap-5">
+      <SegmentedControl<StyleKey>
+        options={styleOptions}
+        value={style}
+        onChange={(value) => {
+          setStyle(value);
+          setAutoplay(false);
+        }}
+        layoutId="style-variety-pill"
+        ariaLabel="סגנון עיצוב לדוגמה"
+        size="sm"
+      />
+      <div aria-hidden className="relative flex h-44 w-full max-w-md items-center justify-center">
+        <div className="absolute inset-x-[12%] inset-y-2 bg-[radial-gradient(circle_at_25%_35%,rgb(43_136_216/0.55),transparent_45%),radial-gradient(circle_at_75%_40%,rgb(242_202_56/0.45),transparent_45%),radial-gradient(circle_at_50%_85%,rgb(90_193_90/0.45),transparent_50%)]" />
         <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 30, rotate: 0 }}
-          whileInView={{ opacity: 1, y: pane.y, rotate: pane.rotate }}
-          viewport={{ once: true, margin: '-10%' }}
-          transition={{ ...spring, delay: 0.15 + index * 0.1 }}
-          style={{ zIndex: pane.z, insetInlineStart: `calc(50% - 5.75rem + ${pane.x})` }}
-          className={cn(
-            'absolute top-6 h-36 w-46 rounded-[24px] border border-white/20 bg-linear-to-br shadow-[inset_0_1px_1px_rgb(255_255_255/0.35),0_24px_44px_-20px_rgb(0_0_0/0.9)]',
-            pane.tone,
-          )}
+          initial={false}
+          animate={cardLooks[style]}
+          transition={spring}
+          className="relative w-[78%] border p-5"
         >
-          <div className="m-4 h-2 w-14 rounded-full bg-white/70" />
-          <div className="mx-4 h-2 w-24 rounded-full bg-white/40" />
-          <div className="mx-4 mt-2 h-2 w-20 rounded-full bg-white/30" />
+          <div className="flex items-center gap-2">
+            <span className="size-5 rounded-full bg-linear-to-br from-brand-blue to-brand-green" />
+            <span className="h-2 w-16 rounded-full bg-white/60" />
+          </div>
+          <p className="mt-4 font-display text-[1.15rem] font-semibold text-white">האתר של העסק שלך</p>
+          <span className="mt-2 block h-1.5 w-4/5 rounded-full bg-white/25" />
+          <span className="mt-1.5 block h-1.5 w-3/5 rounded-full bg-white/20" />
+          <div className="mt-4 flex items-center gap-2 text-[12px] font-semibold">
+            <span className={cn('px-3.5 py-1.5 transition-all duration-500', ctaLooks[style])}>להתחיל</span>
+            <span className={cn('px-3 py-1.5 transition-all duration-500', secondaryLooks[style])}>עוד פרטים</span>
+          </div>
         </motion.div>
-      ))}
+      </div>
     </div>
   );
 }
@@ -226,17 +294,17 @@ export function AdvantageSection() {
           eyebrow="היתרון שלנו"
           titleId="advantage-title"
           title="הרמה הגבוהה ביותר. בלי המחיר המנופח."
-          description="שילבנו הנדסה ועיצוב ברמה עולמית עם תמחור הוגן ושקוף — כדי שכל עסק בישראל יוכל ליהנות מאתר פרימיום אמיתי."
+          description="שילבנו הנדסה ועיצוב ברמה עולמית עם תמחור הוגן ושקוף — כדי שכל עסק בישראל יוכל ליהנות מאתר או ממערכת תוכנה ברמה הגבוהה ביותר."
         />
 
         <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2 lg:grid-cols-12">
           <AdvantageCard
             className="md:col-span-2 lg:col-span-7"
             accent="blue"
-            icon={<DropIcon weight="duotone" className="size-7" />}
-            title="עיצוב Liquid Glass מותאם מאפס"
-            description="אפס תבניות גנריות. כל מסך נבנה במיוחד עבור המותג שלך — שכבות זכוכית אופטיות, עומק טקטילי ומיקרו־אינטראקציות שמשדרות סמכות ויוקרה."
-            visual={<GlassLayersVisual />}
+            icon={<PaletteIcon weight="duotone" className="size-7" />}
+            title="עיצוב ופיתוח בהתאמה מלאה לחזון שלך"
+            description="אפס תבניות מוכנות. כל אתר ותוכנה נבנים מאפס בדיוק לפי הסגנון והצרכים של העסק שלך — מממשק מודרני ונקי עם אלמנטים אטומים ועד עיצובים מורכבים ומתקדמים."
+            visual={<StyleVarietyVisual />}
           />
           <AdvantageCard
             className="md:col-span-2 lg:col-span-5"

@@ -48,8 +48,6 @@ export interface FounderConfig {
   portraitWebp: string;
   portraitWidth: number;
   portraitHeight: number;
-  /** Hovering 3D logo position inside the portrait, in % — anchors its glow. */
-  logoFocus: { x: number; y: number };
 }
 
 export interface BrandConfig {
@@ -71,7 +69,7 @@ export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
   brandNameEn: 'QWERYO',
   slogan: 'תחשוב קדימה, תחשוב קווריו.',
-  mission: 'פיתוח אתרים ועיצוב UI/UX ברמה הגבוהה בישראל — במחיר הוגן ונגיש, בלי תקורות מנופחות.',
+  mission: 'בניית אתרים ופתרונות תוכנה ברמה הגבוהה בישראל — בהתאמה מלאה ללקוח, במחיר הוגן ונגיש.',
   colors: { blue: '#2B88D8', gold: '#F2CA38', green: '#5AC15A' },
   qwerControlMinPrice: 10000,
   productName: 'QWER Control',
@@ -84,7 +82,6 @@ export const brand: BrandConfig = {
     portraitWebp: '/images/founder.webp',
     portraitWidth: 1110,
     portraitHeight: 1147,
-    logoFocus: { x: 17.5, y: 35 },
   },
   contact: { email: '', whatsapp: '' },
   assets: {},

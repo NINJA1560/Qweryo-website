@@ -19,6 +19,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-14 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex flex-col items-center gap-3 lg:items-start">
           <QweryoLogo size={32} />
+          <p className="text-[14px] text-white/55">בניית אתרים ופתרונות תוכנה</p>
           <p className="text-[15px] font-medium text-white/60">{brand.slogan}</p>
           <p className="text-[13px] text-white/45">
             נוסדה על ידי {brand.founder.nameHe} · {brand.founder.roleHe}
