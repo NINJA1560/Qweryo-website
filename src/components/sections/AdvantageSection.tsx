@@ -1,73 +1,27 @@
-import { PaletteIcon, PiggyBankIcon, SlidersHorizontalIcon, SparkleIcon } from '@phosphor-icons/react';
-import { IconRosetteDiscount } from '@tabler/icons-react';
-import { motion, useInView } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatedPrice } from '@/components/ui/AnimatedNumber';
-import { LiquidCard } from '@/components/ui/LiquidGlass';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { HandNote } from '@/components/ui/HandDrawn';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { Switch } from '@/components/ui/Switch';
-import { brand } from '@/config/brand';
 import { cn } from '@/lib/cn';
 import { productNameNoBreak, qwerControlThreshold } from '@/lib/format';
 import { spring } from '@/lib/motion';
 
-type Accent = 'blue' | 'gold' | 'green';
-
-const badgeTone: Record<Accent, string> = {
-  blue: 'bg-brand-blue/15 text-brand-blue-soft',
-  gold: 'bg-brand-gold/15 text-brand-gold',
-  green: 'bg-brand-green/15 text-brand-green',
-};
-
-interface AdvantageCardProps {
-  accent: Accent;
-  icon: ReactNode;
-  title: string;
-  description: string;
-  visual: ReactNode;
-  className?: string;
-  layout?: 'stacked' | 'split';
-  delay?: number;
-}
-
-function AdvantageCard({
-  accent,
-  icon,
-  title,
-  description,
-  visual,
-  className,
-  layout = 'stacked',
-  delay = 0,
-}: AdvantageCardProps) {
-  return (
-    <Reveal delay={delay} className={cn('relative h-full', className)}>
-      <LiquidCard
-        className={cn('flex h-full flex-col gap-9', layout === 'split' && 'lg:flex-row lg:items-center lg:gap-14')}
-      >
-        <div className={cn('flex flex-col', layout === 'split' && 'lg:flex-1')}>
-          <span
-            className={cn(
-              'grid size-14 place-items-center rounded-2xl shadow-[inset_0_1px_1px_rgb(255_255_255/0.2),0_0_0_1px_rgb(255_255_255/0.08)]',
-              badgeTone[accent],
-            )}
-          >
-            {icon}
-          </span>
-          <h3 className="mt-6 font-display text-[1.5rem] font-semibold leading-snug tracking-[-0.015em] text-balance text-white md:text-[1.65rem]">
-            {title}
-          </h3>
-          <p className="mt-3 text-[1.05rem] leading-relaxed text-white/60">{description}</p>
-        </div>
-        <div className={cn('mt-auto', layout === 'split' && 'lg:mt-0 lg:flex-1')}>{visual}</div>
-      </LiquidCard>
-    </Reveal>
-  );
-}
-
-/* ---------------- Visuals ---------------- */
+const reasons = [
+  {
+    title: 'עיצוב שנבנה מאפס לטעם שלך',
+    text: 'לא תבנית שראית בעוד 50 אתרים. רוצים ממשק נקי עם כפתורים אטומים? רוצים עיצוב זכוכית מודרני? בונים בדיוק מה שמתאים לעסק שלכם.',
+  },
+  {
+    title: 'משלמים על פיתוח, לא על מתווכים',
+    text: 'בסוכנויות גדולות חלק גדול מהכסף הולך על אנשי מכירות ושכירות. אצלי אתם עובדים ישירות מול מי שבונה את המוצר, ומקבלים מחיר הוגן בהרבה.',
+  },
+  {
+    title: 'שליטה מלאה בידיים שלכם',
+    text: `לא צריך לרדוף אחרי מתכנת ולשלם על כל שינוי קטן. בפרויקטים מעל ${qwerControlThreshold} מקבלים את אפליקציית ${productNameNoBreak} למחשב ולטלפון לניהול שוטף.`,
+  },
+] as const;
 
 type StyleKey = 'solid' | 'glass' | 'minimal';
 
@@ -112,31 +66,14 @@ const secondaryLooks: Record<StyleKey, string> = {
 
 /** One component, three aesthetics — whatever the client asks for. */
 function StyleVarietyVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: '-10%' });
   const [style, setStyle] = useState<StyleKey>('solid');
-  const [autoplay, setAutoplay] = useState(true);
-
-  useEffect(() => {
-    if (!autoplay || !inView) return;
-    const timer = window.setInterval(() => {
-      setStyle((current) => {
-        const index = styleOptions.findIndex((option) => option.value === current);
-        return styleOptions[(index + 1) % styleOptions.length].value;
-      });
-    }, 2600);
-    return () => window.clearInterval(timer);
-  }, [autoplay, inView]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-5">
+    <div className="flex flex-col items-center gap-5">
       <SegmentedControl<StyleKey>
         options={styleOptions}
         value={style}
-        onChange={(value) => {
-          setStyle(value);
-          setAutoplay(false);
-        }}
+        onChange={setStyle}
         layoutId="style-variety-pill"
         ariaLabel="סגנון עיצוב לדוגמה"
         size="sm"
@@ -166,123 +103,6 @@ function StyleVarietyVisual() {
   );
 }
 
-function FairPriceVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-10%' });
-  const core = [
-    { label: 'עיצוב', className: 'bg-brand-blue/80' },
-    { label: 'פיתוח', className: 'bg-brand-green/80' },
-  ];
-  const overhead = [{ label: 'מכירות' }, { label: 'שכירות' }];
-
-  return (
-    <div ref={ref} className="glass-lite rounded-2xl p-5" aria-label="השוואה: משרד מסורתי מול QWERYO">
-      <div className="space-y-5">
-        <div>
-          <p className="mb-2 text-[13px] font-medium text-white/55">משרד מסורתי</p>
-          <div className="flex h-9 gap-1 overflow-hidden rounded-xl" dir="rtl">
-            {core.map((segment) => (
-              <motion.span
-                key={segment.label}
-                initial={{ flexGrow: 0.001 }}
-                animate={inView ? { flexGrow: 1 } : undefined}
-                transition={{ ...spring, delay: 0.1 }}
-                className="grid place-items-center rounded-lg bg-white/[0.12] text-[11.5px] font-medium text-white/60"
-              >
-                {segment.label}
-              </motion.span>
-            ))}
-            {overhead.map((segment, index) => (
-              <motion.span
-                key={segment.label}
-                initial={{ flexGrow: 0.001 }}
-                animate={inView ? { flexGrow: 1 } : undefined}
-                transition={{ ...spring, delay: 0.25 + index * 0.1 }}
-                className="grid place-items-center rounded-lg bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.08)_0_6px,rgb(255_255_255/0.02)_6px_12px)] text-[11.5px] font-medium text-white/45"
-              >
-                {segment.label}
-              </motion.span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p lang="en" className="mb-2 font-brand text-[13px] font-bold text-white">
-            QWERYO
-          </p>
-          <div className="flex h-9 gap-1" dir="rtl">
-            {core.map((segment, index) => (
-              <motion.span
-                key={segment.label}
-                initial={{ width: '0%' }}
-                animate={inView ? { width: '25%' } : undefined}
-                transition={{ ...spring, delay: 0.45 + index * 0.1 }}
-                className={cn('grid place-items-center overflow-hidden rounded-lg text-[11.5px] font-semibold text-white', segment.className)}
-              >
-                {segment.label}
-              </motion.span>
-            ))}
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : undefined}
-              transition={{ delay: 0.8 }}
-              className="flex items-center ps-2 text-[12.5px] font-semibold text-brand-gold"
-            >
-              אותה רמה. בלי התוספות.
-            </motion.span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ControlSyncVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: '-10%' });
-  const [sale, setSale] = useState(false);
-  const base = 349;
-  const price = sale ? Math.round(base * 0.8) : base;
-
-  useEffect(() => {
-    if (!inView) return;
-    const timer = window.setInterval(() => setSale((value) => !value), 2800);
-    return () => window.clearInterval(timer);
-  }, [inView]);
-
-  return (
-    <div ref={ref} className="@container" aria-label="הדגמה: שינוי באפליקציה מופיע מיד באתר">
-      <div className="grid gap-3 @md:grid-cols-2">
-        <div className="glass-lite rounded-2xl p-4">
-          <p lang="en" className="font-brand text-[12px] font-bold tracking-[-0.01em] text-white/55">
-            {brand.productName}
-          </p>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-[15px] font-medium text-white">
-              <IconRosetteDiscount className="size-5 text-brand-gold" stroke={1.5} />
-              מבצע השקה
-            </span>
-            <Switch checked={sale} onChange={setSale} label="מבצע השקה" tone="gold" />
-          </div>
-        </div>
-        <div className="glass-lite rounded-2xl p-4">
-          <p className="text-[12px] font-medium text-white/55">האתר שלכם · באותו רגע</p>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <AnimatedPrice value={price} className="font-display text-2xl font-semibold text-white" />
-            <span
-              className={cn(
-                'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors duration-500',
-                sale ? 'bg-brand-gold/15 text-brand-gold' : 'bg-brand-green/15 text-brand-green',
-              )}
-            >
-              {sale ? 'מבצע פעיל' : 'עודכן'}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ---------------- Section ---------------- */
 
 export function AdvantageSection() {
@@ -290,43 +110,38 @@ export function AdvantageSection() {
     <section id="advantage" aria-labelledby="advantage-title" className="relative py-28 md:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="01"
-          eyebrowIcon={<SparkleIcon weight="fill" className="size-4 text-brand-gold" />}
           eyebrow="היתרון שלנו"
           titleId="advantage-title"
-          title="שלוש סיבות לעבוד איתי."
-          description="בלי מנהלי לקוחות, בלי תבניות מוכנות ובלי תור ארוך לכל שינוי קטן — יש מישהו אחד שבונה את האתר שלכם ועונה לטלפון."
+          title="שלוש סיבות לעבוד איתי"
+          description="בלי מנהלי לקוחות, בלי תבניות מוכנות ובלי תור ארוך לכל שינוי קטן. יש מישהו אחד שבונה את האתר שלכם ועונה לטלפון."
         />
 
-        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2 lg:grid-cols-12">
-          <AdvantageCard
-            className="md:col-span-2 lg:col-span-7"
-            accent="blue"
-            icon={<PaletteIcon weight="duotone" className="size-7" />}
-            title="עיצוב שנבנה מאפס לטעם שלך"
-            description="לא תבנית שראית בעוד 50 אתרים. רוצים ממשק נקי עם כפתורים אטומים? רוצים עיצוב זכוכית מודרני? בונים בדיוק מה שמתאים לעסק שלכם."
-            visual={<StyleVarietyVisual />}
-          />
-          <AdvantageCard
-            className="md:col-span-2 lg:col-span-5"
-            accent="gold"
-            icon={<PiggyBankIcon weight="duotone" className="size-7" />}
-            title="משלמים על פיתוח, לא על מתווכים"
-            description="בסוכנויות גדולות חלק גדול מהכסף הולך על אנשי מכירות ושכירות. אצלי אתם עובדים ישירות מול מי שבונה את המוצר — ומקבלים מחיר הוגן בהרבה."
-            visual={<FairPriceVisual />}
-            delay={0.08}
-          />
-          <AdvantageCard
-            className="md:col-span-2 lg:col-span-12"
-            layout="split"
-            accent="green"
-            icon={<SlidersHorizontalIcon weight="duotone" className="size-7" />}
-            title="שליטה מלאה בידיים שלכם"
-            description={`לא צריך לרדוף אחרי מתכנת ולשלם על כל שינוי קטן. בפרויקטים מעל ${qwerControlThreshold} מקבלים את אפליקציית ${productNameNoBreak} למחשב ולטלפון לניהול שוטף.`}
-            visual={<ControlSyncVisual />}
-            delay={0.12}
-          />
-        </div>
+        <Reveal>
+          <ul className="mt-14 grid border-t border-white/10 md:grid-cols-3">
+            {reasons.map((reason) => (
+              <li
+                key={reason.title}
+                className="border-b border-white/10 py-8 md:border-b-0 md:px-8 md:py-10 md:first:ps-0 md:last:pe-0 md:[&:not(:first-child)]:border-s"
+              >
+                <h3 className="font-display text-[1.25rem] font-semibold leading-snug text-white">{reason.title}</h3>
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-white/60">{reason.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal className="mt-14 grid items-center gap-10 rounded-[28px] border border-white/10 bg-obsidian-raised p-6 sm:p-8 md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <HandNote>נסו בעצמכם</HandNote>
+            <h3 className="mt-4 font-display text-[1.5rem] font-semibold leading-snug text-white">
+              אותו רכיב, שלושה סגנונות.
+            </h3>
+            <p className="mt-3 text-[1.02rem] leading-relaxed text-white/60">
+              כל לקוח מקבל את הסגנון שהוא אוהב. לחצו על האפשרויות ותראו כמה אותו רכיב יכול להיראות אחרת.
+            </p>
+          </div>
+          <StyleVarietyVisual />
+        </Reveal>
       </div>
     </section>
   );

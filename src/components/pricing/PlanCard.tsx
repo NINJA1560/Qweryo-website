@@ -1,8 +1,7 @@
-import { GiftIcon } from '@phosphor-icons/react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
 import { QwerControlBadge } from '@/components/brand/QwerControlBadge';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton } from '@/components/ui/LiquidGlass';
 import { formatPlanPrice, includesQwerControl, type Plan } from '@/data/pricing';
 import { cn } from '@/lib/cn';
 import { spring } from '@/lib/motion';
@@ -17,7 +16,7 @@ export interface PlanCardProps {
   onChoose: (plan: Plan) => void;
 }
 
-/** Comparison card: price, who it fits, included gifts and a "choose plan" CTA. */
+/** Plain, honest plan card: price, who it fits, what's included, one CTA. */
 export function PlanCard({ plan, highlighted, dimmed, matchLabel, onChoose }: PlanCardProps) {
   const { prefix, value } = formatPlanPrice(plan.price);
   const withControl = includesQwerControl(plan);
@@ -26,51 +25,33 @@ export function PlanCard({ plan, highlighted, dimmed, matchLabel, onChoose }: Pl
   return (
     <motion.div
       id={`plan-${plan.id}`}
-      animate={{ y: highlighted ? -6 : 0, scale: highlighted ? 1.015 : 1, opacity: dimmed ? 0.5 : 1 }}
+      animate={{ y: highlighted ? -4 : 0, opacity: dimmed ? 0.5 : 1 }}
       transition={spring}
       className="relative h-full scroll-mt-32"
     >
-
-      <LiquidSurface
-        blur={false}
+      <div
         className={cn(
-          'flex h-full flex-col rounded-[28px] bg-white/[0.05] p-6 transition-shadow duration-500 sm:p-7',
-          (featured || highlighted) && 'liquid-rim-brand',
-          highlighted && 'shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_0_0_1.5px_rgb(108_178_240/0.75),0_24px_48px_-20px_rgb(0_0_0/0.8)]',
+          'flex h-full flex-col rounded-[24px] border bg-obsidian-raised p-6 transition-[border-color,box-shadow] duration-300 sm:p-7',
+          highlighted
+            ? 'border-brand-blue-soft/70 shadow-[0_0_0_1px_rgb(108_178_240/0.35)]'
+            : featured
+              ? 'border-white/20'
+              : 'border-white/10',
         )}
       >
-        <div className="flex min-h-7 flex-wrap items-center gap-2">
-          {plan.tag ? (
-            <span className="rounded-full bg-brand-gold/15 px-2.5 py-1 text-[12px] font-semibold text-brand-gold">
-              {plan.tag}
-            </span>
-          ) : null}
-          <AnimatePresence initial={false}>
-            {highlighted && matchLabel ? (
-              <motion.span
-                key="match"
-                initial={{ opacity: 0, scale: 0.85 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.85 }}
-                transition={spring}
-                className="flex items-center gap-1 rounded-full bg-brand-blue/20 px-2.5 py-1 text-[12px] font-semibold text-brand-blue-soft"
-              >
-                <Check className="size-3.5" strokeWidth={3} />
-                מתאים ל{matchLabel}
-              </motion.span>
-            ) : null}
-          </AnimatePresence>
-        </div>
+        <p className="min-h-5 text-[13px] font-medium text-brand-gold">
+          {highlighted && matchLabel ? <span className="text-brand-blue-soft">מתאים ל{matchLabel}</span> : plan.tag}
+        </p>
 
-        <h3 lang="en" dir="ltr" className="mt-4 text-end font-brand text-[1.3rem] font-extrabold tracking-[-0.02em] text-white">
+        <h3 lang="en" dir="ltr" className="mt-3 text-end font-brand text-[1.3rem] font-extrabold tracking-[-0.02em] text-white">
           {plan.name}
         </h3>
 
         <div className="mt-4">
-          <span className="block text-[13px] font-medium text-white/55">{prefix ?? 'טווח מחיר'}</span>
+          <span className="block text-[13px] text-white/50">{prefix ?? 'טווח מחיר'}</span>
           <span
             dir="ltr"
-            className="mt-0.5 block text-end font-display text-[1.9rem] font-semibold leading-tight tracking-[-0.02em] text-white tabular-nums"
+            className="mt-0.5 block text-end font-display text-[1.85rem] font-semibold leading-tight tracking-[-0.02em] text-white tabular-nums"
           >
             {value}
           </span>
@@ -82,27 +63,20 @@ export function PlanCard({ plan, highlighted, dimmed, matchLabel, onChoose }: Pl
 
         <div className="mt-6 border-t border-white/[0.08] pt-5">
           <p className="text-[13px] font-semibold text-white/55">מתאים ל:</p>
-          <ul className="mt-3 flex flex-col gap-2.5">
+          <ul className="mt-3 flex flex-col gap-2">
             {plan.fits.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-white/80">
-                <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand-blue-soft" />
+              <li key={item} className="text-[14.5px] leading-snug text-white/80">
                 {item}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="glass-lite mt-6 rounded-2xl p-4 shadow-[inset_0_1px_1px_rgb(255_255_255/0.14),0_0_0_1px_rgb(242_202_56/0.14)]">
-          <p className="flex items-center gap-2 text-[13px] font-semibold text-brand-gold">
-            <GiftIcon weight="duotone" className="size-4" />
-            {plan.giftsLabel}
-          </p>
-          <ul className="mt-3 flex flex-col gap-2.5">
+        <div className="mt-6 border-t border-white/[0.08] pt-5">
+          <p className="text-[13px] font-semibold text-brand-gold">{plan.giftsLabel}:</p>
+          <ul className="mt-3 flex flex-col gap-2">
             {plan.gifts.map((gift) => (
-              <li key={gift} className="flex items-start gap-2.5 text-[14px] leading-snug text-white/80">
-                <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-brand-gold/20 text-brand-gold">
-                  <Check className="size-2.5" strokeWidth={3.5} />
-                </span>
+              <li key={gift} className="text-[14px] leading-snug text-white/75">
                 {gift}
               </li>
             ))}
@@ -120,7 +94,7 @@ export function PlanCard({ plan, highlighted, dimmed, matchLabel, onChoose }: Pl
             <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/liquid-btn:-translate-x-1" />
           </LiquidButton>
         </div>
-      </LiquidSurface>
+      </div>
     </motion.div>
   );
 }

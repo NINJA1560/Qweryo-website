@@ -1,4 +1,3 @@
-import { BriefcaseIcon } from '@phosphor-icons/react';
 import { ProjectShowcase } from '@/components/portfolio/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { projects } from '@/data/projects';
@@ -8,8 +7,6 @@ export function PortfolioSection() {
     <section id="work" aria-labelledby="work-title" className="relative py-28 md:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="03"
-          eyebrowIcon={<BriefcaseIcon weight="duotone" className="size-4 text-brand-blue-soft" />}
           eyebrow="תיק עבודות"
           titleId="work-title"
           title="פרויקטים שכבר באוויר."

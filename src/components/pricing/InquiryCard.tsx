@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
+import { FounderAvatar } from '@/components/founder/FounderAvatar';
 import { GlassToast } from '@/components/simulator/GlassToast';
 import { Flash } from '@/components/ui/Flash';
 import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
@@ -18,8 +19,6 @@ interface FieldErrors {
   name?: string;
   phone?: string;
 }
-
-const AVATAR_SRC = '/images/founder-avatar.webp';
 
 function isValidPhone(value: string): boolean {
   const digits = value.replace(/\D/g, '');
@@ -114,7 +113,6 @@ export function InquiryCard() {
   const { selection, setSelection } = useInquiry();
   const id = useId().replace(/:/g, '');
   const phoneRef = useRef<HTMLInputElement>(null);
-  const [avatarFailed, setAvatarFailed] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [building, setBuilding] = useState('');
@@ -161,7 +159,7 @@ export function InquiryCard() {
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
     } else if (brand.contact.email) {
       window.location.href = `mailto:${brand.contact.email}?subject=${encodeURIComponent(
-        `פנייה חדשה — ${name.trim()}`,
+        `פנייה חדשה: ${name.trim()}`,
       )}&body=${encodeURIComponent(summary)}`;
     }
 
@@ -194,29 +192,15 @@ export function InquiryCard() {
         {/* Direct line */}
         <div className="flex flex-col">
           <div className="flex items-center gap-4">
-            <span className="relative shrink-0">
-              {avatarFailed ? (
-                <span className="grid size-16 place-items-center rounded-full bg-white/[0.08] font-display text-xl font-semibold text-white">
-                  א
-                </span>
-              ) : (
-                <img
-                  src={AVATAR_SRC}
-                  alt={brand.founder.nameHe}
-                  width={64}
-                  height={64}
-                  loading="lazy"
-                  onError={() => setAvatarFailed(true)}
-                  className="size-16 rounded-full object-cover shadow-[0_0_0_1px_rgb(255_255_255/0.14)]"
-                />
-              )}
-              <span className="absolute end-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-obsidian-raised bg-brand-green" />
-            </span>
+            <FounderAvatar size={64} online dotClassName="border-obsidian-raised" />
             <div>
               <h3 id="contact-title" className="font-display text-[1.45rem] font-semibold leading-tight text-white md:text-[1.7rem]">
-                דברו איתי ישירות — {brand.founder.nameHe}
+                דברו איתי ישירות
               </h3>
-              <p className="mt-1 text-[15px] text-white/60">עונה אישית בוואטסאפ ובטלפון, בלי אנשי מכירות באמצע.</p>
+              <p className="mt-1 text-[15px] text-white/60">
+                <span className="font-medium text-white/85">{brand.founder.nameHe}</span>, עונה אישית בוואטסאפ ובטלפון,
+                בלי אנשי מכירות באמצע.
+              </p>
             </div>
           </div>
 
@@ -239,14 +223,14 @@ export function InquiryCard() {
                 className="group/wa flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-brand-green px-6 py-3 text-center text-[16px] leading-snug font-semibold text-ink shadow-[inset_0_-1px_0_rgb(0_0_0/0.18),0_14px_32px_-16px_rgb(90_193_90/0.6)] transition-transform duration-300 hover:-translate-y-0.5 sm:w-auto"
               >
                 <IconBrandWhatsapp className="size-6" stroke={1.75} />
-                השאירו מספר — אחזור אליכם בוואטסאפ
+                השאירו מספר ואחזור אליכם בוואטסאפ
                 <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/wa:-translate-x-1" />
               </button>
             )}
           </div>
 
           <p className="mt-6 text-[15px] leading-relaxed text-white/55">
-            מעדיפים שאחזור אליכם? השאירו שם וטלפון בטופס — ואני מתקשר.
+            מעדיפים שאחזור אליכם? השאירו שם וטלפון בטופס ואני מתקשר.
           </p>
           <p className="mt-auto pt-10 text-[1.02rem] font-medium text-brand-blue-soft">{brand.slogan}</p>
         </div>

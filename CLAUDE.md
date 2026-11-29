@@ -30,6 +30,29 @@
   "שובר שוק" or "עוצרי נשימה".
 - No unverifiable metrics (scores, load times) — proof points must be things the client can check.
 - Wrap percentages like `20%–30%` in a `dir="ltr"` span with `tabular-nums`.
+- **No em dashes (—) in visible copy** (text, `aria-label`, `<title>`, meta). Use a comma, a period or a colon,
+  the way people actually type. Code comments may keep them.
+- Keep Latin word lists out of Hebrew parentheses: the bidi algorithm scrambles them when the line wraps.
+  Write the list in Hebrew instead (e.g. "מפת אתר, נתונים מובנים ותגיות מטא").
+
+## Human-built feel — it should never look like a template
+
+The founder asked for a site that looks like a person built it, not an AI. Keep it that way:
+
+- **Real work over mockups.** The hero shows the real portfolio screenshots (`showcase/RealWorkStack.tsx`),
+  not fake browser UIs or invented dashboards. The only simulated UI is the QWER Control demo, because the
+  visitor actually operates it.
+- **A person, not a badge.** The hero opens with Avraham's face and name (`founder/FounderAvatar.tsx`) and
+  "זמין לפרויקטים חדשים". No glass pill badges, no pinging dots, no dot-separated (·) trust lines.
+- **Plain editorial headings.** `ui/SectionHeading.tsx`: a small coloured eyebrow and a start-aligned title.
+  No numbered or icon pills above titles, no gradient text, no centred hero-style blocks for every section.
+- **Lists over icon-card grids.** Reasons and steps sit in hairline-divided columns; cards are solid
+  `obsidian-raised` with a crisp border. No coloured icon tiles for decoration, no gift boxes, no glow.
+- **Handwritten accents, sparingly** (`ui/HandDrawn.tsx`: `HandUnderline`, `HandArrow`, `HandNote` in
+  Amatic SC via `font-hand`). A handful across the whole page (the hero underline and note, the note on the
+  style demo), never a repeating pattern.
+- **Quiet motion.** `ui/Reveal.tsx` fades in (no slide-up choreography), a little scroll parallax on photos,
+  no autoplaying demos, no looping animations.
 
 ## Flagship rule — QWER Control (10,000 ₪+)
 
@@ -64,7 +87,7 @@ Install with `npm ci` only (the lockfile is the source of truth); `npm run dev` 
 | Canvas | OLED obsidian `#05070B` (`bg-obsidian`), raised panels `#0A0E15` (`obsidian-raised`) |
 | Glass surface | `bg-white/[0.06]` + `backdrop-blur-2xl backdrop-saturate-[180%]` (`.liquid-blur`) |
 | Rim / shadow | `1px` diagonal specular rim `border-white/15`; `inset 0 1px 1px rgba(255,255,255,0.28), 0 24px 48px -16px rgba(0,0,0,0.65)` |
-| Ambient light | brand-colour caustics at 10–14% **only in the hero stage** (`Hero.tsx`, `BrowserShowcase`). No glow boxes behind regular sections, cards, pricing or portfolio — crisp `border-white/12`, obsidian surfaces, spacing and type carry the luxury. **Never any glow around the founder portrait or the logo in his hand.** |
+| Ambient light | brand-colour caustics at 10–14% **only in the hero stage** (`Hero.tsx`). No glow boxes behind regular sections, cards, pricing or portfolio — crisp `border-white/12`, obsidian surfaces, spacing and type carry the luxury. **Never any glow around the founder portrait or the logo in his hand.** |
 
 All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx`.
 
@@ -93,7 +116,7 @@ skill documents the React-18-compatible versions if one is ever added.
 | # | Section (id) | Files |
 | --- | --- | --- |
 | — | Floating navbar | `components/layout/SiteHeader.tsx`, `navigation.ts` |
-| — | Hero + interactive browser showcase (`top`) | `sections/Hero.tsx`, `showcase/*` |
+| — | Hero: founder byline + real work (`top`) | `sections/Hero.tsx`, `showcase/RealWorkStack.tsx`, `founder/FounderAvatar.tsx` |
 | 01 | היתרון שלנו (`advantage`) | `sections/AdvantageSection.tsx` |
 | 02 | QWER Control simulator (`control`) | `sections/QwerControlSection.tsx`, `simulator/*` |
 | 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/*`, `data/projects.ts` |
@@ -135,18 +158,19 @@ names are spelled "טוקאר". No empty "coming soon" boxes on the page.
   from the original studio photo; edges feathered with `.founder-feather` (radial + base fade).
 - **Founder's request: just him — no glow, lights or scenery around his figure or the QWERYO logo.**
 - Copy is personal ("נעים להכיר, אני אברהם."), ends with the sign-off `אברהם רוקני · מייסד ומפתח ראשי`, and is
-  followed by the "איך עובדים בפועל — בלי כאב ראש" 3-step strip (hairline dividers, no boxes).
-- `public/images/founder-avatar.webp` is a small face crop of the same photo, used in the contact card.
+  followed by the "איך עובדים בפועל - בלי כאב ראש" 3-step strip (hairline dividers, no boxes).
+- `public/images/founder-avatar.webp` (`brand.founder.avatarSrc`) is a small face crop of the same photo, shown
+  through `FounderAvatar` in the hero byline and the contact card (hairline edge only, initial as fallback).
 - To replace it, upload new transparent files with the same names and update `portraitWidth` /
   `portraitHeight` in `brand.ts`. If the files are missing, a plain branded fallback renders.
 - Never use stock or AI-generated imagery; all other visuals are inline SVG / React.
 
 ## Contact card (`pricing/InquiryCard.tsx`)
 
-A direct line to Avraham: avatar + online dot, "דברו איתי ישירות — אברהם רוקני", a prominent WhatsApp button
-and a 3-field quick callback form (שם, טלפון, מה בונים?). Plan and calculator pre-fills appear as removable
-chips above the fields. Until `whatsappNumber` is set, the WhatsApp button focuses the phone field instead
-("השאירו מספר — אחזור אליכם בוואטסאפ").
+A direct line to Avraham: avatar + online dot, "דברו איתי ישירות" with his name on the line below, a prominent
+WhatsApp button and a 3-field quick callback form (שם, טלפון, מה בונים?). Plan and calculator pre-fills appear
+as removable chips above the fields. Until `whatsappNumber` is set, the WhatsApp button focuses the phone field
+instead ("השאירו מספר ואחזור אליכם בוואטסאפ").
 
 `whatsappNumber` (→ `brand.contact.whatsapp`, digits, international format) or `brand.contact.email` decides
 where the form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before

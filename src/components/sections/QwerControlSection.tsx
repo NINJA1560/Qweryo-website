@@ -1,5 +1,3 @@
-import { GiftIcon } from '@phosphor-icons/react';
-import { IconDeviceDesktop, IconDeviceMobile } from '@tabler/icons-react';
 import { useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { QwerControlBadge } from '@/components/brand/QwerControlBadge';
@@ -36,41 +34,31 @@ export function QwerControlSection() {
     <section id="control" aria-labelledby="control-title" className="relative py-28 md:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="02"
-          eyebrowIcon={<GiftIcon weight="duotone" className="size-4 text-brand-gold" />}
-          eyebrow={`הטבת ${qwerControlThreshold}+`}
+          eyebrow={`מתנה בפרויקטים מ־${qwerControlThreshold}`}
           titleId="control-title"
           title={
             <>
-              <span lang="en" dir="ltr" className="block font-brand tracking-[-0.03em]">
+              <span lang="en" dir="ltr" className="block text-end font-brand tracking-[-0.03em]">
                 {brand.productName}.
               </span>
               האתר שלך, בשליטה מלאה.
             </>
           }
-          description="משנים מחיר, מעלים מבצע או מפרסמים פוסט — מהמחשב או מהטלפון, בלי לחכות למתכנת. נסו בעצמכם:"
+          description="משנים מחיר, מעלים מבצע או מפרסמים פוסט מהמחשב או מהטלפון, בלי לחכות למתכנת. נסו בעצמכם:"
         />
 
         <Reveal className="relative mx-auto mt-10 max-w-4xl">
           <div className="rounded-[26px] border border-white/12 bg-obsidian-raised shadow-[inset_0_1px_1px_rgb(255_255_255/0.08)]">
-            <div className="flex flex-col items-center gap-5 px-6 py-6 text-center md:flex-row md:gap-6 md:px-8 md:text-start">
-              <span className="flex shrink-0 items-center gap-2" aria-hidden>
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-blue/20 text-brand-blue-soft">
-                  <IconDeviceDesktop className="size-6" stroke={1.5} />
-                </span>
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-green/15 text-brand-green">
-                  <IconDeviceMobile className="size-6" stroke={1.5} />
-                </span>
-              </span>
+            <div className="flex flex-col items-start gap-4 px-6 py-6 md:flex-row md:items-center md:gap-8 md:px-8">
               <p className="flex-1 text-[1.08rem] font-medium leading-relaxed text-white/90 md:text-lg">
                 <strong className="font-semibold text-white">
-                  כל לקוח שבונה אתר או פתרון תוכנה מעל {qwerControlThreshold} מקבל את אפליקציית{' '}
+                  כל לקוח שבונה אתר או פתרון תוכנה מ־{qwerControlThreshold} ומעלה מקבל את אפליקציית{' '}
                   <span lang="en" className="whitespace-nowrap font-brand">
                     {brand.productName}
                   </span>{' '}
                   למחשב ולטלפון
-                </strong>{' '}
-                — מותאמת אישית לניהול החנות, הבלוג, האתר או המערכת שלו.
+                </strong>
+                , מותאמת אישית לניהול החנות, הבלוג, האתר או המערכת שלו.
               </p>
               <QwerControlBadge note="כלול" className="shrink-0" />
             </div>
@@ -78,7 +66,7 @@ export function QwerControlSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="mt-14 text-center text-[15px] text-white/50">לחצו על הכפתורים — והאתר מתעדכן מיד.</p>
+          <p className="mt-14 text-center text-[15px] text-white/50">לחצו על הכפתורים והאתר מתעדכן מיד.</p>
           <div
             ref={simulatorRef}
             className="relative mt-6 grid items-stretch gap-5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]"

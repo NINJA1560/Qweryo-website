@@ -1,4 +1,3 @@
-import { GiftIcon } from '@phosphor-icons/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Code, Globe } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -89,8 +88,6 @@ export function PricingSection() {
     <section id="pricing" aria-labelledby="pricing-title" className="relative pt-20 pb-28 md:pt-28 md:pb-36">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
-          index="05"
-          eyebrowIcon={<GiftIcon weight="duotone" className="size-4 text-brand-gold" />}
           eyebrow="מסלולים ומתנות"
           titleId="pricing-title"
           title={
@@ -99,7 +96,7 @@ export function PricingSection() {
               מתנות שמגיעות כסטנדרט.
             </>
           }
-          description={`בחרו תחום ומסלול — כל מסלול מגיע עם הטבות שבמקומות אחרים עולות בנפרד. מ־${qwerControlThreshold}, ${productNameNoBreak} כלולה.`}
+          description={`בחרו תחום ומסלול. כל מסלול מגיע עם הטבות שבמקומות אחרים עולות בנפרד, ומ־${qwerControlThreshold} גם ${productNameNoBreak} כלולה.`}
         />
 
         <Reveal className="mt-12 flex justify-center">
@@ -152,7 +149,7 @@ export function PricingSection() {
         </AnimatePresence>
 
         <p className="mt-10 text-center text-[14px] text-white/50">
-          המחיר הסופי נקבע לפי היקף הפרויקט — ותמיד מוסכם מראש, בשקיפות מלאה.
+          המחיר הסופי נקבע לפי היקף הפרויקט, ותמיד מוסכם מראש.
         </p>
 
         <div id="contact" className="mx-auto mt-24 max-w-6xl scroll-mt-24 md:mt-28">

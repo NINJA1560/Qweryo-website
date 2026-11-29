@@ -35,10 +35,7 @@ function SyncChip({ syncing }: { syncing: boolean }) {
       {syncing ? (
         <IconRefresh className="size-3.5 animate-spin" stroke={2} />
       ) : (
-        <span className="relative flex size-1.5">
-          <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-brand-green" />
-        </span>
+        <span className="size-1.5 rounded-full bg-brand-green" />
       )}
       {syncing ? 'מסנכרן…' : 'חי באתר'}
     </span>

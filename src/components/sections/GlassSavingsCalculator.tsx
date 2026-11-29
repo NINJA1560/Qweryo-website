@@ -1,4 +1,4 @@
-import { CalculatorIcon, GiftIcon } from '@phosphor-icons/react';
+import { GiftIcon } from '@phosphor-icons/react';
 import {
   IconBrandWhatsapp,
   IconDeviceMobile,
@@ -134,18 +134,15 @@ export function GlassSavingsCalculator() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
             {/* Controls */}
             <div>
-              <span className="glass-lite inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white/80">
-                <CalculatorIcon weight="duotone" className="size-4 text-brand-blue-soft" />
-                מחשבון חיסכון
-              </span>
+              <p className="text-[14.5px] font-medium text-brand-blue-soft">מחשבון חיסכון</p>
               <h3
                 id={`${id}-title`}
-                className="mt-5 font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-white md:text-[2.1rem]"
+                className="mt-3 font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-white md:text-[2.1rem]"
               >
                 כמה תחסכו מול השוק?
               </h3>
               <p className="mt-3 text-[1.02rem] leading-relaxed text-white/60">
-                בחרו סוג פרויקט, הזיזו את הסליידר או הקלידו את ההצעה שקיבלתם — והחיסכון יתעדכן מיד.
+                בחרו סוג פרויקט, הזיזו את הסליידר או הקלידו את ההצעה שקיבלתם, והחיסכון יתעדכן מיד.
               </p>
 
               <fieldset className="mt-8">

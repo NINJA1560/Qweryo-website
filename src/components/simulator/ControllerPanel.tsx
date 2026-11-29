@@ -253,10 +253,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
           </div>
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-brand-green/15 px-2.5 py-1 text-[12px] font-semibold text-brand-green">
-          <span className="relative flex size-1.5">
-            <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-brand-green" />
-          </span>
+          <span className="size-1.5 rounded-full bg-brand-green" />
           מחובר
         </span>
       </header>

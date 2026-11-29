@@ -1,4 +1,3 @@
-import { ShieldCheckIcon } from '@phosphor-icons/react';
 import { ArrowLeft } from 'lucide-react';
 import Balancer from 'react-wrap-balancer';
 import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
@@ -28,13 +27,10 @@ export function QuoteBreakerBanner() {
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] lg:gap-10">
           {/* Right zone — message */}
           <div>
-            <span className="glass-lite inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white/85">
-              <ShieldCheckIcon weight="duotone" className="size-[18px] text-brand-green" />
-              התחייבות למחיר המשתלם בישראל
-            </span>
+            <p className="text-[14.5px] font-medium text-brand-green">התחייבות למחיר המשתלם בישראל</p>
             <h2
               id="quote-breaker-title"
-              className="mt-5 font-display text-[1.7rem] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[2rem]"
+              className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[2rem]"
             >
               <Balancer>
                 קיבלת הצעת מחיר מחברה אחרת? תביא אותה לכאן ונוריד לך{' '}
@@ -45,7 +41,7 @@ export function QuoteBreakerBanner() {
               </Balancer>
             </h2>
             <p className="mt-4 text-[1.02rem] leading-relaxed text-white/60">
-              בלי עמלות תיווך ובלי לשלם על משרדים מנופחים — שלח לנו הצעה קיימת לאתר או אפליקציה ותקבל מוצר מתקדם
+              בלי עמלות תיווך ובלי לשלם על משרדים מנופחים. שלח לנו הצעה קיימת לאתר או אפליקציה ותקבל מוצר מתקדם
               ומהיר יותר בפחות כסף.
             </p>
           </div>

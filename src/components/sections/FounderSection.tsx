@@ -1,4 +1,3 @@
-import { UserCircleIcon } from '@phosphor-icons/react';
 import { useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { FounderPortrait } from '@/components/founder/FounderPortrait';
@@ -35,8 +34,6 @@ export function FounderSection() {
         <div>
           <SectionHeading
             align="start"
-            index="04"
-            eyebrowIcon={<UserCircleIcon weight="duotone" className="size-4 text-brand-blue-soft" />}
             eyebrow="מי עומד מאחורי קווריו?"
             titleId="founder-title"
             title="נעים להכיר, אני אברהם."
@@ -45,15 +42,15 @@ export function FounderSection() {
           <Reveal delay={0.08} className="mt-8 space-y-5 text-[1.06rem] leading-[1.85] text-white/65 md:text-lg">
             <p>
               אני מפתח ומעצב אתרים ואפליקציות, והקמתי את קווריו מסיבה פשוטה: ראיתי יותר מדי בעלי עסקים ויזמים
-              שמשלמים הון לסוכנויות גדולות — ומקבלים תבנית, מנהל לקוח שלא מבין בקוד ותור ארוך לכל שינוי קטן.
+              שמשלמים הון לסוכנויות גדולות ומקבלים בסוף תבנית, מנהל לקוח שלא מבין בקוד ותור ארוך לכל שינוי קטן.
             </p>
             <p>
-              אצלי זה עובד אחרת. אתם מדברים ישירות איתי — מי שמתכנן, מעצב וכותב את הקוד. בלי אנשי מכירות באמצע,
+              אצלי זה עובד אחרת. אתם מדברים ישירות איתי, עם מי שמתכנן, מעצב וכותב את הקוד. בלי אנשי מכירות באמצע,
               בלי משרד יוקרתי שמגולם במחיר, ובלי להסביר הכול מחדש בכל שיחה.
             </p>
             <p className="text-white/85">
-              מה שחשוב לי: שתקבלו אתר או אפליקציה שאתם באמת גאים בהם — בנויים מאפס לפי הטעם שלכם, מהירים בכל
-              מכשיר, ובמחיר הוגן. ואם משהו לא ברור, פשוט שולחים לי הודעה.
+              מה שחשוב לי: שתקבלו אתר או אפליקציה שאתם באמת גאים בהם. בנויים מאפס לפי הטעם שלכם, מהירים בכל
+              מכשיר ובמחיר הוגן. ואם משהו לא ברור, פשוט שולחים לי הודעה.
             </p>
           </Reveal>
 
@@ -75,7 +72,7 @@ export function FounderSection() {
 
       <Reveal className="mx-auto mt-24 max-w-6xl px-6 md:mt-28">
         <h3 className="font-display text-[1.55rem] font-semibold tracking-[-0.015em] text-white md:text-[1.8rem]">
-          איך עובדים בפועל — בלי כאב ראש
+          איך עובדים בפועל - בלי כאב ראש
         </h3>
         <ol className="mt-8 grid border-t border-white/10 md:grid-cols-3">
           {steps.map((step, index) => (

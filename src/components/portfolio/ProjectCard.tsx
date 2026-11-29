@@ -18,7 +18,7 @@ export function ProjectShowcase({ project, delay = 0 }: { project: Project; dela
           target="_blank"
           rel="noopener noreferrer"
           className="block rounded-[26px] outline-offset-4"
-          aria-label={`${project.title} — ${domain} (נפתח בלשונית חדשה)`}
+          aria-label={`${project.title}, ${domain} (נפתח בלשונית חדשה)`}
         >
           <motion.div
             whileHover={{ y: -6 }}

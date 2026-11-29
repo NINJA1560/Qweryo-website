@@ -39,7 +39,7 @@ export function SiteHeader() {
         <a
           href="#top"
           onClick={go('top')}
-          aria-label="QWERYO — חזרה לראש העמוד"
+          aria-label="QWERYO, חזרה לראש העמוד"
           className="rounded-full"
         >
           <QweryoLogo size={34} wordmarkClassName="max-[359px]:hidden" />

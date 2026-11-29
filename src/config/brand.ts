@@ -48,6 +48,8 @@ export interface FounderConfig {
   portraitWebp: string;
   portraitWidth: number;
   portraitHeight: number;
+  /** Small round face crop from the same photo; falls back to his initial if missing. */
+  avatarSrc: string;
 }
 
 export interface BrandConfig {
@@ -76,7 +78,7 @@ export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
   brandNameEn: 'QWERYO',
   slogan: 'תחשוב קדימה, תחשוב קווריו.',
-  mission: 'אתרים ואפליקציות ברמה של חברות הייטק — ישירות מהמפתח, בלי לשלם על משרדים מנופחים.',
+  mission: 'אתרים ואפליקציות ברמה של חברות הייטק, ישירות מהמפתח ובלי לשלם על משרדים מנופחים.',
   colors: { blue: '#2B88D8', gold: '#F2CA38', green: '#5AC15A' },
   qwerControlMinPrice: 10000,
   productName: 'QWER Control',
@@ -89,6 +91,7 @@ export const brand: BrandConfig = {
     portraitWebp: '/images/founder.webp',
     portraitWidth: 1110,
     portraitHeight: 1147,
+    avatarSrc: '/images/founder-avatar.webp',
   },
   contact: { email: '', whatsapp: whatsappNumber },
   assets: {},

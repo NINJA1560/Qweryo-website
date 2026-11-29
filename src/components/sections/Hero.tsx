@@ -1,110 +1,96 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Balancer from 'react-wrap-balancer';
-import { BrowserShowcase } from '@/components/showcase/BrowserShowcase';
+import { FounderAvatar } from '@/components/founder/FounderAvatar';
+import { RealWorkStack } from '@/components/showcase/RealWorkStack';
+import { HandUnderline } from '@/components/ui/HandDrawn';
 import { LiquidButton } from '@/components/ui/LiquidGlass';
 import { brand } from '@/config/brand';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { qwerControlThreshold } from '@/lib/format';
-import { softSpring } from '@/lib/motion';
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 26 },
-  animate: { opacity: 1, y: 0 },
-  transition: { ...softSpring, delay },
+const fade = (delay: number) => ({
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 0.7, ease: 'easeOut' as const, delay },
 });
-
-const promises = ['מחיר הוגן ושקוף', 'מדברים ישירות איתי', `QWER Control מ־${qwerControlThreshold}`] as const;
 
 export function Hero() {
   const scrollTo = useScrollToSection();
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip pt-36 pb-28 sm:pt-44 md:pb-36">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip pt-32 pb-24 sm:pt-40 md:pb-32">
       {/* Hero stage light — the only ambient brand glow on the page (10–14%). */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1150px] overflow-hidden">
-        <div className="absolute -top-[28vmax] -end-[14vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgb(43_136_216/0.14),transparent_62%)]" />
-        <div className="absolute top-[22%] -start-[30vmax] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgb(242_202_56/0.1),transparent_62%)]" />
-        <div className="absolute top-[52%] end-[8%] size-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(90_193_90/0.1),transparent_62%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1000px] overflow-hidden">
+        <div className="absolute -top-[28vmax] -end-[14vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgb(43_136_216/0.12),transparent_62%)]" />
+        <div className="absolute top-[30%] -start-[30vmax] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgb(242_202_56/0.08),transparent_62%)]" />
         <div className="film-grain absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-b from-transparent to-obsidian" />
       </div>
 
-      <div className="mx-auto max-w-5xl px-6 text-center">
-        <motion.span
-          {...rise(0.2)}
-          className="glass-lite inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium text-white/85"
-        >
-          <span className="relative flex size-2">
-            <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
-            <span className="relative inline-flex size-2 rounded-full bg-brand-green" />
-          </span>
-          זמין לפרויקטים חדשים · מענה ישיר מאברהם
-        </motion.span>
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+        <div>
+          {/* A person, not a badge: his face, his name, and whether he's taking work. */}
+          <motion.div {...fade(0.1)} className="flex items-center gap-3.5">
+            <FounderAvatar size={48} online decorative loading="eager" />
+            <p className="text-[14.5px] leading-snug text-white/55">
+              <span className="block font-medium text-white">{brand.founder.nameHe}, מפתח ומעצב</span>
+              זמין לפרויקטים חדשים
+            </p>
+          </motion.div>
 
-        <motion.h1
-          id="hero-title"
-          {...rise(0.3)}
-          className="mt-8 font-display text-[2.45rem] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[3.6rem] lg:text-[4.1rem]"
-        >
-          <Balancer>אתרים ואפליקציות ברמה של חברות הייטק.</Balancer>
-          <span className="mt-2 block text-white/50">
-            <Balancer>בלי לשלם על משרדים מנופחים.</Balancer>
-          </span>
-        </motion.h1>
+          <motion.h1
+            id="hero-title"
+            {...fade(0.2)}
+            className="mt-9 font-display text-[2.35rem] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.35rem]"
+          >
+            <Balancer>
+              אתרים ואפליקציות ברמה של{' '}
+              <span className="relative inline-block whitespace-nowrap">
+                חברות הייטק
+                <HandUnderline className="text-brand-gold" />
+              </span>
+              .
+            </Balancer>
+            <span className="mt-3 block text-[0.78em] leading-[1.2] text-white/50">בלי לשלם על משרדים מנופחים.</span>
+          </motion.h1>
 
-        <motion.p
-          {...rise(0.42)}
-          className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl"
-        >
-          <Balancer>
+          <motion.p {...fade(0.3)} className="mt-7 max-w-xl text-lg leading-relaxed text-white/65 md:text-xl">
             אתם מדברים ישירות איתי, מקבלים עיצוב ופיתוח מאפס בדיוק לפי הטעם שלכם, וחוסכים{' '}
             <span dir="ltr" className="whitespace-nowrap tabular-nums text-white">
               20%–30%
             </span>{' '}
             מול המחירים של סוכנויות גדולות.
-          </Balancer>
-        </motion.p>
+          </motion.p>
 
-        <motion.div
-          {...rise(0.54)}
-          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-          <LiquidButton size="lg" onClick={() => scrollTo('contact')} className="w-full sm:w-auto">
-            התחל פרויקט
-            <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/liquid-btn:-translate-x-1" />
-          </LiquidButton>
-          <LiquidButton size="lg" variant="glass" onClick={() => scrollTo('control')} className="w-full sm:w-auto">
-            <span>
-              התנסה ב־
-              <span lang="en" className="whitespace-nowrap font-brand font-semibold tracking-[-0.01em]">
-                {brand.productName}
+          <motion.div {...fade(0.4)} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <LiquidButton size="lg" onClick={() => scrollTo('contact')} className="w-full sm:w-auto">
+              התחל פרויקט
+              <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/liquid-btn:-translate-x-1" />
+            </LiquidButton>
+            <LiquidButton size="lg" variant="glass" onClick={() => scrollTo('control')} className="w-full sm:w-auto">
+              <span>
+                התנסה ב־
+                <span lang="en" className="whitespace-nowrap font-brand font-semibold tracking-[-0.01em]">
+                  {brand.productName}
+                </span>
               </span>
+            </LiquidButton>
+          </motion.div>
+
+          <motion.p {...fade(0.5)} className="mt-7 text-[14.5px] text-white/50">
+            המחיר תמיד מוסכם מראש, ובפרויקטים מ־{qwerControlThreshold} מקבלים גם את{' '}
+            <span lang="en" className="whitespace-nowrap">
+              {brand.productName}
             </span>
-          </LiquidButton>
+            .
+          </motion.p>
+        </div>
+
+        <motion.div {...fade(0.45)}>
+          <RealWorkStack />
         </motion.div>
-
-        <motion.ul
-          {...rise(0.66)}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-white/55"
-        >
-          {promises.map((item) => (
-            <li key={item} className="flex items-center gap-1.5">
-              <Check className="size-4 text-brand-green" strokeWidth={2.5} />
-              {item}
-            </li>
-          ))}
-        </motion.ul>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...softSpring, delay: 0.75 }}
-        className="mx-auto mt-16 max-w-6xl px-4 sm:px-6 md:mt-24"
-      >
-        <BrowserShowcase />
-      </motion.div>
     </section>
   );
 }
