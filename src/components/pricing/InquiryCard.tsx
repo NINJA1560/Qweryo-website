@@ -57,14 +57,14 @@ function Pill({
       onClick={onClick}
       className={cn(
         'relative rounded-full px-4 py-2.5 text-[14.5px] font-medium transition-colors duration-300',
-        active ? 'text-white' : 'bg-white/70 text-ink/70 shadow-[0_0_0_1px_rgb(11_13_18/0.07)] hover:text-ink',
+        active ? 'text-ink' : 'bg-white/[0.05] text-white/70 shadow-[0_0_0_1px_rgb(255_255_255/0.1)] hover:bg-white/[0.08] hover:text-white',
       )}
     >
       {active ? (
         <motion.span
           layoutId={layoutId}
           transition={spring}
-          className="absolute inset-0 rounded-full bg-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_18px_-10px_rgb(11_13_18/0.6)]"
+          className="absolute inset-0 rounded-full bg-pearl shadow-[inset_0_-1px_0_rgb(11_13_18/0.12),0_8px_22px_-10px_rgb(255_255_255/0.45)]"
         />
       ) : null}
       <span className="relative z-10">{children}</span>
@@ -85,7 +85,7 @@ function TextField({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-[13px] font-medium text-ink/55">
+      <label htmlFor={htmlFor} className="mb-2 block text-[13px] font-medium text-white/55">
         {label}
       </label>
       {children}
@@ -96,7 +96,7 @@ function TextField({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden pt-1.5 text-[13px] text-[#B42318]"
+            className="overflow-hidden pt-1.5 text-[13px] text-[#FF8A80]"
           >
             {error}
           </motion.p>
@@ -107,7 +107,7 @@ function TextField({
 }
 
 const inputClass =
-  'h-12 w-full rounded-2xl border border-ink/[0.08] bg-white/90 px-4 text-[15px] text-ink shadow-[inset_0_1px_2px_rgb(11_13_18/0.05)] outline-none transition-shadow placeholder:text-ink/35 focus:border-brand-blue/40 focus:shadow-[0_0_0_4px_rgb(43_136_216/0.12)] aria-[invalid=true]:border-[#B42318]/40';
+  'h-12 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)] outline-none transition-shadow placeholder:text-white/35 focus:border-brand-blue/60 focus:shadow-[0_0_0_4px_rgb(43_136_216/0.18)] aria-[invalid=true]:border-[#FF8A80]/50';
 
 /** Project launch card — selectable type pills and instant confirmation. */
 export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) {
@@ -180,30 +180,30 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
     <LiquidSurface className="overflow-hidden rounded-[34px] p-6 sm:p-8 md:p-12">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_0%_0%,rgb(43_136_216/0.10),transparent_40%),radial-gradient(circle_at_100%_100%,rgb(90_193_90/0.10),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_0%_0%,rgb(43_136_216/0.14),transparent_42%),radial-gradient(circle_at_100%_100%,rgb(90_193_90/0.12),transparent_42%)]"
       />
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <h3 id="contact-title" className="font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-ink md:text-[2.5rem]">
+          <h3 id="contact-title" className="font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] text-white md:text-[2.5rem]">
             בוא נבנה את הדבר הבא.
           </h3>
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/60 md:text-lg">
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-white/60 md:text-lg">
             ספר לנו בכמה מילים על הפרויקט — ונחזור אליך עם כיוון ראשוני והצעה מותאמת.
           </p>
           <ol className="mt-10 flex flex-col gap-6">
             {steps.map((step, index) => (
               <li key={step.title} className="flex items-start gap-4">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/85 font-display text-[15px] font-semibold text-brand-blue-deep shadow-[inset_0_1px_1px_rgb(255_255_255/0.9),0_0_0_1px_rgb(11_13_18/0.06)]">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/[0.07] font-display text-[15px] font-semibold text-brand-blue-soft shadow-[inset_0_1px_1px_rgb(255_255_255/0.18),0_0_0_1px_rgb(255_255_255/0.1)]">
                   {index + 1}
                 </span>
                 <div>
-                  <p className="text-[16px] font-semibold text-ink">{step.title}</p>
-                  <p className="mt-0.5 text-[14.5px] text-ink/55">{step.text}</p>
+                  <p className="text-[16px] font-semibold text-white">{step.title}</p>
+                  <p className="mt-0.5 text-[14.5px] text-white/55">{step.text}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-[1.05rem] font-medium text-brand-blue-deep">{brand.slogan}</p>
+          <p className="mt-10 text-[1.05rem] font-medium text-brand-blue-soft">{brand.slogan}</p>
         </div>
 
         <div className="relative">
@@ -222,15 +222,15 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                   initial={{ scale: 0.4, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ ...spring, delay: 0.1 }}
-                  className="grid size-20 place-items-center rounded-[26px] bg-brand-green/15 text-brand-green-deep shadow-[inset_0_1px_1px_rgb(255_255_255/0.9)]"
+                  className="grid size-20 place-items-center rounded-[26px] bg-brand-green/15 text-brand-green shadow-[inset_0_1px_1px_rgb(255_255_255/0.2)]"
                 >
                   <CheckCircleIcon weight="duotone" className="size-11" />
                 </motion.span>
-                <h4 className="mt-7 font-display text-[1.75rem] font-semibold text-ink">הפנייה התקבלה!</h4>
-                <p className="mt-3 max-w-sm text-[16px] leading-relaxed text-ink/60">
+                <h4 className="mt-7 font-display text-[1.75rem] font-semibold text-white">הפנייה התקבלה!</h4>
+                <p className="mt-3 max-w-sm text-[16px] leading-relaxed text-white/60">
                   תודה, {submitted.name}. נחזור אליך בהקדם עם כיוון ראשוני לפרויקט.
                 </p>
-                <span className="mt-4 rounded-full bg-ink/[0.05] px-3 py-1 text-[13px] font-medium text-ink/60">
+                <span className="mt-4 rounded-full bg-white/[0.07] px-3 py-1 text-[13px] font-medium text-white/65">
                   סוג הפרויקט: {submitted.typeLabel}
                 </span>
                 <LiquidButton variant="glass" onClick={reset} className="mt-8">
@@ -251,7 +251,7 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                 className="flex flex-col gap-7"
               >
                 <fieldset>
-                  <legend className="mb-3 text-[13px] font-medium text-ink/55">סוג הפרויקט</legend>
+                  <legend className="mb-3 text-[13px] font-medium text-white/55">סוג הפרויקט</legend>
                   <div className="flex flex-wrap gap-2">
                     {projectTypeOptions.map((option) => (
                       <Pill
@@ -267,7 +267,7 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                 </fieldset>
 
                 <fieldset>
-                  <legend className="mb-3 text-[13px] font-medium text-ink/55">תקציב משוער</legend>
+                  <legend className="mb-3 text-[13px] font-medium text-white/55">תקציב משוער</legend>
                   <div className="flex flex-wrap gap-2">
                     {budgetOptions.map((option) => (
                       <Pill
@@ -289,8 +289,8 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <span className="mt-3 flex items-center gap-2 rounded-2xl bg-brand-gold/15 px-3.5 py-2.5 text-[14px] font-medium text-ink/80">
-                          <GiftIcon weight="duotone" className="size-5 shrink-0 text-brand-gold-deep" />
+                        <span className="mt-3 flex items-center gap-2 rounded-2xl bg-brand-gold/10 px-3.5 py-2.5 text-[14px] font-medium text-white/85 shadow-[0_0_0_1px_rgb(242_202_56/0.2)]">
+                          <GiftIcon weight="duotone" className="size-5 shrink-0 text-brand-gold" />
                           <span>
                             הפרויקט שלך כולל את אפליקציית{' '}
                             <span lang="en" className="whitespace-nowrap font-brand font-semibold">

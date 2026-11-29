@@ -6,9 +6,10 @@ export interface NavLink {
 }
 
 export const navLinks: readonly NavLink[] = [
-  { id: 'standard', label: 'הסטנדרט' },
+  { id: 'advantage', label: 'היתרון שלנו' },
   { id: 'control', label: 'QWER Control', latin: true },
-  { id: 'work', label: 'עבודות' },
+  { id: 'work', label: 'תיק עבודות' },
+  { id: 'founder', label: 'מי עומד מאחורי קווריו' },
 ];
 
 export const sectionIds = navLinks.map((link) => link.id);

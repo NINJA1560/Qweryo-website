@@ -1,14 +1,14 @@
 /**
- * Soft drifting brand caustics behind the whole page (12–16% opacity).
- * Pure radial gradients animated on transform only — no filters, GPU-cheap.
+ * Soft drifting brand caustics on the OLED canvas (10–16% opacity) plus a fine
+ * film grain that prevents gradient banding. Transform-only animation, no filters.
  */
 export function AmbientCaustics() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-obsidian">
       <div className="caustic caustic-blue" />
       <div className="caustic caustic-gold" />
       <div className="caustic caustic-green" />
-      <div className="absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(ellipse_at_top,rgb(255_255_255/0.85),rgb(255_255_255/0)_70%)]" />
+      <div className="film-grain absolute inset-0" />
     </div>
   );
 }

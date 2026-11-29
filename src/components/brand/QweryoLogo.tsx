@@ -122,7 +122,7 @@ export function QweryoLogo({
         <span
           lang="en"
           className={cn(
-            'font-brand text-[1.15rem] font-extrabold leading-none tracking-[-0.03em] text-ink',
+            'font-brand text-[1.15rem] font-extrabold leading-none tracking-[-0.03em] text-white',
             wordmarkClassName,
           )}
         >

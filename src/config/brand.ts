@@ -35,14 +35,34 @@ export interface BrandAssets {
   logoSrc?: string;
 }
 
+export interface FounderConfig {
+  nameHe: string;
+  nameEn: string;
+  roleHe: string;
+  roleEn: string;
+  /**
+   * Transparent cut-out portrait served from /public (PNG fallback + WebP).
+   * If the files are missing, a branded fallback renders instead.
+   */
+  portraitSrc: string;
+  portraitWebp: string;
+  portraitWidth: number;
+  portraitHeight: number;
+  /** Hovering 3D logo position inside the portrait, in % — anchors its glow. */
+  logoFocus: { x: number; y: number };
+}
+
 export interface BrandConfig {
   brandNameHe: string;
   brandNameEn: string;
   slogan: string;
+  /** One-line positioning used in meta copy and the founder section. */
+  mission: string;
   colors: BrandColors;
   /** QWER Control is included for every website project from this price (₪). */
   qwerControlMinPrice: number;
   productName: string;
+  founder: FounderConfig;
   contact: ContactConfig;
   assets: BrandAssets;
 }
@@ -51,9 +71,21 @@ export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
   brandNameEn: 'QWERYO',
   slogan: 'תחשוב קדימה, תחשוב קווריו.',
+  mission: 'פיתוח אתרים ועיצוב UI/UX ברמה הגבוהה בישראל — במחיר הוגן ונגיש, בלי תקורות מנופחות.',
   colors: { blue: '#2B88D8', gold: '#F2CA38', green: '#5AC15A' },
   qwerControlMinPrice: 10000,
   productName: 'QWER Control',
+  founder: {
+    nameHe: 'אברהם רוקני',
+    nameEn: 'Avraham Rokni',
+    roleHe: 'מייסד ומפתח ראשי',
+    roleEn: 'Founder & Lead Developer',
+    portraitSrc: '/images/founder.png',
+    portraitWebp: '/images/founder.webp',
+    portraitWidth: 1110,
+    portraitHeight: 1147,
+    logoFocus: { x: 17.5, y: 35 },
+  },
   contact: { email: '', whatsapp: '' },
   assets: {},
 };

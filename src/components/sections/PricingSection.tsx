@@ -6,7 +6,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { tiers, type Tier } from '@/data/tiers';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
-import { qwerControlThreshold } from '@/lib/format';
+import { productNameNoBreak, qwerControlThreshold } from '@/lib/format';
 
 export function PricingSection() {
   const scrollTo = useScrollToSection();
@@ -21,16 +21,17 @@ export function PricingSection() {
     <section id="pricing" aria-labelledby="pricing-title" className="relative py-28 md:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          eyebrowIcon={<StackIcon weight="duotone" className="size-4 text-brand-green-deep" />}
-          eyebrow="מסלולים"
+          index="05"
+          eyebrowIcon={<StackIcon weight="duotone" className="size-4 text-brand-green" />}
+          eyebrow="מסלולים שקופים"
           titleId="pricing-title"
           title={
             <>
-              <span className="block">שני מסלולים.</span>
-              רמה אחת — הכי גבוהה.
+              <span className="block">תמחור שקוף.</span>
+              רמה בלי פשרות.
             </>
           }
-          description={`בוחרים את היקף הפרויקט, ואנחנו דואגים לכל השאר. מ־${qwerControlThreshold} — אפליקציית ניהול מותאמת אישית כלולה.`}
+          description={`בוחרים את היקף הפרויקט — ומקבלים את אותה רמת עיצוב והנדסה, במחיר הוגן ונגיש. מ־${qwerControlThreshold}, אפליקציית ${productNameNoBreak} כלולה.`}
         />
 
         <div className="mt-16 grid gap-6 md:mt-20 lg:grid-cols-2">

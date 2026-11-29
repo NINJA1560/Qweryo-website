@@ -13,7 +13,7 @@ export function QwerControlBadge({ className, note }: QwerControlBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full bg-white/80 py-1 ps-1.5 pe-2.5 text-[12px] font-semibold text-ink shadow-[inset_0_1px_1px_rgb(255_255_255/0.9),0_0_0_1px_rgb(11_13_18/0.06)]',
+        'inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] py-1 ps-1.5 pe-2.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.18),0_0_0_1px_rgb(255_255_255/0.1)]',
         className,
       )}
     >
@@ -21,7 +21,7 @@ export function QwerControlBadge({ className, note }: QwerControlBadgeProps) {
       <span lang="en" dir="ltr" className="font-brand tracking-[-0.01em]">
         {brand.productName}
       </span>
-      {note ? <span className="font-medium text-ink/55">{note}</span> : null}
+      {note ? <span className="font-medium text-white/55">{note}</span> : null}
     </span>
   );
 }

@@ -4,11 +4,12 @@ import { Toaster } from 'sonner';
 import { AmbientCaustics } from '@/components/layout/AmbientCaustics';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { AdvantageSection } from '@/components/sections/AdvantageSection';
+import { FounderSection } from '@/components/sections/FounderSection';
 import { Hero } from '@/components/sections/Hero';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
 import { PricingSection } from '@/components/sections/PricingSection';
 import { QwerControlSection } from '@/components/sections/QwerControlSection';
-import { StandardSection } from '@/components/sections/StandardSection';
 import { spring } from '@/lib/motion';
 
 export default function App() {
@@ -19,7 +20,7 @@ export default function App() {
       <ReactLenis root options={{ lerp: 0.1, smoothWheel: !reducedMotion, anchors: false }} />
       <a
         href="#main"
-        className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:start-3"
+        className="sr-only z-[60] rounded-full bg-pearl px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:start-3"
       >
         דלג לתוכן הראשי
       </a>
@@ -28,9 +29,10 @@ export default function App() {
         <SiteHeader />
         <main id="main" className="relative z-10">
           <Hero />
-          <StandardSection />
+          <AdvantageSection />
           <QwerControlSection />
           <PortfolioSection />
+          <FounderSection />
           <PricingSection />
         </main>
         <SiteFooter />
@@ -38,6 +40,7 @@ export default function App() {
       <Toaster
         position="top-center"
         dir="rtl"
+        theme="dark"
         offset={{ top: 96 }}
         mobileOffset={{ top: 92 }}
         gap={10}

@@ -1,6 +1,5 @@
 import {
   IconArticle,
-  IconBell,
   IconBuildingStore,
   IconCash,
   IconDeviceDesktop,
@@ -36,9 +35,11 @@ import {
   orderCities,
   PRICE_RULES,
   salePriceOf,
+  stockLabels,
   type BlogCategory,
   type Device,
   type Mode,
+  type StockStatus,
 } from './simulatorData';
 import type { SimulatorAction, SimulatorState } from './useSimulator';
 
@@ -51,8 +52,13 @@ const deviceOptions = [
 
 const modeOptions = [
   { value: 'store', label: 'ניהול חנות', icon: <IconBuildingStore className="size-[18px]" stroke={ICON_STROKE} /> },
-  { value: 'blog', label: 'ניהול בלוג', icon: <IconArticle className="size-[18px]" stroke={ICON_STROKE} /> },
+  { value: 'blog', label: 'ניהול בלוג ותוכן', icon: <IconArticle className="size-[18px]" stroke={ICON_STROKE} /> },
 ] as const;
+
+const stockOptions = (Object.keys(stockLabels) as StockStatus[]).map((value) => ({
+  value,
+  label: stockLabels[value],
+}));
 
 const categoryOptions = (Object.keys(blogCategoryLabels) as BlogCategory[]).map((value) => ({
   value,
@@ -60,17 +66,17 @@ const categoryOptions = (Object.keys(blogCategoryLabels) as BlogCategory[]).map(
 }));
 
 function FieldLabel({ children }: { children: ReactNode }) {
-  return <p className="mb-2 text-[12.5px] font-medium text-ink/45">{children}</p>;
+  return <p className="mb-2 text-[12.5px] font-medium text-white/50">{children}</p>;
 }
 
 function Metric({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
     <div className="glass-lite min-w-0 rounded-2xl p-3">
-      <div className="flex items-center gap-1.5 text-ink/45">
+      <div className="flex items-center gap-1.5 text-white/50">
         <span className="hidden shrink-0 sm:block">{icon}</span>
         <span className="truncate text-[11.5px] font-medium">{label}</span>
       </div>
-      <div className="mt-1.5 font-display text-[1.15rem] font-semibold leading-none text-ink sm:text-xl">
+      <div className="mt-1.5 font-display text-[1.15rem] font-semibold leading-none text-white sm:text-xl">
         {children}
       </div>
     </div>
@@ -78,46 +84,30 @@ function Metric({ icon, label, children }: { icon: ReactNode; label: string; chi
 }
 
 const rowTone = {
-  gold: 'bg-brand-gold/20 text-brand-gold-deep',
-  green: 'bg-brand-green/15 text-brand-green-deep',
+  gold: 'bg-brand-gold/15 text-brand-gold',
+  green: 'bg-brand-green/15 text-brand-green',
 } as const;
 
-function ToggleRow({
-  icon,
-  title,
-  subtitle,
-  checked,
-  onChange,
-  tone,
-}: {
-  icon: ReactNode;
-  title: string;
-  subtitle: string;
-  checked: boolean;
-  onChange: (value: boolean) => void;
-  tone: keyof typeof rowTone;
-}) {
+function RowIcon({ tone, children }: { tone: keyof typeof rowTone; children: ReactNode }) {
+  return <span className={cn('grid size-9 shrink-0 place-items-center rounded-xl', rowTone[tone])}>{children}</span>;
+}
+
+function RowText({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className={cn('grid size-9 shrink-0 place-items-center rounded-xl', rowTone[tone])}>{icon}</span>
-        <div className="min-w-0">
-          <p className="text-[15px] font-medium text-ink">{title}</p>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.p
-              key={subtitle}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-              className="truncate text-[12.5px] text-ink/50"
-            >
-              {subtitle}
-            </motion.p>
-          </AnimatePresence>
-        </div>
-      </div>
-      <Switch checked={checked} onChange={onChange} label={title} tone={tone} />
+    <div className="min-w-0">
+      <p className="text-[15px] font-medium text-white">{title}</p>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.p
+          key={subtitle}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.18 }}
+          className="truncate text-[12.5px] text-white/50"
+        >
+          {subtitle}
+        </motion.p>
+      </AnimatePresence>
     </div>
   );
 }
@@ -141,7 +131,7 @@ function StepButton({
       aria-label={label}
       whileTap={disabled ? undefined : { scale: 0.88 }}
       transition={spring}
-      className="grid size-9 place-items-center rounded-full bg-white text-ink shadow-[0_1px_2px_rgb(11_13_18/0.1),0_0_0_1px_rgb(11_13_18/0.04)] transition-opacity disabled:opacity-35"
+      className="grid size-9 place-items-center rounded-full bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.2)] transition-[opacity,background-color] hover:bg-white/[0.18] disabled:opacity-35"
     >
       {children}
     </motion.button>
@@ -157,27 +147,13 @@ export interface ControllerPanelProps {
 
 /** The QWER Control app — every control writes straight to the live preview. */
 export function ControllerPanel({ state, dispatch, visitors, className }: ControllerPanelProps) {
-  const simulateOrder = () => {
-    if (!state.inStock) {
-      dispatch({ type: 'recordWaitlist' });
-      toast.custom(
-        () => (
-          <GlassToast
-            tone="gold"
-            icon={<IconBell className="size-5" stroke={ICON_STROKE} />}
-            title="לקוח הצטרף לרשימת ההמתנה"
-            description={`${demoStore.product.name} מסומן כאזל — נשלח לו עדכון כשהמוצר יחזור למלאי.`}
-            meta="עכשיו"
-          />
-        ),
-        { duration: 4200 },
-      );
-      return;
-    }
+  const displayPrice = state.sale ? salePriceOf(state.price) : state.price;
 
-    const amount = state.sale ? salePriceOf(state.price) : state.price;
+  const simulateOrder = () => {
+    const amount = displayPrice;
     const city = orderCities[Math.floor(Math.random() * orderCities.length)];
     const orderId = state.nextOrderId;
+    const unitsAfter = Math.max(1, state.unitsLeft - 1);
     dispatch({ type: 'recordOrder', amount });
     toast.custom(
       () => (
@@ -187,7 +163,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
           title={
             <>
               הזמנה חדשה התקבלה{' '}
-              <span dir="ltr" className="tabular-nums text-ink/45">
+              <span dir="ltr" className="tabular-nums text-white/45">
                 #{orderId}
               </span>
             </>
@@ -195,10 +171,11 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
           description={
             <>
               {demoStore.product.name} ·{' '}
-              <span dir="ltr" className="font-semibold tabular-nums text-ink">
+              <span dir="ltr" className="font-semibold tabular-nums text-white">
                 ₪{amount.toLocaleString('en-US')}
               </span>{' '}
               · {city}
+              {state.stock === 'low' ? ` · נותרו ${unitsAfter} יחידות` : ''}
             </>
           }
           meta="עכשיו"
@@ -256,20 +233,18 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
     );
   };
 
-  const displayPrice = state.sale ? salePriceOf(state.price) : state.price;
-
   return (
     <LiquidSurface className={cn('rounded-[30px] p-5 sm:p-6', className)}>
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.9),0_0_0_1px_rgb(11_13_18/0.05),0_6px_14px_-8px_rgb(11_13_18/0.25)]">
+          <span className="grid size-11 place-items-center rounded-2xl bg-white/[0.08] shadow-[inset_0_1px_1px_rgb(255_255_255/0.2),0_0_0_1px_rgb(255_255_255/0.08)]">
             <QweryoEmblem size={26} />
           </span>
           <div>
-            <p lang="en" dir="ltr" className="font-brand text-[17px] font-bold leading-tight tracking-[-0.02em] text-ink">
+            <p lang="en" dir="ltr" className="text-end font-brand text-[17px] font-bold leading-tight tracking-[-0.02em] text-white">
               {brand.productName}
             </p>
-            <p className="text-[13px] text-ink/50">
+            <p className="text-[13px] text-white/50">
               לוח בקרה ·{' '}
               <span lang="en" dir="ltr">
                 {demoStore.name} Store
@@ -277,7 +252,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
             </p>
           </div>
         </div>
-        <span className="flex items-center gap-1.5 rounded-full bg-brand-green/12 px-2.5 py-1 text-[12px] font-semibold text-brand-green-deep">
+        <span className="flex items-center gap-1.5 rounded-full bg-brand-green/15 px-2.5 py-1 text-[12px] font-semibold text-brand-green">
           <span className="relative flex size-1.5">
             <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
             <span className="relative inline-flex size-1.5 rounded-full bg-brand-green" />
@@ -305,13 +280,13 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
             value={state.mode}
             onChange={(mode) => dispatch({ type: 'setMode', mode })}
             layoutId="sim-mode-pill"
-            ariaLabel="בחירת מצב ניהול: חנות או בלוג"
+            ariaLabel="בחירת מצב ניהול: חנות או בלוג ותוכן"
             fullWidth
           />
         </div>
       </div>
 
-      <div className="mt-5 min-h-[25rem]">
+      <div className="mt-5 min-h-[26rem]">
         <AnimatePresence mode="wait" initial={false}>
           {state.mode === 'store' ? (
             <motion.div
@@ -335,12 +310,12 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
 
               <div className="glass-lite mt-4 rounded-[22px] px-4 pt-4 pb-1">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[#EEF4FB] to-[#FBF5E1]">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[radial-gradient(circle_at_50%_60%,rgb(242_202_56/0.25),rgb(255_255_255/0.04)_70%)]">
                     <LampArt className="size-10" glow={false} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] font-semibold text-ink">{demoStore.product.name}</p>
-                    <p dir="ltr" className="text-end text-[12px] text-ink/45 tabular-nums">
+                    <p className="truncate text-[15px] font-semibold text-white">{demoStore.product.name}</p>
+                    <p dir="ltr" className="text-end text-[12px] tabular-nums text-white/45">
                       SKU · {demoStore.product.sku}
                     </p>
                   </div>
@@ -348,19 +323,18 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
 
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[15px] font-medium text-ink">מחיר באתר</p>
-                    <p className="text-[12.5px] text-ink/50">
+                    <p className="text-[15px] font-medium text-white">מחיר באתר</p>
+                    <p className="text-[12.5px] text-white/50">
                       {state.sale ? (
                         <>
-                          במבצע:{' '}
-                          <AnimatedPrice value={displayPrice} className="font-semibold text-brand-gold-deep" />
+                          במבצע: <AnimatedPrice value={displayPrice} className="font-semibold text-brand-gold" />
                         </>
                       ) : (
                         `קפיצות של ₪${PRICE_RULES.step}`
                       )}
                     </p>
                   </div>
-                  <div dir="ltr" className="flex items-center gap-1 rounded-full bg-ink/[0.05] p-1">
+                  <div dir="ltr" className="flex items-center gap-1 rounded-full bg-white/[0.06] p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.4)]">
                     <StepButton
                       onClick={() => dispatch({ type: 'adjustPrice', delta: -PRICE_RULES.step })}
                       disabled={state.price <= PRICE_RULES.min}
@@ -370,7 +344,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
                     </StepButton>
                     <AnimatedPrice
                       value={state.price}
-                      className="min-w-[4.75rem] justify-center font-display text-lg font-semibold text-ink"
+                      className="min-w-[4.75rem] justify-center font-display text-lg font-semibold text-white"
                     />
                     <StepButton
                       onClick={() => dispatch({ type: 'adjustPrice', delta: PRICE_RULES.step })}
@@ -382,23 +356,43 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
                   </div>
                 </div>
 
-                <div className="mt-2 divide-y divide-ink/[0.06] border-t border-ink/[0.06]">
-                  <ToggleRow
-                    icon={<IconRosetteDiscount className="size-5" stroke={ICON_STROKE} />}
-                    title="מבצע השקה"
-                    subtitle={state.sale ? 'פעיל · 20% הנחה מוצגת באתר' : 'כבוי · מחיר רגיל'}
-                    checked={state.sale}
-                    onChange={(value) => dispatch({ type: 'setSale', value })}
-                    tone="gold"
-                  />
-                  <ToggleRow
-                    icon={<IconPackage className="size-5" stroke={ICON_STROKE} />}
-                    title="זמין במלאי"
-                    subtitle={state.inStock ? 'לקוחות יכולים להזמין' : 'מוצג באתר כ״אזל מהמלאי״'}
-                    checked={state.inStock}
-                    onChange={(value) => dispatch({ type: 'setStock', value })}
-                    tone="green"
-                  />
+                <div className="mt-2 divide-y divide-white/[0.07] border-t border-white/[0.07]">
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <RowIcon tone="gold">
+                        <IconRosetteDiscount className="size-5" stroke={ICON_STROKE} />
+                      </RowIcon>
+                      <RowText
+                        title="מבצע השקה"
+                        subtitle={state.sale ? 'פעיל · 20% הנחה מוצגת באתר' : 'כבוי · מחיר רגיל'}
+                      />
+                    </div>
+                    <Switch
+                      checked={state.sale}
+                      onChange={(value) => dispatch({ type: 'setSale', value })}
+                      label="מבצע השקה"
+                      tone="gold"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <RowIcon tone="green">
+                        <IconPackage className="size-5" stroke={ICON_STROKE} />
+                      </RowIcon>
+                      <RowText
+                        title="סטטוס מלאי"
+                        subtitle={state.stock === 'in' ? 'זמין להזמנה מיידית' : `נותרו ${state.unitsLeft} יחידות`}
+                      />
+                    </div>
+                    <SegmentedControl<StockStatus>
+                      options={stockOptions}
+                      value={state.stock}
+                      onChange={(value) => dispatch({ type: 'setStock', value })}
+                      layoutId="sim-stock-pill"
+                      ariaLabel="סטטוס מלאי"
+                      size="sm"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -428,7 +422,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
               </div>
 
               <div className="glass-lite mt-4 rounded-[22px] p-4">
-                <label htmlFor="sim-post-title" className="mb-2 block text-[12.5px] font-medium text-ink/45">
+                <label htmlFor="sim-post-title" className="mb-2 block text-[12.5px] font-medium text-white/50">
                   כותרת הפוסט
                 </label>
                 <input
@@ -439,10 +433,10 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') publishPost();
                   }}
-                  className="h-12 w-full rounded-2xl border border-ink/[0.08] bg-white/90 px-4 text-[15px] text-ink shadow-[inset_0_1px_2px_rgb(11_13_18/0.05)] outline-none transition-shadow placeholder:text-ink/35 focus:border-brand-blue/40 focus:shadow-[0_0_0_4px_rgb(43_136_216/0.12)]"
+                  className="h-12 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[15px] text-white outline-none transition-shadow placeholder:text-white/35 focus:border-brand-blue/60 focus:shadow-[0_0_0_4px_rgb(43_136_216/0.18)]"
                   placeholder="על מה נכתוב היום?"
                 />
-                <p className="mt-4 mb-2 text-[12.5px] font-medium text-ink/45">קטגוריה</p>
+                <p className="mt-4 mb-2 text-[12.5px] font-medium text-white/50">קטגוריה</p>
                 <SegmentedControl<BlogCategory>
                   options={categoryOptions}
                   value={state.draftCategory}

@@ -29,7 +29,7 @@ function SyncChip({ syncing }: { syncing: boolean }) {
     <span
       className={cn(
         'flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold transition-colors duration-300',
-        syncing ? 'bg-brand-blue/12 text-brand-blue-deep' : 'bg-brand-green/12 text-brand-green-deep',
+        syncing ? 'bg-brand-blue/20 text-brand-blue-soft' : 'bg-brand-green/15 text-brand-green',
       )}
     >
       {syncing ? (
@@ -47,12 +47,12 @@ function SyncChip({ syncing }: { syncing: boolean }) {
 
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative h-full w-full rounded-[54px] bg-linear-to-b from-white to-[#E4E9F0] p-[10px] shadow-[inset_0_1px_1px_rgb(255_255_255/0.95),0_0_0_1px_rgb(11_13_18/0.08),0_40px_70px_-30px_rgb(11_13_18/0.45)]">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[45px] bg-white shadow-[0_0_0_1px_rgb(11_13_18/0.06)]">
-        <div className="relative flex h-12 shrink-0 items-center justify-between px-7 text-[14px] font-semibold text-ink" dir="ltr">
+    <div className="relative h-full w-full rounded-[54px] bg-linear-to-b from-[#3A414F] via-[#1C212B] to-[#2A303B] p-[10px] shadow-[inset_0_1px_1px_rgb(255_255_255/0.35),0_0_0_1px_rgb(255_255_255/0.08),0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[45px] bg-obsidian-raised shadow-[0_0_0_1px_rgb(0_0_0/0.6)]">
+        <div className="relative flex h-12 shrink-0 items-center justify-between px-7 text-[14px] font-semibold text-white" dir="ltr">
           <span className="tabular-nums">9:41</span>
-          <span className="absolute top-2.5 left-1/2 h-[30px] w-[100px] -translate-x-1/2 rounded-full bg-ink" />
-          <span className="flex items-center gap-1 text-ink">
+          <span className="absolute top-2.5 left-1/2 h-[30px] w-[100px] -translate-x-1/2 rounded-full bg-black" />
+          <span className="flex items-center gap-1 text-white">
             <IconAntennaBars5 className="size-4" stroke={2} />
             <IconWifi className="size-4" stroke={2} />
             <IconBattery3 className="size-5" stroke={1.75} />
@@ -60,7 +60,7 @@ function PhoneFrame({ children }: { children: ReactNode }) {
         </div>
         <div className="min-h-0 flex-1">{children}</div>
         <div className="flex h-7 shrink-0 items-center justify-center">
-          <span className="h-[5px] w-32 rounded-full bg-ink/85" />
+          <span className="h-[5px] w-32 rounded-full bg-white/80" />
         </div>
       </div>
     </div>
@@ -92,7 +92,7 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
   const summary =
     state.mode === 'store'
       ? `האתר מציג עכשיו: מחיר ₪${displayPrice}${state.sale ? ', מבצע השקה פעיל' : ''}, ${
-          state.inStock ? 'המוצר במלאי' : 'המוצר אזל מהמלאי'
+          state.stock === 'in' ? 'המוצר במלאי' : `יחידות אחרונות, נותרו ${state.unitsLeft}`
         }.`
       : `הפוסט העדכני באתר: ${state.posts[0]?.title ?? ''}.`;
 
@@ -111,11 +111,11 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
       {/* Caustic light pooled inside the stage */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgb(43_136_216/0.12),transparent_45%),radial-gradient(circle_at_85%_30%,rgb(242_202_56/0.14),transparent_45%),radial-gradient(circle_at_50%_95%,rgb(90_193_90/0.12),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgb(43_136_216/0.16),transparent_45%),radial-gradient(circle_at_85%_30%,rgb(242_202_56/0.1),transparent_45%),radial-gradient(circle_at_50%_95%,rgb(90_193_90/0.13),transparent_50%)]"
       />
 
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
-        <p className="text-[13px] font-medium text-ink/50">
+        <p className="text-[13px] font-medium text-white/55">
           תצוגה חיה · {state.device === 'desktop' ? 'מחשב' : 'טלפון'}
         </p>
         <SyncChip syncing={syncing} />
@@ -131,15 +131,15 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
               exit={{ opacity: 0, scale: 0.97, y: -6 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               aria-hidden
-              className="w-full overflow-hidden rounded-[20px] bg-white/80 shadow-[inset_0_1px_1px_rgb(255_255_255/0.95),0_0_0_1px_rgb(11_13_18/0.06),0_30px_60px_-30px_rgb(11_13_18/0.35)]"
+              className="w-full overflow-hidden rounded-[20px] bg-obsidian-raised shadow-[inset_0_1px_1px_rgb(255_255_255/0.12),0_0_0_1px_rgb(255_255_255/0.08),0_34px_70px_-30px_rgb(0_0_0/0.9)]"
             >
-              <div className="flex items-center gap-3 border-b border-ink/[0.06] bg-white/70 px-3.5 py-2.5" dir="ltr">
+              <div className="flex items-center gap-3 border-b border-white/[0.06] bg-white/[0.04] px-3.5 py-2.5" dir="ltr">
                 <span className="flex gap-1.5">
-                  <span className="size-2.5 rounded-full bg-ink/[0.13]" />
-                  <span className="size-2.5 rounded-full bg-ink/[0.13]" />
-                  <span className="size-2.5 rounded-full bg-ink/[0.13]" />
+                  <span className="size-2.5 rounded-full bg-white/[0.16]" />
+                  <span className="size-2.5 rounded-full bg-white/[0.16]" />
+                  <span className="size-2.5 rounded-full bg-white/[0.16]" />
                 </span>
-                <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-full bg-ink/[0.045] px-3 py-1 text-[12px] text-ink/55">
+                <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1 text-[12px] text-white/55">
                   <IconLock className="size-3 shrink-0" stroke={2} />
                   <span className="truncate">{domain}</span>
                 </span>

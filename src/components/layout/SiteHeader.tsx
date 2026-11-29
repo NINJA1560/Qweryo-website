@@ -33,7 +33,7 @@ export function SiteHeader() {
         transition={{ ...spring, delay: 0.15 }}
         className={cn(
           'mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full ps-4 pe-2 transition-[background-color,box-shadow] duration-500 sm:ps-5',
-          scrolled && 'bg-white/75 shadow-[inset_0_1px_1px_rgb(255_255_255/0.95),0_0_0_1px_rgb(11_13_18/0.05),0_20px_44px_-18px_rgb(11_13_18/0.16)]',
+          scrolled && 'bg-[rgb(12_16_24/0.62)] shadow-[inset_0_1px_1px_rgb(255_255_255/0.22),0_24px_48px_-18px_rgb(0_0_0/0.85)]',
         )}
       >
         <a
@@ -45,7 +45,7 @@ export function SiteHeader() {
           <QweryoLogo size={34} wordmarkClassName="max-[359px]:hidden" />
         </a>
 
-        <nav aria-label="ניווט ראשי" className="hidden md:block">
+        <nav aria-label="ניווט ראשי" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = active === link.id;
@@ -56,15 +56,15 @@ export function SiteHeader() {
                     onClick={go(link.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative block rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-300',
-                      isActive ? 'text-ink' : 'text-ink/60 hover:text-ink',
+                      'relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors duration-300 xl:px-4',
+                      isActive ? 'text-white' : 'text-white/60 hover:text-white',
                     )}
                   >
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={spring}
-                        className="absolute inset-0 rounded-full bg-white/90 shadow-[inset_0_1px_1px_rgb(255_255_255/0.9),0_0_0_1px_rgb(11_13_18/0.04),0_6px_16px_-8px_rgb(11_13_18/0.2)]"
+                        className="absolute inset-0 rounded-full bg-white/[0.1] shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_0_0_1px_rgb(255_255_255/0.1)]"
                       />
                     ) : null}
                     <span
@@ -91,7 +91,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}
-            className="grid size-10 place-items-center rounded-full text-ink/75 transition-colors hover:bg-white/70 md:hidden"
+            className="grid size-10 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/[0.08] lg:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -107,7 +107,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={spring}
-            className="mx-auto mt-3 max-w-6xl rounded-[28px] p-2 md:hidden"
+            className="mx-auto mt-3 max-w-6xl rounded-[28px] bg-[rgb(12_16_24/0.7)] p-2 lg:hidden"
           >
             <nav aria-label="ניווט נייד">
               <ul className="flex flex-col">
@@ -116,12 +116,12 @@ export function SiteHeader() {
                     <a
                       href={`#${link.id}`}
                       onClick={go(link.id)}
-                      className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[17px] font-medium text-ink/80 transition-colors hover:bg-white/70"
+                      className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[17px] font-medium text-white/85 transition-colors hover:bg-white/[0.06]"
                     >
                       <span lang={link.latin ? 'en' : undefined} className={cn(link.latin && 'font-brand')}>
                         {link.label}
                       </span>
-                      <ArrowLeft className="size-4 text-ink/35" />
+                      <ArrowLeft className="size-4 text-white/35" />
                     </a>
                   </li>
                 ))}

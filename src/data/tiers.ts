@@ -1,12 +1,12 @@
 import { productNameNoBreak, qwerControlThreshold } from '@/lib/format';
 
-export type ProjectType = 'branding' | 'store' | 'flagship' | 'app' | 'redesign';
+export type ProjectType = 'business' | 'store' | 'flagship' | 'content' | 'redesign';
 
 export const projectTypeOptions: readonly { value: ProjectType; label: string }[] = [
-  { value: 'branding', label: 'אתר תדמית' },
+  { value: 'business', label: 'אתר תדמית / עסקי' },
   { value: 'store', label: 'חנות אונליין' },
   { value: 'flagship', label: 'אתר דגל' },
-  { value: 'app', label: 'אפליקציית ניהול' },
+  { value: 'content', label: 'בלוג ותוכן' },
   { value: 'redesign', label: 'עיצוב מחדש' },
 ];
 
@@ -18,7 +18,7 @@ export const budgetOptions: readonly { value: BudgetRange; label: string }[] = [
 ];
 
 export interface Tier {
-  id: 'branding' | 'flagship';
+  id: 'business' | 'flagship';
   name: string;
   tagline: string;
   priceLabel: string;
@@ -32,34 +32,34 @@ export interface Tier {
 
 export const tiers: readonly Tier[] = [
   {
-    id: 'branding',
-    name: 'אתר תדמית מתקדם',
-    tagline: 'לעסקים שרוצים נוכחות דיגיטלית חדה, מהירה ומרשימה.',
-    priceLabel: 'הצעת מחיר מותאמת',
-    priceNote: 'לפי היקף הפרויקט',
+    id: 'business',
+    name: 'אתר תדמית / עסקי מתקדם',
+    tagline: 'נוכחות דיגיטלית חדה, מהירה ומרשימה — בתמחור ההוגן של QWERYO.',
+    priceLabel: 'תמחור הוגן ושקוף',
+    priceNote: 'הצעה מותאמת להיקף הפרויקט',
     features: [
-      'עיצוב Liquid Glass מותאם אישית — אפס תבניות',
+      'עיצוב UI/UX מותאם אישית בסגנון Liquid Glass',
+      'בנייה רספונסיבית מלאה — מחשב, טאבלט וטלפון',
+      'אופטימיזציית SEO מלאה',
+      'אופטימיזציית מהירות וביצועים',
       'חוויית משתמש מושלמת בעברית (RTL)',
-      'אנימציות ומיקרו־אינטראקציות ב־60fps',
-      'התאמה מלאה למחשב, לטאבלט ולטלפון',
-      'מהירות טעינה מקסימלית ו־SEO טכני',
     ],
     cta: 'קבל הצעת מחיר',
-    preset: { type: 'branding', budget: 'under' },
+    preset: { type: 'business', budget: 'under' },
     featured: false,
   },
   {
     id: 'flagship',
-    name: 'אתר דגל / חנות',
-    tagline: `האתר המלא — עם אפליקציית ${productNameNoBreak} למחשב ולטלפון.`,
+    name: 'אתר דגל / חנות אונליין',
+    tagline: `הכל כלול — ועוד אפליקציית ${productNameNoBreak} למחשב ולטלפון, מותאמת אישית לניהול מלא של האתר.`,
     priceLabel: `החל מ־${qwerControlThreshold}`,
     priceNote: `כולל ${productNameNoBreak} למחשב ולטלפון`,
     features: [
       'כל מה שבמסלול התדמית, ועוד',
       'חנות אונליין או אתר דגל מורחב',
       `אפליקציית ${productNameNoBreak} מותאמת אישית — מחשב וטלפון`,
-      'ניהול מחירים, מבצעים ומלאי בזמן אמת',
-      'פרסום תוכן ועדכונים בלחיצה אחת',
+      'ניהול מוצרים, מחירים, מבצעים ומלאי בזמן אמת',
+      'פרסום תוכן ובלוג בלחיצה אחת',
       'התראות חיות על הזמנות ופניות',
     ],
     cta: 'התחל פרויקט דגל',

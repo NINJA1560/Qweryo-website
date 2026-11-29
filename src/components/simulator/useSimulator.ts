@@ -2,11 +2,13 @@ import { useReducer } from 'react';
 import {
   draftSuggestions,
   initialPosts,
+  LOW_STOCK_UNITS,
   PRICE_RULES,
   type BlogCategory,
   type BlogPost,
   type Device,
   type Mode,
+  type StockStatus,
 } from './simulatorData';
 
 export interface SimulatorState {
@@ -14,10 +16,11 @@ export interface SimulatorState {
   mode: Mode;
   price: number;
   sale: boolean;
-  inStock: boolean;
+  stock: StockStatus;
+  /** Remaining units while the product is flagged as "last units". */
+  unitsLeft: number;
   ordersToday: number;
   revenueToday: number;
-  waitlist: number;
   nextOrderId: number;
   posts: BlogPost[];
   nextPostId: number;
@@ -35,9 +38,8 @@ export type SimulatorAction =
   | { type: 'setMode'; mode: Mode }
   | { type: 'adjustPrice'; delta: number }
   | { type: 'setSale'; value: boolean }
-  | { type: 'setStock'; value: boolean }
+  | { type: 'setStock'; value: StockStatus }
   | { type: 'recordOrder'; amount: number }
-  | { type: 'recordWaitlist' }
   | { type: 'setDraftTitle'; title: string }
   | { type: 'setDraftCategory'; category: BlogCategory }
   | { type: 'publishPost'; views: number }
@@ -51,10 +53,10 @@ function createInitialState(device: Device): SimulatorState {
     mode: 'store',
     price: PRICE_RULES.initial,
     sale: false,
-    inStock: true,
+    stock: 'in',
+    unitsLeft: LOW_STOCK_UNITS,
     ordersToday: 12,
     revenueToday: 12 * PRICE_RULES.initial,
-    waitlist: 0,
     nextOrderId: 1043,
     posts: initialPosts,
     nextPostId: 3,
@@ -81,17 +83,17 @@ function reducer(state: SimulatorState, action: SimulatorAction): SimulatorState
     case 'setSale':
       return { ...state, sale: action.value, revision: state.revision + 1 };
     case 'setStock':
-      return { ...state, inStock: action.value, revision: state.revision + 1 };
+      if (action.value === state.stock) return state;
+      return { ...state, stock: action.value, unitsLeft: LOW_STOCK_UNITS, revision: state.revision + 1 };
     case 'recordOrder':
       return {
         ...state,
         ordersToday: state.ordersToday + 1,
         revenueToday: state.revenueToday + action.amount,
         nextOrderId: state.nextOrderId + 1,
+        unitsLeft: state.stock === 'low' ? Math.max(1, state.unitsLeft - 1) : state.unitsLeft,
         revision: state.revision + 1,
       };
-    case 'recordWaitlist':
-      return { ...state, waitlist: state.waitlist + 1, revision: state.revision + 1 };
     case 'setDraftTitle':
       return { ...state, draftTitle: action.title };
     case 'setDraftCategory':

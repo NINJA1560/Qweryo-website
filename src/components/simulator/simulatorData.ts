@@ -1,6 +1,15 @@
 export type Device = 'desktop' | 'mobile';
 export type Mode = 'store' | 'blog';
 export type BlogCategory = 'inspiration' | 'guides' | 'news';
+export type StockStatus = 'in' | 'low';
+
+export const stockLabels: Record<StockStatus, string> = {
+  in: 'במלאי',
+  low: 'יחידות אחרונות',
+};
+
+/** Units shown when the client marks the product as "last units". */
+export const LOW_STOCK_UNITS = 4;
 
 export const blogCategoryLabels: Record<BlogCategory, string> = {
   inspiration: 'השראה',
@@ -19,8 +28,8 @@ export interface BlogPost {
 /** The demo client inside the simulator. */
 export const demoStore = {
   name: 'Lumen',
-  domain: 'lumen-store.co.il',
-  journalDomain: 'lumen-store.co.il/journal',
+  domain: 'your-store.co.il',
+  journalDomain: 'your-store.co.il/blog',
   product: {
     name: 'מנורת שולחן Lumen',
     sku: 'LMN-01',

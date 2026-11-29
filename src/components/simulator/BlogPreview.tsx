@@ -6,9 +6,9 @@ import { blogCategoryLabels, demoStore, type BlogCategory, type BlogPost } from 
 import type { SimulatorState } from './useSimulator';
 
 const thumbTone: Record<BlogCategory, string> = {
-  inspiration: 'from-[#FBF0C8] to-[#F2CA38]/60',
-  guides: 'from-[#DCEBFA] to-[#2B88D8]/45',
-  news: 'from-[#DDF3DD] to-[#5AC15A]/50',
+  inspiration: 'from-brand-gold/45 to-brand-gold/5',
+  guides: 'from-brand-blue/50 to-brand-blue/5',
+  news: 'from-brand-green/45 to-brand-green/5',
 };
 
 function PostRow({ post, compact }: { post: BlogPost; compact: boolean }) {
@@ -24,7 +24,7 @@ function PostRow({ post, compact }: { post: BlogPost; compact: boolean }) {
         className={cn(
           'flex items-center gap-4 rounded-2xl transition-colors duration-700',
           compact ? 'p-2.5' : 'p-3',
-          post.fresh ? 'bg-brand-blue/[0.07] shadow-[0_0_0_1px_rgb(43_136_216/0.18)]' : 'bg-transparent',
+          post.fresh ? 'bg-brand-blue/[0.12] shadow-[0_0_0_1px_rgb(43_136_216/0.35)]' : 'bg-transparent',
         )}
       >
         <div
@@ -36,16 +36,16 @@ function PostRow({ post, compact }: { post: BlogPost; compact: boolean }) {
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-[12px]">
-            <span className="font-semibold text-brand-blue-deep">{blogCategoryLabels[post.category]}</span>
-            <span className="text-ink/35">·</span>
-            <span className="text-ink/45">{post.publishedLabel}</span>
+            <span className="font-semibold text-brand-blue-soft">{blogCategoryLabels[post.category]}</span>
+            <span className="text-white/30">·</span>
+            <span className="text-white/50">{post.publishedLabel}</span>
             {post.fresh ? (
               <span className="rounded-full bg-brand-blue px-2 py-0.5 text-[11px] font-semibold text-white">חדש</span>
             ) : null}
           </div>
           <p
             className={cn(
-              'mt-1 font-display font-semibold leading-snug text-ink',
+              'mt-1 font-display font-semibold leading-snug text-white',
               compact ? 'line-clamp-2 text-[15px]' : 'truncate text-[17px]',
             )}
           >
@@ -60,18 +60,18 @@ function PostRow({ post, compact }: { post: BlogPost; compact: boolean }) {
 export function BlogPreview({ state, variant }: { state: SimulatorState; variant: 'desktop' | 'mobile' }) {
   const compact = variant === 'mobile';
   return (
-    <div className="flex h-full flex-col bg-white" dir="rtl">
-      <nav className={cn('flex items-center justify-between border-b border-ink/[0.06]', compact ? 'px-5 pt-1 pb-3' : 'px-9 py-4')}>
+    <div className="flex h-full flex-col bg-obsidian-raised text-white" dir="rtl">
+      <nav className={cn('flex items-center justify-between border-b border-white/[0.06]', compact ? 'px-5 pt-1 pb-3' : 'px-9 py-4')}>
         <span className="flex items-baseline gap-1.5">
-          <span lang="en" className={cn('font-brand font-extrabold tracking-[-0.03em] text-ink', compact ? 'text-[19px]' : 'text-[22px]')}>
+          <span lang="en" className={cn('font-brand font-extrabold tracking-[-0.03em] text-white', compact ? 'text-[19px]' : 'text-[22px]')}>
             {demoStore.name}
           </span>
-          <span className="text-[14px] font-medium text-ink/45">היומן</span>
+          <span className="text-[14px] font-medium text-white/50">היומן</span>
         </span>
         {compact ? (
-          <IconSearch className="size-5 text-ink/60" stroke={1.5} />
+          <IconSearch className="size-5 text-white/60" stroke={1.5} />
         ) : (
-          <ul className="flex items-center gap-6 text-[14px] text-ink/55">
+          <ul className="flex items-center gap-6 text-[14px] text-white/55">
             {Object.values(blogCategoryLabels).map((label) => (
               <li key={label}>{label}</li>
             ))}
@@ -80,17 +80,17 @@ export function BlogPreview({ state, variant }: { state: SimulatorState; variant
       </nav>
 
       <header className={compact ? 'px-5 pt-5' : 'px-9 pt-7'}>
-        <h4 className={cn('font-display font-semibold tracking-[-0.02em] text-ink', compact ? 'text-[24px]' : 'text-[30px]')}>
+        <h4 className={cn('font-display font-semibold tracking-[-0.02em] text-white', compact ? 'text-[24px]' : 'text-[30px]')}>
           סיפורים על אור ועיצוב
         </h4>
-        <p className="mt-1 text-[14px] text-ink/50">רעיונות, מדריכים וחדשות מהסטודיו של Lumen.</p>
-        <p className="mt-3 flex items-center gap-3 text-[12.5px] text-ink/45">
+        <p className="mt-1 text-[14px] text-white/50">רעיונות, מדריכים וחדשות מהסטודיו של Lumen.</p>
+        <p className="mt-3 flex items-center gap-3 text-[12.5px] text-white/50">
           <span>
-            <AnimatedNumber value={state.viewsToday} className="font-semibold text-ink/65" /> קריאות היום
+            <AnimatedNumber value={state.viewsToday} className="font-semibold text-white/80" /> קריאות היום
           </span>
           <span className="flex items-center gap-1">
             <IconMessageCircle className="size-3.5" stroke={1.5} />
-            <AnimatedNumber value={state.comments} className="font-semibold text-ink/65" /> תגובות
+            <AnimatedNumber value={state.comments} className="font-semibold text-white/80" /> תגובות
           </span>
         </p>
       </header>

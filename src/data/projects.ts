@@ -1,75 +1,113 @@
 /**
- * QWERYO portfolio — the single source for the "עבודות" section.
+ * QWERYO portfolio — the single source for the "תיק עבודות" section.
  *
- * Adding a new website (works great straight from GitHub on a tablet):
- *   1. Copy one object in `projects` below and edit its fields.
- *   2. (Optional) drop a screenshot in /public/projects/ and set `cover`
- *      (e.g. "/projects/my-site.webp"). Without it, a crisp branded cover is generated.
- *   3. Commit — Vercel redeploys automatically.
+ * Adding a new website (works straight from GitHub on a tablet):
+ *   1. Upload a screenshot to /public/projects/  (e.g. /public/projects/my-site.webp).
+ *   2. Turn one of the reserved slots below into a live project:
+ *        isPlaceholder: false, fill title / url / category / description,
+ *        and set screenshotUrl: '/projects/my-site.webp'.
+ *   3. Commit — CI checks the build and Vercel redeploys automatically.
+ *
+ * A project without a screenshot (screenshotUrl: '') gets a crisp generated cover,
+ * so a missing image never shows as broken.
  */
 import type { BrandColorKey } from '@/config/brand';
 
-export type ProjectCategory = 'stores' | 'branding';
-
-export interface ProjectFilter {
-  id: ProjectCategory | 'all';
-  label: string;
-}
-
-export const projectFilters: readonly ProjectFilter[] = [
-  { id: 'all', label: 'הכל' },
-  { id: 'stores', label: 'חנויות' },
-  { id: 'branding', label: 'תדמית' },
-];
-
-export const categoryLabels: Record<ProjectCategory, string> = {
-  stores: 'חנות אונליין',
-  branding: 'אתר תדמית',
-};
+export type CoverStyle = 'engineering' | 'community' | 'store' | 'blank';
 
 export interface Project {
   /** Unique, URL-safe id. */
   id: string;
-  /** Client / project name as shown on the card. */
-  name: string;
-  /** Domain shown in the cover's address bar, without protocol. */
-  domain: string;
-  /** Live URL (opens in a new tab). */
+  /** Project / client name shown on the card. */
+  title: string;
+  /** Live URL (opens in a new tab). Leave '' for reserved slots. */
   url: string;
-  category: ProjectCategory;
-  /** One-line description (Hebrew). */
-  summary: string;
-  /** Short service tags. */
-  services: readonly string[];
+  /** Category label shown on the card (free Hebrew text). */
+  category: string;
+  /** One or two lines describing the work. */
+  description: string;
+  /** Screenshot path under /public, e.g. '/projects/tokar.webp'. '' → generated cover. */
+  screenshotUrl: string;
+  /** Short highlight tags. */
+  tags: readonly string[];
+  /** Brand colour that tints the generated cover and glow. */
+  accent: BrandColorKey;
+  /** Generated cover style used while there is no screenshot. */
+  coverStyle: CoverStyle;
   /** Shows the QWER Control badge when the client manages the site with the app. */
   qwerControl: boolean;
-  /** Brand colour that tints the generated cover. */
-  accent: BrandColorKey;
-  /** Optional screenshot path under /public (falls back to the generated cover). */
-  cover?: string;
+  /** Reserved slot — rendered as a frosted "פרויקט בפיתוח" frame. */
+  isPlaceholder: boolean;
 }
 
 export const projects: readonly Project[] = [
   {
-    id: 'tokar',
-    name: 'תוקאר הנדסה',
-    domain: 'tokar.co.il',
-    url: 'https://tokar.co.il',
-    category: 'branding',
-    summary: 'אתר תדמית לחברת הנדסה — מבנה ברור, עיצוב נקי ונוכחות דיגיטלית שמשדרת אמינות ומקצועיות.',
-    services: ['אתר תדמית', 'UI/UX', 'React'],
-    qwerControl: false,
+    id: 'tokar-engineering',
+    title: 'תוקאר הנדסה',
+    url: 'https://www.tokar.co.il',
+    category: 'אתר תדמית והנדסה',
+    description:
+      'אתר דגל מתקדם לחברת הנדסה ותשתיות, כולל אופטימיזציית ביצועים, ארכיטקטורה מהירה ו-SEO מלא.',
+    screenshotUrl: '',
+    tags: ['ביצועים', 'ארכיטקטורה מהירה', 'SEO מלא'],
     accent: 'blue',
+    coverStyle: 'engineering',
+    qwerControl: false,
+    isPlaceholder: false,
   },
   {
-    id: 'mehoobarim-lashtilim',
-    name: 'מחוברים לשתילים',
-    domain: 'mehoobarimlashtilim.vercel.app',
-    url: 'https://mehoobarimlashtilim.vercel.app',
-    category: 'stores',
-    summary: 'חנות אונליין לעולם השתילים והצמחים — חוויית קנייה ירוקה, מהירה ונוחה מכל מכשיר.',
-    services: ['חנות אונליין', 'UI/UX', 'ביצועים'],
-    qwerControl: true,
+    id: 'tokar-moreshet',
+    title: 'טוקר מורשת',
+    url: 'https://moreshet.tokar.co.il',
+    category: 'מרכז תוכן וקהילה',
+    description: 'אתר מקביל ומותאם אישית למורשת וקהילה, בנוי במהירות קצה ובממשק נקי ונגיש.',
+    screenshotUrl: '',
+    tags: ['מהירות קצה', 'ממשק נקי', 'נגישות'],
+    accent: 'gold',
+    coverStyle: 'community',
+    qwerControl: false,
+    isPlaceholder: false,
+  },
+
+  // ── Reserved slot #1 ─────────────────────────────────────────────────────
+  // Screenshot → /public/projects/<file>.webp, then set screenshotUrl: '/projects/<file>.webp',
+  // put the live link in `url`, fill the texts and flip isPlaceholder to false.
+  {
+    id: 'reserved-slot-1',
+    title: 'פרויקט בפיתוח',
+    url: '',
+    category: 'מקום שמור לעבודה הבאה',
+    description: '',
+    screenshotUrl: '',
+    tags: [],
     accent: 'green',
+    coverStyle: 'blank',
+    qwerControl: false,
+    isPlaceholder: true,
+  },
+
+  // ── Reserved slot #2 ─────────────────────────────────────────────────────
+  // Same as slot #1: /public/projects/<file>.webp + live URL, then isPlaceholder: false.
+  {
+    id: 'reserved-slot-2',
+    title: 'פרויקט בפיתוח',
+    url: '',
+    category: 'מקום שמור לעבודה הבאה',
+    description: '',
+    screenshotUrl: '',
+    tags: [],
+    accent: 'blue',
+    coverStyle: 'blank',
+    qwerControl: false,
+    isPlaceholder: true,
   },
 ];
+
+/** "https://www.tokar.co.il" → "tokar.co.il" */
+export function displayDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
