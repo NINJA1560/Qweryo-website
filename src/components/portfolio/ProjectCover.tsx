@@ -102,28 +102,11 @@ function StoreMock({ project }: { project: Project }) {
   );
 }
 
-function BlankMock() {
-  return (
-    <div className="relative h-full overflow-hidden bg-white/[0.02] p-5" dir="rtl">
-      <div className="h-full rounded-2xl border border-dashed border-white/15 p-4">
-        <span className="block h-2.5 w-24 animate-pulse rounded-full bg-white/10" />
-        <span className="mt-4 block h-2 w-40 animate-pulse rounded-full bg-white/[0.07]" />
-        <span className="mt-2 block h-2 w-32 animate-pulse rounded-full bg-white/[0.07]" />
-        <div className="mt-5 grid grid-cols-3 gap-2">
-          <span className="h-14 animate-pulse rounded-xl bg-white/[0.05]" />
-          <span className="h-14 animate-pulse rounded-xl bg-white/[0.05]" />
-          <span className="h-14 animate-pulse rounded-xl bg-white/[0.05]" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** Browser-framed cover: the real screenshot when provided, otherwise a branded vector mock. */
 export function ProjectCover({ project, className }: { project: Project; className?: string }) {
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(project.screenshotUrl) && !imageFailed;
-  const domain = project.url ? displayDomain(project.url) : 'בקרוב';
+  const domain = displayDomain(project.url);
 
   return (
     <div
@@ -159,10 +142,8 @@ export function ProjectCover({ project, className }: { project: Project; classNa
           <EngineeringMock project={project} />
         ) : project.coverStyle === 'community' ? (
           <CommunityMock project={project} />
-        ) : project.coverStyle === 'store' ? (
-          <StoreMock project={project} />
         ) : (
-          <BlankMock />
+          <StoreMock project={project} />
         )}
       </div>
     </div>

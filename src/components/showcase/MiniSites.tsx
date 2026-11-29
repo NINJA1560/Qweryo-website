@@ -83,7 +83,7 @@ export function StoreSite() {
 
 export function BrandingSite() {
   const services = [
-    { icon: IconRulerMeasure, title: 'תכנון מוקפד', text: 'מהשרטוט הראשון ועד ההיתר.' },
+    { icon: IconRulerMeasure, title: 'תכנון מדויק', text: 'מהשרטוט הראשון ועד ההיתר.' },
     { icon: IconBuildingBridge2, title: 'ביצוע מדויק', text: 'ניהול צוותים ולוחות זמנים.' },
     { icon: IconShieldCheck, title: 'פיקוח ובטיחות', text: 'בקרת איכות בכל שלב.' },
   ];

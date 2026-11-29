@@ -76,7 +76,7 @@ export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
   brandNameEn: 'QWERYO',
   slogan: 'תחשוב קדימה, תחשוב קווריו.',
-  mission: 'בניית אתרים ופתרונות תוכנה ברמה הגבוהה בישראל — בהתאמה מלאה ללקוח, במחיר הוגן ונגיש.',
+  mission: 'אתרים ואפליקציות ברמה של חברות הייטק — ישירות מהמפתח, בלי לשלם על משרדים מנופחים.',
   colors: { blue: '#2B88D8', gold: '#F2CA38', green: '#5AC15A' },
   qwerControlMinPrice: 10000,
   productName: 'QWER Control',

@@ -30,21 +30,13 @@ export function PlanCard({ plan, highlighted, dimmed, matchLabel, onChoose }: Pl
       transition={spring}
       className="relative h-full scroll-mt-32"
     >
-      {/* Active luminous glow when matched by the filter */}
-      <motion.div
-        aria-hidden
-        initial={false}
-        animate={{ opacity: highlighted ? 1 : 0 }}
-        transition={{ duration: 0.45 }}
-        className="glow-fade pointer-events-none absolute -inset-10 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgb(43_136_216/0.5),rgb(90_193_90/0.28)_40%,rgb(242_202_56/0.18)_60%,transparent_75%)]"
-      />
 
       <LiquidSurface
         blur={false}
         className={cn(
           'flex h-full flex-col rounded-[28px] bg-white/[0.05] p-6 transition-shadow duration-500 sm:p-7',
           (featured || highlighted) && 'liquid-rim-brand',
-          highlighted && 'shadow-[inset_0_1px_1px_rgb(255_255_255/0.3),0_0_0_1px_rgb(108_178_240/0.35),0_30px_70px_-24px_rgb(43_136_216/0.55)]',
+          highlighted && 'shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_0_0_1.5px_rgb(108_178_240/0.75),0_24px_48px_-20px_rgb(0_0_0/0.8)]',
         )}
       >
         <div className="flex min-h-7 flex-wrap items-center gap-2">

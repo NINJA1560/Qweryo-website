@@ -119,10 +119,6 @@ export function GlassSavingsCalculator() {
 
   return (
     <Reveal className="relative">
-      <div
-        aria-hidden
-        className="glow-fade pointer-events-none absolute -inset-x-10 -inset-y-14 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgb(43_136_216/0.14),transparent_55%),radial-gradient(ellipse_at_25%_70%,rgb(90_193_90/0.12),transparent_55%)]"
-      />
       <motion.div animate={ring} className="rounded-[34px]" style={{ boxShadow: RING_IDLE }}>
         <LiquidSurface
           id={SAVINGS_CALCULATOR_ID}
@@ -146,10 +142,10 @@ export function GlassSavingsCalculator() {
                 id={`${id}-title`}
                 className="mt-5 font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-white md:text-[2.1rem]"
               >
-                כמה תחסוך מול השוק?
+                כמה תחסכו מול השוק?
               </h3>
               <p className="mt-3 text-[1.02rem] leading-relaxed text-white/60">
-                בחר סוג פרויקט, הזז את הסליידר או הקלד את ההצעה שקיבלת — והחיסכון יתעדכן מיד.
+                בחרו סוג פרויקט, הזיזו את הסליידר או הקלידו את ההצעה שקיבלתם — והחיסכון יתעדכן מיד.
               </p>
 
               <fieldset className="mt-8">
@@ -303,7 +299,7 @@ export function GlassSavingsCalculator() {
                       className="flex items-center gap-2.5 rounded-2xl bg-brand-blue/15 px-4 py-3 text-[14.5px] font-semibold text-white shadow-[0_0_0_1px_rgb(43_136_216/0.35)]"
                     >
                       <ShieldCheck className="size-5 shrink-0 text-brand-blue-soft" strokeWidth={1.75} />
-                      כולל חיבור דומיין, SEO טכני מלא ומהירות קצה!
+                      כולל חיבור דומיין, SEO טכני מלא ואתר שנטען מהר!
                     </motion.p>
                   )}
                 </AnimatePresence>

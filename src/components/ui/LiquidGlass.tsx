@@ -149,7 +149,7 @@ const base =
 
 const variants: Record<LiquidButtonVariant, string> = {
   primary:
-    'bg-pearl text-ink shadow-[inset_0_-1px_0_rgb(11_13_18/0.12),0_10px_30px_-12px_rgb(255_255_255/0.35)] hover:bg-white hover:shadow-[inset_0_-1px_0_rgb(11_13_18/0.12),-18px_12px_38px_-14px_rgb(43_136_216/0.85),18px_12px_38px_-14px_rgb(90_193_90/0.7),0_18px_40px_-16px_rgb(242_202_56/0.75)]',
+    'bg-pearl text-ink shadow-[inset_0_-1px_0_rgb(11_13_18/0.12),0_10px_28px_-14px_rgb(255_255_255/0.3)] hover:bg-white hover:shadow-[inset_0_-1px_0_rgb(11_13_18/0.12),0_14px_32px_-14px_rgb(255_255_255/0.42)]',
   glass: 'liquid-surface text-white hover:bg-white/[0.1]',
   ghost: 'text-white/70 hover:bg-white/[0.06] hover:text-white',
 };

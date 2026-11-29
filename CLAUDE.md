@@ -21,6 +21,16 @@
   **Never force "Liquid Glass" in marketing copy**: Liquid Glass is only the CSS/UI identity of QWERYO's
   own site, not a limitation on what we build for clients.
 
+## Voice & copy — a real Israeli founder, not a template
+
+- Write like Avraham talks: first person singular ("אצלי", "אני מתקשר"), addressing visitors in the plural
+  ("אתם", "שלכם"), short sentences, plain words. Specific beats grand.
+- Never use robotic marketing buzzwords such as "הסטנדרט הגבוה בישראל", "ארכיטקטורת קצה", "ביצועי קצה",
+  "מהירות קצה", "חוויית משתמש מוקפדת", "פתרונות דיגיטליים מתקדמים", "ברמה עולמית", "עתידני", "פרימיום",
+  "שובר שוק" or "עוצרי נשימה".
+- No unverifiable metrics (scores, load times) — proof points must be things the client can check.
+- Wrap percentages like `20%–30%` in a `dir="ltr"` span with `tabular-nums`.
+
 ## Flagship rule — QWER Control (10,000 ₪+)
 
 **Websites and software projects priced at 10,000 ₪ and above include custom access to QWER Control** —
@@ -54,7 +64,7 @@ Install with `npm ci` only (the lockfile is the source of truth); `npm run dev` 
 | Canvas | OLED obsidian `#05070B` (`bg-obsidian`), raised panels `#0A0E15` (`obsidian-raised`) |
 | Glass surface | `bg-white/[0.06]` + `backdrop-blur-2xl backdrop-saturate-[180%]` (`.liquid-blur`) |
 | Rim / shadow | `1px` diagonal specular rim `border-white/15`; `inset 0 1px 1px rgba(255,255,255,0.28), 0 24px 48px -16px rgba(0,0,0,0.65)` |
-| Caustics | brand-colour glows at 10–16% behind key surfaces (wrap glow boxes in `.glow-fade`) — **never around the founder portrait** |
+| Ambient light | brand-colour caustics at 10–14% **only in the hero stage** (`Hero.tsx`, `BrowserShowcase`). No glow boxes behind regular sections, cards, pricing or portfolio — crisp `border-white/12`, obsidian surfaces, spacing and type carry the luxury. **Never any glow around the founder portrait or the logo in his hand.** |
 
 All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx`.
 
@@ -111,29 +121,35 @@ the inquiry form. Edit prices and texts only in `pricing.ts`.
 
 ## Portfolio (tablet-friendly, `src/data/projects.ts`)
 
-Real projects only — **תוקאר הנדסה** and **טוקר מורשת** — plus reserved slots (`isPlaceholder: true`)
-rendered as frosted "מקום שמור לפרויקט הבא" cards.
+Real, live projects only — **טוקאר הנדסה** (tokar.co.il) and **טוקאר מורשת** (moreshet.tokar.co.il). Both
+names are spelled "טוקאר". No empty "coming soon" boxes on the page.
 
-1. Upload a screenshot to `public/projects/` (WebP preferred, e.g. `public/projects/my-site.webp`).
-2. Turn a reserved slot into a live project: `isPlaceholder: false`, fill `title`, `url`, `category`,
-   `description`, `tags`, and set `screenshotUrl: '/projects/my-site.webp'`.
-3. Commit → CI → Vercel redeploys. An empty `screenshotUrl` renders a generated cover (never a broken image).
-4. Optional `metrics: { pageSpeed, loadTime, seoStatus }` renders three glass performance badges on the cover —
-   only for live projects, with real measured values (never on reserved slots).
+1. Upload a screenshot to `public/projects/` (WebP preferred; current files: `tokar.webp`, `moreshet.webp`).
+2. Append a new object to `projects` with `title`, `url`, `category`, a short human-story `description`,
+   three `proof` pills, `screenshotUrl`, `accent` and `coverStyle`.
+3. Commit → CI → Vercel redeploys. If a screenshot fails to load, a clean UI preview renders (never a broken image).
 
 ## Founder portrait
 
 - `public/images/founder.webp` (primary) + `founder.png` (fallback): a transparent cut-out of Avraham, keyed
   from the original studio photo; edges feathered with `.founder-feather` (radial + base fade).
 - **Founder's request: just him — no glow, lights or scenery around his figure or the QWERYO logo.**
+- Copy is personal ("נעים להכיר, אני אברהם."), ends with the sign-off `אברהם רוקני · מייסד ומפתח ראשי`, and is
+  followed by the "איך עובדים בפועל — בלי כאב ראש" 3-step strip (hairline dividers, no boxes).
+- `public/images/founder-avatar.webp` is a small face crop of the same photo, used in the contact card.
 - To replace it, upload new transparent files with the same names and update `portraitWidth` /
   `portraitHeight` in `brand.ts`. If the files are missing, a plain branded fallback renders.
 - Never use stock or AI-generated imagery; all other visuals are inline SVG / React.
 
-## Contact form
+## Contact card (`pricing/InquiryCard.tsx`)
+
+A direct line to Avraham: avatar + online dot, "דברו איתי ישירות — אברהם רוקני", a prominent WhatsApp button
+and a 3-field quick callback form (שם, טלפון, מה בונים?). Plan and calculator pre-fills appear as removable
+chips above the fields. Until `whatsappNumber` is set, the WhatsApp button focuses the phone field instead
+("השאירו מספר — אחזור אליכם בוואטסאפ").
 
 `whatsappNumber` (→ `brand.contact.whatsapp`, digits, international format) or `brand.contact.email` decides
-where the inquiry form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before
+where the form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before
 relying on it for real leads.
 
 ## Engineering guardrails

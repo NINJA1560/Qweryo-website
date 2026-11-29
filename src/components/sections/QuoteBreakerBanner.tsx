@@ -19,11 +19,6 @@ export function QuoteBreakerBanner() {
 
   return (
     <Reveal className="relative">
-      {/* Soft ambient caustics behind the glass — Solar Gold + Emerald at ~12% */}
-      <div
-        aria-hidden
-        className="glow-fade pointer-events-none absolute -inset-x-10 -inset-y-14 -z-10 bg-[radial-gradient(ellipse_at_80%_40%,rgb(242_202_56/0.12),transparent_55%),radial-gradient(ellipse_at_25%_60%,rgb(90_193_90/0.12),transparent_55%)]"
-      />
 
       <LiquidSurface
         aria-labelledby="quote-breaker-title"

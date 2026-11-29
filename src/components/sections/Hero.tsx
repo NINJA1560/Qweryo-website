@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, Check } from 'lucide-react';
 import Balancer from 'react-wrap-balancer';
-import { QweryoEmblem } from '@/components/brand/QweryoLogo';
 import { BrowserShowcase } from '@/components/showcase/BrowserShowcase';
 import { LiquidButton } from '@/components/ui/LiquidGlass';
 import { brand } from '@/config/brand';
@@ -15,40 +14,42 @@ const rise = (delay: number) => ({
   transition: { ...softSpring, delay },
 });
 
-const promises = [
-  'מחיר הוגן ושקוף',
-  'עבודה ישירה מול המפתח',
-  `QWER Control מ־${qwerControlThreshold}`,
-] as const;
+const promises = ['מחיר הוגן ושקוף', 'מדברים ישירות איתי', `QWER Control מ־${qwerControlThreshold}`] as const;
 
 export function Hero() {
   const scrollTo = useScrollToSection();
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip pt-36 pb-28 sm:pt-44 md:pb-36">
+      {/* Hero stage light — the only ambient brand glow on the page (10–14%). */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1150px] overflow-hidden">
+        <div className="absolute -top-[28vmax] -end-[14vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgb(43_136_216/0.14),transparent_62%)]" />
+        <div className="absolute top-[22%] -start-[30vmax] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgb(242_202_56/0.1),transparent_62%)]" />
+        <div className="absolute top-[52%] end-[8%] size-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(90_193_90/0.1),transparent_62%)]" />
+        <div className="film-grain absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-b from-transparent to-obsidian" />
+      </div>
+
       <div className="mx-auto max-w-5xl px-6 text-center">
         <motion.span
           {...rise(0.2)}
-          className="glass-lite inline-flex items-center gap-2.5 rounded-full py-1.5 ps-2 pe-4 text-[13px] font-medium text-white/80"
+          className="glass-lite inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[13.5px] font-medium text-white/85"
         >
-          <QweryoEmblem size={20} />
-          <span lang="en" dir="ltr" className="font-brand font-bold tracking-[-0.01em] text-white">
-            {brand.brandNameEn}
+          <span className="relative flex size-2">
+            <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
+            <span className="relative inline-flex size-2 rounded-full bg-brand-green" />
           </span>
-          <span aria-hidden className="text-white/30">
-            ·
-          </span>
-          <span>{brand.slogan}</span>
+          זמין לפרויקטים חדשים · מענה ישיר מאברהם
         </motion.span>
 
         <motion.h1
           id="hero-title"
           {...rise(0.3)}
-          className="mt-8 font-display text-[2.55rem] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.2rem]"
+          className="mt-8 font-display text-[2.45rem] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[3.6rem] lg:text-[4.1rem]"
         >
-          <Balancer>הסטנדרט הגבוה בישראל לבניית אתרים.</Balancer>
-          <span className="mx-auto mt-1 block w-fit bg-linear-to-l from-brand-blue-soft via-brand-green to-brand-gold bg-clip-text pb-1.5 text-transparent">
-            במחיר הוגן ונגיש.
+          <Balancer>אתרים ואפליקציות ברמה של חברות הייטק.</Balancer>
+          <span className="mt-2 block text-white/50">
+            <Balancer>בלי לשלם על משרדים מנופחים.</Balancer>
           </span>
         </motion.h1>
 
@@ -57,8 +58,11 @@ export function Hero() {
           className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65 md:text-xl"
         >
           <Balancer>
-            בניית אתרים ופתרונות תוכנה בהתאמה מלאה לחזון שלך — מהירים במיוחד, בחוויית UI/UX ברמה עולמית
-            ובלי התמחור המנופח של משרדים מסורתיים.
+            אתם מדברים ישירות איתי, מקבלים עיצוב ופיתוח מאפס בדיוק לפי הטעם שלכם, וחוסכים{' '}
+            <span dir="ltr" className="whitespace-nowrap tabular-nums text-white">
+              20%–30%
+            </span>{' '}
+            מול המחירים של סוכנויות גדולות.
           </Balancer>
         </motion.p>
 

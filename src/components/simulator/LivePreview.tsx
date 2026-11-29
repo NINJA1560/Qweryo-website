@@ -108,12 +108,6 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
         {summary}
       </p>
 
-      {/* Caustic light pooled inside the stage */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgb(43_136_216/0.16),transparent_45%),radial-gradient(circle_at_85%_30%,rgb(242_202_56/0.1),transparent_45%),radial-gradient(circle_at_50%_95%,rgb(90_193_90/0.13),transparent_50%)]"
-      />
-
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
         <p className="text-[13px] font-medium text-white/55">
           תצוגה חיה · {state.device === 'desktop' ? 'מחשב' : 'טלפון'}

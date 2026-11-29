@@ -99,7 +99,7 @@ export function PricingSection() {
               מתנות שמגיעות כסטנדרט.
             </>
           }
-          description={`בחר תחום ומסלול — כל מסלול מגיע עם הטבות שבמקומות אחרים עולות בנפרד. מ־${qwerControlThreshold}, ${productNameNoBreak} כלולה.`}
+          description={`בחרו תחום ומסלול — כל מסלול מגיע עם הטבות שבמקומות אחרים עולות בנפרד. מ־${qwerControlThreshold}, ${productNameNoBreak} כלולה.`}
         />
 
         <Reveal className="mt-12 flex justify-center">

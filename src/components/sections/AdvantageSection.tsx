@@ -1,12 +1,16 @@
-import { DiamondIcon, LightningIcon, PaletteIcon, SparkleIcon } from '@phosphor-icons/react';
+import { PaletteIcon, PiggyBankIcon, SlidersHorizontalIcon, SparkleIcon } from '@phosphor-icons/react';
+import { IconRosetteDiscount } from '@tabler/icons-react';
 import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
+import { AnimatedPrice } from '@/components/ui/AnimatedNumber';
 import { LiquidCard } from '@/components/ui/LiquidGlass';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { Switch } from '@/components/ui/Switch';
+import { brand } from '@/config/brand';
 import { cn } from '@/lib/cn';
+import { productNameNoBreak, qwerControlThreshold } from '@/lib/format';
 import { spring } from '@/lib/motion';
 
 type Accent = 'blue' | 'gold' | 'green';
@@ -15,12 +19,6 @@ const badgeTone: Record<Accent, string> = {
   blue: 'bg-brand-blue/15 text-brand-blue-soft',
   gold: 'bg-brand-gold/15 text-brand-gold',
   green: 'bg-brand-green/15 text-brand-green',
-};
-
-const glowTone: Record<Accent, string> = {
-  blue: 'bg-[radial-gradient(circle,rgb(43_136_216/0.16),transparent_65%)]',
-  gold: 'bg-[radial-gradient(circle,rgb(242_202_56/0.12),transparent_65%)]',
-  green: 'bg-[radial-gradient(circle,rgb(90_193_90/0.14),transparent_65%)]',
 };
 
 interface AdvantageCardProps {
@@ -46,8 +44,6 @@ function AdvantageCard({
 }: AdvantageCardProps) {
   return (
     <Reveal delay={delay} className={cn('relative h-full', className)}>
-      {/* Refractive caustic glow behind the glass */}
-      <div aria-hidden className={cn('glow-fade pointer-events-none absolute -inset-10 -z-10', glowTone[accent])} />
       <LiquidCard
         className={cn('flex h-full flex-col gap-9', layout === 'split' && 'lg:flex-row lg:items-center lg:gap-14')}
       >
@@ -177,7 +173,7 @@ function FairPriceVisual() {
     { label: 'עיצוב', className: 'bg-brand-blue/80' },
     { label: 'פיתוח', className: 'bg-brand-green/80' },
   ];
-  const overhead = [{ label: 'תקורה' }, { label: 'תיווך' }];
+  const overhead = [{ label: 'מכירות' }, { label: 'שכירות' }];
 
   return (
     <div ref={ref} className="glass-lite rounded-2xl p-5" aria-label="השוואה: משרד מסורתי מול QWERYO">
@@ -240,44 +236,49 @@ function FairPriceVisual() {
   );
 }
 
-function PerformanceVisual() {
+function ControlSyncVisual() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-10%' });
-  const gauges = [
-    { label: 'ביצועים', color: '#5AC15A' },
-    { label: 'SEO', color: '#2B88D8' },
-    { label: 'נגישות', color: '#F2CA38' },
-  ];
-  const circumference = 2 * Math.PI * 34;
+  const inView = useInView(ref, { margin: '-10%' });
+  const [sale, setSale] = useState(false);
+  const base = 349;
+  const price = sale ? Math.round(base * 0.8) : base;
+
+  useEffect(() => {
+    if (!inView) return;
+    const timer = window.setInterval(() => setSale((value) => !value), 2800);
+    return () => window.clearInterval(timer);
+  }, [inView]);
 
   return (
-    <div ref={ref} className="grid grid-cols-3 gap-3" aria-label="מדדי ביצועים, SEO ונגישות">
-      {gauges.map((gauge, index) => (
-        <div key={gauge.label} className="glass-lite flex flex-col items-center rounded-2xl px-2 py-5">
-          <div className="relative size-24">
-            <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="6" />
-              <motion.circle
-                cx="40"
-                cy="40"
-                r="34"
-                fill="none"
-                stroke={gauge.color}
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                initial={{ strokeDashoffset: circumference }}
-                animate={inView ? { strokeDashoffset: 0 } : undefined}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 + index * 0.15 }}
-              />
-            </svg>
-            <span className="absolute inset-0 grid place-items-center font-display text-2xl font-semibold text-white">
-              <AnimatedNumber value={inView ? 100 : 0} />
+    <div ref={ref} className="@container" aria-label="הדגמה: שינוי באפליקציה מופיע מיד באתר">
+      <div className="grid gap-3 @md:grid-cols-2">
+        <div className="glass-lite rounded-2xl p-4">
+          <p lang="en" className="font-brand text-[12px] font-bold tracking-[-0.01em] text-white/55">
+            {brand.productName}
+          </p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-[15px] font-medium text-white">
+              <IconRosetteDiscount className="size-5 text-brand-gold" stroke={1.5} />
+              מבצע השקה
+            </span>
+            <Switch checked={sale} onChange={setSale} label="מבצע השקה" tone="gold" />
+          </div>
+        </div>
+        <div className="glass-lite rounded-2xl p-4">
+          <p className="text-[12px] font-medium text-white/55">האתר שלכם · באותו רגע</p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <AnimatedPrice value={price} className="font-display text-2xl font-semibold text-white" />
+            <span
+              className={cn(
+                'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors duration-500',
+                sale ? 'bg-brand-gold/15 text-brand-gold' : 'bg-brand-green/15 text-brand-green',
+              )}
+            >
+              {sale ? 'מבצע פעיל' : 'עודכן'}
             </span>
           </div>
-          <span className="mt-3 text-[13.5px] font-medium text-white/65">{gauge.label}</span>
         </div>
-      ))}
+      </div>
     </div>
   );
 }
@@ -293,8 +294,8 @@ export function AdvantageSection() {
           eyebrowIcon={<SparkleIcon weight="fill" className="size-4 text-brand-gold" />}
           eyebrow="היתרון שלנו"
           titleId="advantage-title"
-          title="הרמה הגבוהה ביותר. בלי המחיר המנופח."
-          description="שילבנו הנדסה ועיצוב ברמה עולמית עם תמחור הוגן ושקוף — כדי שכל עסק בישראל יוכל ליהנות מאתר או ממערכת תוכנה ברמה הגבוהה ביותר."
+          title="שלוש סיבות לעבוד איתי."
+          description="בלי מנהלי לקוחות, בלי תבניות מוכנות ובלי תור ארוך לכל שינוי קטן — יש מישהו אחד שבונה את האתר שלכם ועונה לטלפון."
         />
 
         <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2 lg:grid-cols-12">
@@ -302,16 +303,16 @@ export function AdvantageSection() {
             className="md:col-span-2 lg:col-span-7"
             accent="blue"
             icon={<PaletteIcon weight="duotone" className="size-7" />}
-            title="עיצוב ופיתוח בהתאמה מלאה לחזון שלך"
-            description="אפס תבניות מוכנות. כל אתר ותוכנה נבנים מאפס בדיוק לפי הסגנון והצרכים של העסק שלך — מממשק מודרני ונקי עם אלמנטים אטומים ועד עיצובים מורכבים ומתקדמים."
+            title="עיצוב שנבנה מאפס לטעם שלך"
+            description="לא תבנית שראית בעוד 50 אתרים. רוצים ממשק נקי עם כפתורים אטומים? רוצים עיצוב זכוכית מודרני? בונים בדיוק מה שמתאים לעסק שלכם."
             visual={<StyleVarietyVisual />}
           />
           <AdvantageCard
             className="md:col-span-2 lg:col-span-5"
             accent="gold"
-            icon={<DiamondIcon weight="duotone" className="size-7" />}
-            title="הרמה הכי גבוהה, מחיר משתלם יותר"
-            description="הנדסה ישירה, בלי מתווכים ובלי שכבות תקורה — איכות פרימיום שנגישה סוף־סוף לעסקים בישראל."
+            icon={<PiggyBankIcon weight="duotone" className="size-7" />}
+            title="משלמים על פיתוח, לא על מתווכים"
+            description="בסוכנויות גדולות חלק גדול מהכסף הולך על אנשי מכירות ושכירות. אצלי אתם עובדים ישירות מול מי שבונה את המוצר — ומקבלים מחיר הוגן בהרבה."
             visual={<FairPriceVisual />}
             delay={0.08}
           />
@@ -319,10 +320,10 @@ export function AdvantageSection() {
             className="md:col-span-2 lg:col-span-12"
             layout="split"
             accent="green"
-            icon={<LightningIcon weight="duotone" className="size-7" />}
-            title="ביצועי קצה ו־SEO מובנה"
-            description="זמני טעינה מהירים במיוחד, ארכיטקטורה נקייה ואופטימיזציה מלאה למנועי חיפוש — כבר מהיום הראשון, לא כתוספת בתשלום."
-            visual={<PerformanceVisual />}
+            icon={<SlidersHorizontalIcon weight="duotone" className="size-7" />}
+            title="שליטה מלאה בידיים שלכם"
+            description={`לא צריך לרדוף אחרי מתכנת ולשלם על כל שינוי קטן. בפרויקטים מעל ${qwerControlThreshold} מקבלים את אפליקציית ${productNameNoBreak} למחשב ולטלפון לניהול שוטף.`}
+            visual={<ControlSyncVisual />}
             delay={0.12}
           />
         </div>

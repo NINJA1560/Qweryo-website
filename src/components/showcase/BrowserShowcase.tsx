@@ -109,7 +109,7 @@ export function BrowserShowcase() {
       {/* Refractive brand caustics pooled behind the glass */}
       <div
         aria-hidden
-        className="glow-fade pointer-events-none absolute -inset-x-16 -inset-y-24 -z-10 bg-[radial-gradient(ellipse_at_22%_30%,rgb(43_136_216/0.16),transparent_55%),radial-gradient(ellipse_at_80%_25%,rgb(242_202_56/0.11),transparent_50%),radial-gradient(ellipse_at_55%_95%,rgb(90_193_90/0.13),transparent_55%)]"
+        className="glow-fade pointer-events-none absolute -inset-x-16 -inset-y-24 -z-10 bg-[radial-gradient(ellipse_at_22%_30%,rgb(43_136_216/0.12),transparent_55%),radial-gradient(ellipse_at_80%_25%,rgb(242_202_56/0.1),transparent_50%),radial-gradient(ellipse_at_55%_95%,rgb(90_193_90/0.1),transparent_55%)]"
       />
 
       <motion.div style={{ rotateX, rotateY, scale }} className="origin-bottom will-change-transform">
@@ -175,8 +175,8 @@ export function BrowserShowcase() {
             </span>
           </span>
           <span>
-            <span className="block text-[13px] font-semibold text-white">ביצועי קצה</span>
-            <span className="block text-[12px] text-white/55">טעינה מיידית</span>
+            <span className="block text-[13px] font-semibold text-white">נטען מהר</span>
+            <span className="block text-[12px] text-white/55">גם מהטלפון</span>
           </span>
         </FloatingChip>
       </motion.div>
