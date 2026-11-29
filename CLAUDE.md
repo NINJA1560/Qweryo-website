@@ -5,6 +5,11 @@
 Elite Israeli web-engineering & advanced UI/UX studio. This repo is the flagship marketing site,
 deployed to Vercel straight from GitHub (often edited from a tablet).
 
+- **Production:** https://qweryo.vercel.app (Vercel project `qweryo`, auto-deploys on every push to the
+  production branch; other branches get preview deployments).
+- Absolute URLs in `index.html` (canonical, Open Graph, JSON-LD) point at the production domain — update
+  them if a custom domain is added.
+
 ## Design system — always load the skill first
 
 Every UI change must follow **`.claude/skills/qweryo-liquid-cinema/SKILL.md`**
