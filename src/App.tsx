@@ -1,0 +1,48 @@
+import { MotionConfig, useReducedMotion } from 'framer-motion';
+import { ReactLenis } from 'lenis/react';
+import { Toaster } from 'sonner';
+import { AmbientCaustics } from '@/components/layout/AmbientCaustics';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { Hero } from '@/components/sections/Hero';
+import { PortfolioSection } from '@/components/sections/PortfolioSection';
+import { PricingSection } from '@/components/sections/PricingSection';
+import { QwerControlSection } from '@/components/sections/QwerControlSection';
+import { StandardSection } from '@/components/sections/StandardSection';
+import { spring } from '@/lib/motion';
+
+export default function App() {
+  const reducedMotion = useReducedMotion() ?? false;
+
+  return (
+    <MotionConfig reducedMotion="user" transition={spring}>
+      <ReactLenis root options={{ lerp: 0.1, smoothWheel: !reducedMotion, anchors: false }} />
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:start-3"
+      >
+        דלג לתוכן הראשי
+      </a>
+      <div className="relative min-h-dvh overflow-x-clip">
+        <AmbientCaustics />
+        <SiteHeader />
+        <main id="main" className="relative z-10">
+          <Hero />
+          <StandardSection />
+          <QwerControlSection />
+          <PortfolioSection />
+          <PricingSection />
+        </main>
+        <SiteFooter />
+      </div>
+      <Toaster
+        position="top-center"
+        dir="rtl"
+        offset={{ top: 96 }}
+        mobileOffset={{ top: 92 }}
+        gap={10}
+        visibleToasts={3}
+      />
+    </MotionConfig>
+  );
+}
