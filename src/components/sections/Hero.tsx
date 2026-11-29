@@ -59,7 +59,7 @@ export function Hero() {
           >
             <Balancer>
               אתרים ברמת קצה.{' '}
-              <span className="block bg-linear-to-l from-brand-blue-deep via-brand-blue to-brand-green-deep bg-clip-text pb-1 text-transparent">
+              <span className="mx-auto block w-fit bg-linear-to-l from-brand-blue-deep via-brand-blue to-brand-green-deep bg-clip-text pb-1 text-transparent lg:mx-0">
                 עיצוב שמרגיש כמו העתיד.
               </span>
             </Balancer>
