@@ -2,6 +2,7 @@
  * QWERYO brand source of truth.
  * Every component reads names, slogan, colors and the QWER Control rule from here.
  */
+import { normalizeWhatsAppNumber } from '@/lib/whatsapp';
 
 export interface BrandColors {
   /** Cerulean Blue — outer arc of the Q emblem. */
@@ -20,10 +21,12 @@ export interface ContactConfig {
    */
   email: string;
   /**
-   * WhatsApp number in international format, digits only (e.g. "9725XXXXXXXX").
+   * WhatsApp number, already normalised to international digits (see `whatsappNumber`).
    * When set it takes priority over email and opens a pre-filled WhatsApp chat.
    */
   whatsapp: string;
+  /** The same number as shown on the page (local format); links use the international digits. */
+  phone: string;
 }
 
 export interface BrandAssets {
@@ -68,11 +71,14 @@ export interface BrandConfig {
 }
 
 /**
- * QWERYO's WhatsApp number — digits only, international format (e.g. "9725XXXXXXXX").
- * Powers the savings calculator's "שלח לוואטסאפ" button and the inquiry form.
- * While empty, WhatsApp buttons stay hidden and leads go through the in-page form.
+ * QWERYO's phone / WhatsApp number, written the way people read it. Any usual format works
+ * ("058-595-4005", "+972 58-595-4005", "972585954005"): it is normalised to the digits wa.me and
+ * tel: links need, and a value that isn't a valid number is ignored rather than producing a broken link.
+ * Powers the WhatsApp buttons (contact card, savings calculator), the inquiry form and the call links.
+ * Leave empty to hide them; the WhatsApp button then focuses the phone field instead.
  */
-export const whatsappNumber = '';
+const PHONE = '058-595-4005';
+export const whatsappNumber = normalizeWhatsAppNumber(PHONE);
 
 export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
@@ -93,7 +99,7 @@ export const brand: BrandConfig = {
     portraitHeight: 1147,
     avatarSrc: '/images/founder-avatar.webp',
   },
-  contact: { email: '', whatsapp: whatsappNumber },
+  contact: { email: 'qweryodev@gmail.com', whatsapp: whatsappNumber, phone: whatsappNumber ? PHONE : '' },
   assets: {},
 };
 

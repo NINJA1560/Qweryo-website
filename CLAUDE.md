@@ -10,7 +10,8 @@
   sub-brand anywhere — code, copy, metadata or assets.
 - **Production:** https://qweryo.vercel.app (Vercel project `qweryo`, auto-deploys on every push to the
   production branch; other branches get preview deployments). Absolute URLs in `index.html` (canonical,
-  Open Graph, JSON-LD) point at the production domain — update them if a custom domain is added.
+  Open Graph, JSON-LD) and in `public/robots.txt` / `public/sitemap.xml` point at the production domain —
+  update them if a custom domain is added. Keep the meta description under ~160 characters.
 
 ## Core positioning (drives all copy)
 
@@ -139,15 +140,19 @@ the inquiry form. Edit prices and texts only in `pricing.ts`.
 - Results at or above `brand.qwerControlMinPrice` unlock the QWER Control gift badge automatically.
 - "נעל את המחיר הזה" writes the estimate (type, agency price, QWERYO price, saved amount) and a suggested plan
   into the shared inquiry state (`pricing/InquiryContext.tsx`) and scrolls to `#contact`.
-- The WhatsApp button appears only when `whatsappNumber` in `src/config/brand.ts` is set (digits, international
-  format); it also powers the inquiry form.
+- The WhatsApp button appears only when `whatsappNumber` in `src/config/brand.ts` is set; it also powers the
+  inquiry form.
+- The quote field keeps its formatted text on focus. Rewriting it on focus collapsed the selection and made
+  typed digits append (30000 → 200,003).
 
 ## Portfolio (tablet-friendly, `src/data/projects.ts`)
 
 Real, live projects only — **טוקאר הנדסה** (tokar.co.il) and **טוקאר מורשת** (moreshet.tokar.co.il). Both
 names are spelled "טוקאר". No empty "coming soon" boxes on the page.
 
-1. Upload a screenshot to `public/projects/` (WebP preferred; current files: `tokar.webp`, `moreshet.webp`).
+1. Upload a full-width desktop screenshot to `public/projects/`: crop the browser scrollbar, crop to 16:9 and save
+   as a 1600×900 WebP (current files: `tokar.webp`, `moreshet.webp`). The browser frame in `ProjectCover` is
+   `aspect-video`, so a 16:9 shot shows uncropped.
 2. Append a new object to `projects` with `title`, `url`, `category`, a short human-story `description`,
    three `proof` pills, `screenshotUrl`, `accent` and `coverStyle`.
 3. Commit → CI → Vercel redeploys. If a screenshot fails to load, a clean UI preview renders (never a broken image).
@@ -168,13 +173,21 @@ names are spelled "טוקאר". No empty "coming soon" boxes on the page.
 ## Contact card (`pricing/InquiryCard.tsx`)
 
 A direct line to Avraham: avatar + online dot, "דברו איתי ישירות" with his name on the line below, a prominent
-WhatsApp button and a 3-field quick callback form (שם, טלפון, מה בונים?). Plan and calculator pre-fills appear
-as removable chips above the fields. Until `whatsappNumber` is set, the WhatsApp button focuses the phone field
-instead ("השאירו מספר ואחזור אליכם בוואטסאפ").
+WhatsApp button ("שלחו לי הודעה בוואטסאפ"), click-to-call and email links, and a 3-field quick callback form
+(שם, טלפון, מה בונים?). Plan and calculator pre-fills appear as removable chips above the fields. If no number
+is set, the WhatsApp button focuses the phone field instead ("השאירו מספר ואחזור אליכם בוואטסאפ").
 
-`whatsappNumber` (→ `brand.contact.whatsapp`, digits, international format) or `brand.contact.email` decides
-where the form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before
-relying on it for real leads.
+- **Contact details live in `src/config/brand.ts`:** `PHONE` (058-595-4005) and `brand.contact.email`
+  (qweryodev@gmail.com). The footer and the JSON-LD in `index.html` show them too.
+- `PHONE` may be typed in any usual format. `normalizeWhatsAppNumber` (`src/lib/whatsapp.ts`) turns it into the
+  digits wa.me needs (972585954005); an invalid value hides the links instead of rendering a broken one.
+- Build every link with `whatsappHref()` / `telHref()`, never by hand.
+- **Lead routing:** WhatsApp takes priority over email. The form opens a pre-filled WhatsApp chat, and the
+  confirmation says so honestly ("נשאר רק ללחוץ על שליחה"), with a fallback link in case WhatsApp didn't open.
+
+## QA
+
+Playwright screenshots and reports go in `qa-screenshots/` (gitignored, never committed).
 
 ## Engineering guardrails
 

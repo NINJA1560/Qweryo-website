@@ -57,7 +57,7 @@ export function RealWorkStack() {
         aria-label={`${front.title}, לתיק העבודות`}
         className={cn(
           'relative z-10 block w-[84%] -rotate-2 text-start transition-[rotate] duration-500 hover:rotate-0',
-          back && '-mt-[36%]',
+          back && '-mt-[28%]',
         )}
       >
         <PhotoFrame project={front} />

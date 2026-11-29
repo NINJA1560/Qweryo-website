@@ -28,6 +28,7 @@ import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { cn } from '@/lib/cn';
 import { formatILS, formatNumber } from '@/lib/format';
 import { spring } from '@/lib/motion';
+import { whatsappHref } from '@/lib/whatsapp';
 
 const typeIcons: Record<SavingsProjectType, ReactNode> = {
   branding: <IconWorld className="size-[18px]" stroke={1.5} />,
@@ -109,13 +110,12 @@ export function GlassSavingsCalculator() {
     scrollTo('contact');
   };
 
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        `היי ${brand.brandNameEn}, קיבלתי הצעת מחיר של ${formatILS(result.agencyPrice)} עבור ${option.label}. ` +
-          `לפי המחשבון באתר המחיר אצלכם ${formatILS(result.qweryoPrice)} (חיסכון של ${formatILS(result.savedAmount)}). ` +
-          'אשמח לבדיקה מיידית.',
-      )}`
-    : '';
+  const whatsappLink = whatsappHref(
+    whatsappNumber,
+    `היי ${brand.brandNameEn}, קיבלתי הצעת מחיר של ${formatILS(result.agencyPrice)} עבור ${option.label}. ` +
+      `לפי המחשבון באתר המחיר אצלכם ${formatILS(result.qweryoPrice)} (חיסכון של ${formatILS(result.savedAmount)}). ` +
+      'אשמח לבדיקה מיידית.',
+  );
 
   return (
     <Reveal className="relative">
@@ -195,8 +195,9 @@ export function GlassSavingsCalculator() {
                       inputMode="numeric"
                       autoComplete="off"
                       onFocus={() => {
+                        // Keep the visible text as is: rewriting "20,000" → "20000" on focus collapsed the
+                        // selection, so typing over a selected quote appended digits (30000 → 200,003).
                         setEditing(true);
-                        setDraft(String(agencyPrice));
                       }}
                       onChange={handleDraft}
                       onBlur={commitDraft}
@@ -307,15 +308,15 @@ export function GlassSavingsCalculator() {
                   נעל את המחיר הזה
                   <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/liquid-btn:-translate-x-1" />
                 </LiquidButton>
-                {whatsappHref ? (
+                {whatsappLink ? (
                   <a
-                    href={whatsappHref}
+                    href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="liquid-surface flex h-[3.25rem] w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:bg-white/[0.1]"
                   >
                     <IconBrandWhatsapp className="size-5 text-brand-green" stroke={1.75} />
-                    שלח לוואטסאפ לבדיקה מיידית
+                    שלחו לוואטסאפ לבדיקה מיידית
                   </a>
                 ) : null}
               </div>

@@ -1,8 +1,9 @@
 import type { MouseEvent } from 'react';
 import { QweryoLogo } from '@/components/brand/QweryoLogo';
-import { brand } from '@/config/brand';
+import { brand, whatsappNumber } from '@/config/brand';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { cn } from '@/lib/cn';
+import { telHref } from '@/lib/whatsapp';
 import { navLinks } from './navigation';
 
 export function SiteFooter() {
@@ -24,6 +25,20 @@ export function SiteFooter() {
           <p className="text-[13px] text-white/45">
             נוסדה על ידי {brand.founder.nameHe} · {brand.founder.roleHe}
           </p>
+          {brand.contact.phone || brand.contact.email ? (
+            <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[14px] text-white/60 lg:justify-start">
+              {brand.contact.phone ? (
+                <a href={telHref(whatsappNumber)} dir="ltr" className="tabular-nums transition-colors hover:text-white">
+                  {brand.contact.phone}
+                </a>
+              ) : null}
+              {brand.contact.email ? (
+                <a href={`mailto:${brand.contact.email}`} dir="ltr" className="transition-colors hover:text-white">
+                  {brand.contact.email}
+                </a>
+              ) : null}
+            </p>
+          ) : null}
         </div>
 
         <nav aria-label="ניווט תחתון">

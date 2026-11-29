@@ -128,7 +128,8 @@ export function ProjectCover({ project, className }: { project: Project; classNa
         </span>
         <span className="w-[30px]" />
       </div>
-      <div className="aspect-[16/10]">
+      {/* 16:9, the shape of a full-width desktop screenshot, so the real site shows uncropped. */}
+      <div className="aspect-video">
         {showImage ? (
           <img
             src={project.screenshotUrl}

@@ -1,5 +1,5 @@
 import { CheckCircleIcon, GiftIcon } from '@phosphor-icons/react';
-import { IconBrandWhatsapp, IconCalculator, IconX } from '@tabler/icons-react';
+import { IconBrandWhatsapp, IconCalculator, IconMail, IconPhone, IconX } from '@tabler/icons-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -12,6 +12,7 @@ import { brand, whatsappNumber } from '@/config/brand';
 import { findPlan, includesQwerControl, planLabel, pricingModes } from '@/data/pricing';
 import { cn } from '@/lib/cn';
 import { formatILS } from '@/lib/format';
+import { telHref, whatsappHref } from '@/lib/whatsapp';
 import { spring } from '@/lib/motion';
 import { useInquiry } from './InquiryContext';
 
@@ -118,6 +119,11 @@ export function InquiryCard() {
   const [building, setBuilding] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState<string | null>(null);
+  /** Where the lead went: WhatsApp/email only count once the visitor presses send there. */
+  const [sentVia, setSentVia] = useState<{ channel: 'whatsapp' | 'email' | 'none'; href: string }>({
+    channel: 'none',
+    href: '',
+  });
 
   const plan = selection.planId ? findPlan(selection.planId) : undefined;
   const estimate = selection.estimate;
@@ -130,11 +136,10 @@ export function InquiryCard() {
       : '',
   ].filter(Boolean);
 
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        ['היי אברהם, הגעתי מהאתר של QWERYO.', ...contextLines, 'אשמח לדבר על פרויקט.'].join('\n'),
-      )}`
-    : '';
+  const whatsappLink = whatsappHref(
+    whatsappNumber,
+    [`היי אברהם, הגעתי מהאתר של ${brand.brandNameEn}.`, ...contextLines, 'אשמח לדבר על פרויקט.'].join('\n'),
+  );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -155,22 +160,32 @@ export function InquiryCard() {
       .filter(Boolean)
       .join('\n');
 
+    let channel: 'whatsapp' | 'email' | 'none' = 'none';
+    let href = '';
     if (whatsappNumber) {
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`, '_blank', 'noopener,noreferrer');
+      channel = 'whatsapp';
+      href = whatsappHref(whatsappNumber, summary);
+      window.open(href, '_blank', 'noopener,noreferrer');
     } else if (brand.contact.email) {
-      window.location.href = `mailto:${brand.contact.email}?subject=${encodeURIComponent(
-        `פנייה חדשה: ${name.trim()}`,
-      )}&body=${encodeURIComponent(summary)}`;
+      channel = 'email';
+      href = `mailto:${brand.contact.email}?subject=${encodeURIComponent(`פנייה חדשה: ${name.trim()}`)}&body=${encodeURIComponent(summary)}`;
+      window.location.href = href;
     }
 
+    setSentVia({ channel, href });
     setSubmitted(name.trim());
+    const copy = {
+      whatsapp: { title: 'פתחתי לכם וואטסאפ', description: 'נשאר רק ללחוץ על שליחה.' },
+      email: { title: 'פתחתי לכם מייל', description: 'נשאר רק לשלוח אותו.' },
+      none: { title: 'קיבלתי, תודה!', description: 'אחזור אליכם אישית בהקדם.' },
+    }[channel];
     toast.custom(
       () => (
         <GlassToast
           tone="green"
           icon={<CheckCircleIcon weight="duotone" className="size-5" />}
-          title="קיבלתי, תודה!"
-          description="אחזור אליכם אישית בהקדם."
+          title={copy.title}
+          description={copy.description}
           meta="עכשיו"
         />
       ),
@@ -180,6 +195,7 @@ export function InquiryCard() {
 
   const reset = () => {
     setSubmitted(null);
+    setSentVia({ channel: 'none', href: '' });
     setName('');
     setPhone('');
     setBuilding('');
@@ -205,15 +221,15 @@ export function InquiryCard() {
           </div>
 
           <div className="mt-9">
-            {whatsappHref ? (
+            {whatsappLink ? (
               <a
-                href={whatsappHref}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group/wa flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-brand-green px-6 py-3 text-center text-[16px] leading-snug font-semibold text-ink shadow-[inset_0_-1px_0_rgb(0_0_0/0.18),0_14px_32px_-16px_rgb(90_193_90/0.6)] transition-transform duration-300 hover:-translate-y-0.5 sm:w-auto"
               >
                 <IconBrandWhatsapp className="size-6" stroke={1.75} />
-                שלח לי הודעה בוואטסאפ
+                שלחו לי הודעה בוואטסאפ
                 <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover/wa:-translate-x-1" />
               </a>
             ) : (
@@ -232,6 +248,31 @@ export function InquiryCard() {
           <p className="mt-6 text-[15px] leading-relaxed text-white/55">
             מעדיפים שאחזור אליכם? השאירו שם וטלפון בטופס ואני מתקשר.
           </p>
+          {brand.contact.phone || brand.contact.email ? (
+            <ul className="mt-5 flex flex-col gap-2.5 text-[15px] text-white/70">
+              {brand.contact.phone ? (
+                <li>
+                  <a href={telHref(whatsappNumber)} className="inline-flex items-center gap-2.5 transition-colors hover:text-white">
+                    <IconPhone className="size-[18px] text-white/50" stroke={1.75} />
+                    <span dir="ltr" className="tabular-nums">
+                      {brand.contact.phone}
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              {brand.contact.email ? (
+                <li>
+                  <a
+                    href={`mailto:${brand.contact.email}`}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
+                  >
+                    <IconMail className="size-[18px] text-white/50" stroke={1.75} />
+                    <span dir="ltr">{brand.contact.email}</span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
           <p className="mt-auto pt-10 text-[1.02rem] font-medium text-brand-blue-soft">{brand.slogan}</p>
         </div>
 
@@ -251,10 +292,26 @@ export function InquiryCard() {
                 <span className="grid size-20 place-items-center rounded-[26px] bg-brand-green/15 text-brand-green">
                   <CheckCircleIcon weight="duotone" className="size-11" />
                 </span>
-                <h4 className="mt-7 font-display text-[1.6rem] font-semibold text-white">תודה, {submitted}!</h4>
+                <h4 className="mt-7 font-display text-[1.6rem] font-semibold text-white">
+                  {sentVia.channel === 'none' ? `תודה, ${submitted}!` : `כמעט סיימנו, ${submitted}!`}
+                </h4>
                 <p className="mt-3 max-w-sm text-[16px] leading-relaxed text-white/60">
-                  קיבלתי את הפרטים ואחזור אליכם אישית בהקדם.
+                  {sentVia.channel === 'whatsapp'
+                    ? 'פתחתי לכם וואטסאפ עם כל הפרטים. נשאר רק ללחוץ על שליחה, ואני חוזר אליכם אישית.'
+                    : sentVia.channel === 'email'
+                      ? 'פתחתי לכם מייל עם כל הפרטים. נשאר רק לשלוח אותו, ואני חוזר אליכם אישית.'
+                      : 'קיבלתי את הפרטים ואחזור אליכם אישית בהקדם.'}
                 </p>
+                {sentVia.href ? (
+                  <a
+                    href={sentVia.href}
+                    target={sentVia.channel === 'whatsapp' ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className="mt-4 text-[15px] font-medium text-brand-blue-soft underline-offset-4 hover:underline"
+                  >
+                    {sentVia.channel === 'whatsapp' ? 'הוואטסאפ לא נפתח? לחצו כאן' : 'המייל לא נפתח? לחצו כאן'}
+                  </a>
+                ) : null}
                 <LiquidButton variant="glass" onClick={reset} className="mt-8">
                   <RotateCcw className="size-4" />
                   שליחה נוספת
