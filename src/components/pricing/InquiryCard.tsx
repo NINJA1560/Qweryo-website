@@ -1,5 +1,6 @@
 import { CheckCircleIcon, GiftIcon } from '@phosphor-icons/react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { IconCalculator, IconX } from '@tabler/icons-react';
 import { ArrowLeft, ChevronDown, RotateCcw } from 'lucide-react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -7,27 +8,11 @@ import { GlassToast } from '@/components/simulator/GlassToast';
 import { Flash } from '@/components/ui/Flash';
 import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
 import { brand } from '@/config/brand';
-import {
-  findPlan,
-  includesQwerControl,
-  planLabel,
-  plansFor,
-  pricingModes,
-  type PricingMode,
-} from '@/data/pricing';
+import { findPlan, includesQwerControl, planLabel, plansFor, pricingModes } from '@/data/pricing';
 import { cn } from '@/lib/cn';
+import { formatILS } from '@/lib/format';
 import { spring } from '@/lib/motion';
-
-export interface InquirySelection {
-  mode: PricingMode;
-  /** Plan id from src/data/pricing.ts, or '' when the visitor is not sure yet. */
-  planId: string;
-}
-
-interface InquiryCardProps {
-  selection: InquirySelection;
-  onSelectionChange: (selection: InquirySelection) => void;
-}
+import { useInquiry } from './InquiryContext';
 
 interface FieldErrors {
   name?: string;
@@ -120,8 +105,9 @@ function TextField({
 const inputClass =
   'h-12 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)] outline-none transition-shadow placeholder:text-white/35 focus:border-brand-blue/60 focus:shadow-[0_0_0_4px_rgb(43_136_216/0.18)] aria-[invalid=true]:border-[#FF8A80]/50';
 
-/** Project launch card — domain pills, pre-filled plan and instant confirmation. */
-export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) {
+/** Project launch card — domain pills, pre-filled plan / calculator estimate and instant confirmation. */
+export function InquiryCard() {
+  const { selection, setSelection: onSelectionChange } = useInquiry();
   const id = useId().replace(/:/g, '');
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
@@ -130,6 +116,7 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
   const [submitted, setSubmitted] = useState<{ name: string; planName: string } | null>(null);
 
   const plan = selection.planId ? findPlan(selection.planId) : undefined;
+  const estimate = selection.estimate;
   const modeLabel = pricingModes.find((item) => item.value === selection.mode)?.label ?? '';
   const modePlans = plansFor(selection.mode);
 
@@ -147,6 +134,9 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
       `פרטי קשר: ${contact.trim()}`,
       `תחום: ${modeLabel}`,
       `מסלול: ${plan ? planLabel(plan) : 'עדיין לא נבחר'}`,
+      estimate
+        ? `מהמחשבון: ${estimate.projectTypeLabel} · הצעת סוכנות ${formatILS(estimate.agencyPrice)} · מחיר QWERYO משוער ${formatILS(estimate.qweryoPrice)} · חיסכון ${formatILS(estimate.savedAmount)}`
+        : '',
       message.trim() ? `פרטים: ${message.trim()}` : '',
     ]
       .filter(Boolean)
@@ -278,8 +268,8 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                         layoutId={`${id}-mode`}
                         active={selection.mode === option.value}
                         onClick={() => {
-                          const keepPlan = findPlan(selection.planId)?.mode === option.value;
-                          onSelectionChange({ mode: option.value, planId: keepPlan ? selection.planId : '' });
+                          if (option.value === selection.mode) return;
+                          onSelectionChange({ mode: option.value, planId: '' });
                         }}
                       >
                         {option.label}
@@ -287,6 +277,48 @@ export function InquiryCard({ selection, onSelectionChange }: InquiryCardProps) 
                     ))}
                   </div>
                 </fieldset>
+
+                <AnimatePresence initial={false}>
+                  {estimate ? (
+                    <motion.div
+                      key="estimate"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="-my-2 overflow-hidden"
+                    >
+                      <Flash trigger={estimate.qweryoPrice} className="my-2 rounded-2xl">
+                        <div className="flex items-start gap-3 rounded-2xl bg-brand-green/10 p-3.5 shadow-[0_0_0_1px_rgb(90_193_90/0.25)]">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-green/15 text-brand-green">
+                            <IconCalculator className="size-5" stroke={1.5} />
+                          </span>
+                          <div className="min-w-0 flex-1 text-[14px] leading-relaxed text-white/80">
+                            <p className="font-semibold text-white">ההצעה שנעלת במחשבון · {estimate.projectTypeLabel}</p>
+                            <p className="tabular-nums">
+                              מחיר QWERYO משוער{' '}
+                              <span dir="ltr" className="font-semibold text-white">
+                                {formatILS(estimate.qweryoPrice)}
+                              </span>{' '}
+                              · חיסכון של{' '}
+                              <span dir="ltr" className="font-semibold text-brand-green">
+                                {formatILS(estimate.savedAmount)}
+                              </span>
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onSelectionChange({ ...selection, estimate: undefined })}
+                            aria-label="הסרת ההצעה מהמחשבון"
+                            className="grid size-8 shrink-0 place-items-center rounded-full text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white"
+                          >
+                            <IconX className="size-4" stroke={2} />
+                          </button>
+                        </div>
+                      </Flash>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
 
                 <div>
                   <label htmlFor={`${id}-plan`} className="mb-2 block text-[13px] font-medium text-white/55">

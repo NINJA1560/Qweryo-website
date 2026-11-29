@@ -88,6 +88,7 @@ skill documents the React-18-compatible versions if one is ever added.
 | 02 | QWER Control simulator (`control`) | `sections/QwerControlSection.tsx`, `simulator/*` |
 | 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/*`, `data/projects.ts` |
 | 04 | מי עומד מאחורי קווריו? (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
+| — | Quote-breaker banner + savings calculator (`savings`) | `sections/SavingsSection.tsx`, `QuoteBreakerBanner.tsx`, `GlassSavingsCalculator.tsx`, `data/savings.ts` |
 | 05 | Pricing & gifts + inquiry (`pricing`, `contact`) | `sections/PricingSection.tsx`, `pricing/*`, `data/pricing.ts` |
 
 ## Pricing & gifts (`src/data/pricing.ts`)
@@ -98,6 +99,16 @@ Two modes behind a `layoutId` switch — **בניית אתרים** (Start, Busin
 pills map to plans through `websiteNeeds`. "בחר מסלול זה" scrolls to `#contact` and pre-fills the plan in
 the inquiry form. Edit prices and texts only in `pricing.ts`.
 
+## Savings calculator & quote-breaker (`src/data/savings.ts`)
+
+- QWERYO price = agency quote × (1 − `SAVINGS_RATE`) (0.25). Project-type baselines, slider bounds
+  (4,000–60,000 ₪, step 500) and the banner example (20,000 ₪ → 15,000 ₪) live here.
+- Results at or above `brand.qwerControlMinPrice` unlock the QWER Control gift badge automatically.
+- "נעל את המחיר הזה" writes the estimate (type, agency price, QWERYO price, saved amount) and a suggested plan
+  into the shared inquiry state (`pricing/InquiryContext.tsx`) and scrolls to `#contact`.
+- The WhatsApp button appears only when `whatsappNumber` in `src/config/brand.ts` is set (digits, international
+  format); it also powers the inquiry form.
+
 ## Portfolio (tablet-friendly, `src/data/projects.ts`)
 
 Real projects only — **תוקאר הנדסה** and **טוקר מורשת** — plus reserved slots (`isPlaceholder: true`)
@@ -107,6 +118,8 @@ rendered as frosted "מקום שמור לפרויקט הבא" cards.
 2. Turn a reserved slot into a live project: `isPlaceholder: false`, fill `title`, `url`, `category`,
    `description`, `tags`, and set `screenshotUrl: '/projects/my-site.webp'`.
 3. Commit → CI → Vercel redeploys. An empty `screenshotUrl` renders a generated cover (never a broken image).
+4. Optional `metrics: { pageSpeed, loadTime, seoStatus }` renders three glass performance badges on the cover —
+   only for live projects, with real measured values (never on reserved slots).
 
 ## Founder portrait
 
@@ -119,8 +132,8 @@ rendered as frosted "מקום שמור לפרויקט הבא" cards.
 
 ## Contact form
 
-`brand.contact.whatsapp` (digits, international format) or `brand.contact.email` decides where the inquiry
-form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before
+`whatsappNumber` (→ `brand.contact.whatsapp`, digits, international format) or `brand.contact.email` decides
+where the inquiry form sends leads. While both are empty the form only shows the in-page confirmation — fill one in before
 relying on it for real leads.
 
 ## Engineering guardrails

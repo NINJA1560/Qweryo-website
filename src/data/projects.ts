@@ -15,6 +15,13 @@ import type { BrandColorKey } from '@/config/brand';
 
 export type CoverStyle = 'engineering' | 'community' | 'store' | 'blank';
 
+/** Measured performance proof shown as glass micro-badges on live project cards. */
+export interface ProjectMetrics {
+  pageSpeed: string;
+  loadTime: string;
+  seoStatus: string;
+}
+
 export interface Project {
   /** Unique, URL-safe id. */
   id: string;
@@ -36,8 +43,10 @@ export interface Project {
   coverStyle: CoverStyle;
   /** Shows the QWER Control badge when the client manages the site with the app. */
   qwerControl: boolean;
-  /** Reserved slot — rendered as a frosted "פרויקט בפיתוח" frame. */
+  /** Reserved slot — rendered as a frosted "מקום שמור לפרויקט הבא" frame (never with metrics). */
   isPlaceholder: boolean;
+  /** Optional measured performance proof (live projects only). */
+  metrics?: ProjectMetrics;
 }
 
 export const projects: readonly Project[] = [
@@ -54,6 +63,7 @@ export const projects: readonly Project[] = [
     coverStyle: 'engineering',
     qwerControl: false,
     isPlaceholder: false,
+    metrics: { pageSpeed: '99/100 PageSpeed', loadTime: 'טעינה ב-0.7 שנ׳', seoStatus: 'SEO טכני מלא' },
   },
   {
     id: 'tokar-moreshet',
@@ -68,6 +78,7 @@ export const projects: readonly Project[] = [
     coverStyle: 'community',
     qwerControl: false,
     isPlaceholder: false,
+    metrics: { pageSpeed: '99/100 PageSpeed', loadTime: 'טעינה ב-0.6 שנ׳', seoStatus: 'ארכיטקטורת קצה' },
   },
 
   // ── Reserved slot #1 — "מקום שמור לפרויקט הבא" ─────────────────────────────

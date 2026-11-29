@@ -288,3 +288,101 @@
   -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
 }
+
+/* Pointer-tracked caustic shimmer for the solid (primary) button. */
+.liquid-sheen-primary {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(43 136 216 / 0.28),
+    rgb(90 193 90 / 0.12) 45%,
+    transparent 70%
+  );
+  opacity: var(--sheen, 0);
+  transition: opacity 0.4s var(--ease-liquid);
+}
+
+/* Glass range slider (rendered LTR for consistent cross-browser behaviour). */
+.glass-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 30px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.glass-range:focus {
+  outline: none;
+}
+
+.glass-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-brand-blue) 0%,
+    var(--color-brand-green) var(--fill, 50%),
+    rgb(255 255 255 / 0.12) var(--fill, 50%)
+  );
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.55);
+}
+
+.glass-range::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.55);
+}
+
+.glass-range::-moz-range-progress {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--color-brand-blue), var(--color-brand-green));
+}
+
+.glass-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgb(43 136 216 / 0.28),
+    0 8px 18px rgb(0 0 0 / 0.55);
+  transition: transform 0.2s var(--ease-liquid), box-shadow 0.2s var(--ease-liquid);
+}
+
+.glass-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgb(43 136 216 / 0.28),
+    0 8px 18px rgb(0 0 0 / 0.55);
+}
+
+.glass-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.glass-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 5px rgb(108 178 240 / 0.75),
+    0 8px 18px rgb(0 0 0 / 0.55);
+}
+
+.glass-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 5px rgb(108 178 240 / 0.75),
+    0 8px 18px rgb(0 0 0 / 0.55);
+}

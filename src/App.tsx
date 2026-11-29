@@ -5,11 +5,13 @@ import { AmbientCaustics } from '@/components/layout/AmbientCaustics';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { AdvantageSection } from '@/components/sections/AdvantageSection';
+import { InquiryProvider } from '@/components/pricing/InquiryContext';
 import { FounderSection } from '@/components/sections/FounderSection';
 import { Hero } from '@/components/sections/Hero';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
 import { PricingSection } from '@/components/sections/PricingSection';
 import { QwerControlSection } from '@/components/sections/QwerControlSection';
+import { SavingsSection } from '@/components/sections/SavingsSection';
 import { spring } from '@/lib/motion';
 
 export default function App() {
@@ -27,14 +29,17 @@ export default function App() {
       <div className="relative min-h-dvh overflow-x-clip">
         <AmbientCaustics />
         <SiteHeader />
-        <main id="main" className="relative z-10">
-          <Hero />
-          <AdvantageSection />
-          <QwerControlSection />
-          <PortfolioSection />
-          <FounderSection />
-          <PricingSection />
-        </main>
+        <InquiryProvider>
+          <main id="main" className="relative z-10">
+            <Hero />
+            <AdvantageSection />
+            <QwerControlSection />
+            <PortfolioSection />
+            <FounderSection />
+            <SavingsSection />
+            <PricingSection />
+          </main>
+        </InquiryProvider>
         <SiteFooter />
       </div>
       <Toaster

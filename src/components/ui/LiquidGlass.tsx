@@ -193,7 +193,7 @@ export const LiquidButton = forwardRef<HTMLButtonElement, LiquidButtonProps>(fun
   const sheenProps = useLiquidSheen<HTMLButtonElement>(
     ref,
     { onPointerMove, onPointerEnter, onPointerLeave },
-    variant === 'glass',
+    variant !== 'ghost',
   );
 
   return (
@@ -207,6 +207,7 @@ export const LiquidButton = forwardRef<HTMLButtonElement, LiquidButtonProps>(fun
       className={liquidButtonClasses(variant, size, className)}
     >
       {variant === 'glass' ? <span aria-hidden className="liquid-sheen" /> : null}
+      {variant === 'primary' ? <span aria-hidden className="liquid-sheen-primary" /> : null}
       {children}
     </motion.button>
   );

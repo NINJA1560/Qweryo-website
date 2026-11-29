@@ -2,21 +2,24 @@ import { useLenis } from 'lenis/react';
 import { useCallback } from 'react';
 
 /**
- * Smoothly scrolls to a section id through Lenis, with a native fallback.
- * The header clearance comes from each target's CSS `scroll-margin-top`
- * (sections: 6rem), which both Lenis and scrollIntoView respect — so no extra offset.
+ * Smoothly scrolls to a section id (or element) through Lenis, with a native fallback.
+ * Header clearance comes from the target's CSS `scroll-margin-top` (sections: 6rem).
+ * The destination is computed from the real scroll position, so it stays exact even
+ * when triggered mid-inertia.
  */
 export function useScrollToSection() {
   const lenis = useLenis();
 
   return useCallback(
-    (id: string) => {
-      const target = document.getElementById(id);
-      if (!target) return;
+    (target: string | HTMLElement) => {
+      const element = typeof target === 'string' ? document.getElementById(target) : target;
+      if (!element) return;
       if (lenis) {
-        lenis.scrollTo(target, { duration: 1.4 });
+        const margin = Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+        const destination = element.getBoundingClientRect().top + window.scrollY - margin;
+        lenis.scrollTo(destination, { duration: 1.4 });
       } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
     [lenis],

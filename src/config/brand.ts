@@ -65,6 +65,13 @@ export interface BrandConfig {
   assets: BrandAssets;
 }
 
+/**
+ * QWERYO's WhatsApp number — digits only, international format (e.g. "9725XXXXXXXX").
+ * Powers the savings calculator's "שלח לוואטסאפ" button and the inquiry form.
+ * While empty, WhatsApp buttons stay hidden and leads go through the in-page form.
+ */
+export const whatsappNumber = '';
+
 export const brand: BrandConfig = {
   brandNameHe: 'קווריו',
   brandNameEn: 'QWERYO',
@@ -83,7 +90,7 @@ export const brand: BrandConfig = {
     portraitWidth: 1110,
     portraitHeight: 1147,
   },
-  contact: { email: '', whatsapp: '' },
+  contact: { email: '', whatsapp: whatsappNumber },
   assets: {},
 };
 

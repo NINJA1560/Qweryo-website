@@ -1,9 +1,9 @@
 import { GiftIcon } from '@phosphor-icons/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Code, Globe } from 'lucide-react';
-import { useLenis } from 'lenis/react';
 import { useState, type ReactNode } from 'react';
-import { InquiryCard, type InquirySelection } from '@/components/pricing/InquiryCard';
+import { InquiryCard } from '@/components/pricing/InquiryCard';
+import { useInquiry } from '@/components/pricing/InquiryContext';
 import { PlanCard } from '@/components/pricing/PlanCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -59,10 +59,9 @@ function NeedFilter({ value, onChange }: { value: WebsiteNeed | null; onChange: 
 
 export function PricingSection() {
   const scrollTo = useScrollToSection();
-  const lenis = useLenis();
   const [mode, setMode] = useState<PricingMode>('websites');
   const [need, setNeed] = useState<WebsiteNeed | null>(null);
-  const [selection, setSelection] = useState<InquirySelection>({ mode: 'websites', planId: '' });
+  const { setSelection } = useInquiry();
 
   const activeNeed = mode === 'websites' && need ? websiteNeeds.find((item) => item.value === need) : undefined;
   const highlightedPlanId = activeNeed?.planId ?? null;
@@ -77,8 +76,7 @@ export function PricingSection() {
       if (!card) return;
       const rect = card.getBoundingClientRect();
       if (rect.top >= 90 && rect.bottom <= window.innerHeight) return;
-      if (lenis) lenis.scrollTo(card, { duration: 1.1 });
-      else card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollTo(card);
     });
   };
 
@@ -88,7 +86,7 @@ export function PricingSection() {
   };
 
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="relative py-28 md:py-36">
+    <section id="pricing" aria-labelledby="pricing-title" className="relative pt-20 pb-28 md:pt-28 md:pb-36">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           index="05"
@@ -159,7 +157,7 @@ export function PricingSection() {
 
         <div id="contact" className="mx-auto mt-24 max-w-6xl scroll-mt-24 md:mt-28">
           <Reveal>
-            <InquiryCard selection={selection} onSelectionChange={setSelection} />
+            <InquiryCard />
           </Reveal>
         </div>
       </div>

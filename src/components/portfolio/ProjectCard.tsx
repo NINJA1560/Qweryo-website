@@ -1,9 +1,10 @@
 import { HourglassMediumIcon } from '@phosphor-icons/react';
+import { IconBolt, IconGauge, IconZoomCheck } from '@tabler/icons-react';
 import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
 import { QwerControlBadge } from '@/components/brand/QwerControlBadge';
 import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
 import { Reveal } from '@/components/ui/Reveal';
-import { displayDomain, type Project } from '@/data/projects';
+import { displayDomain, type Project, type ProjectMetrics } from '@/data/projects';
 import { cn } from '@/lib/cn';
 import { ProjectCover } from './ProjectCover';
 
@@ -12,6 +13,34 @@ const glowTone = {
   gold: 'bg-[radial-gradient(circle_at_50%_30%,rgb(242_202_56/0.12),transparent_65%)]',
   green: 'bg-[radial-gradient(circle_at_50%_30%,rgb(90_193_90/0.12),transparent_65%)]',
 } as const;
+
+/** Three frosted micro-badges with measured performance proof (no backdrop blur — 60fps guardrail). */
+function MetricsBadges({ metrics }: { metrics: ProjectMetrics }) {
+  const items = [
+    { icon: IconGauge, text: metrics.pageSpeed, tone: 'text-brand-green', live: true },
+    { icon: IconBolt, text: metrics.loadTime, tone: 'text-brand-gold', live: false },
+    { icon: IconZoomCheck, text: metrics.seoStatus, tone: 'text-brand-blue-soft', live: false },
+  ];
+  return (
+    <ul aria-label="מדדי ביצועים" className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5">
+      {items.map(({ icon: Icon, text, tone, live }) => (
+        <li
+          key={text}
+          className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[rgb(8_11_17/0.78)] py-1 ps-2 pe-2.5 text-[11.5px] font-semibold text-white tabular-nums shadow-[inset_0_1px_1px_rgb(255_255_255/0.16),0_8px_20px_-10px_rgb(0_0_0/0.9)]"
+        >
+          {live ? (
+            <span className="relative flex size-1.5">
+              <span className="live-ping absolute inline-flex size-full rounded-full bg-brand-green" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-brand-green" />
+            </span>
+          ) : null}
+          <Icon className={cn('size-3.5 shrink-0', tone)} stroke={2} />
+          <span dir="auto">{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: number }) {
   return (
@@ -25,7 +54,18 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
           className="flex h-full flex-col rounded-[22px] outline-offset-4"
           aria-label={`${project.title} — ${displayDomain(project.url)} (נפתח בלשונית חדשה)`}
         >
-          <ProjectCover project={project} />
+          <div className="relative">
+            <ProjectCover project={project} />
+            {project.metrics ? (
+              <>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[20px] bg-linear-to-t from-black/60 to-transparent"
+                />
+                <MetricsBadges metrics={project.metrics} />
+              </>
+            ) : null}
+          </div>
           <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-white/[0.07] px-2.5 py-1 text-[12px] font-medium text-white/70">
