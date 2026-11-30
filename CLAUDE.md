@@ -123,15 +123,15 @@ skill documents the React-18-compatible versions if one is ever added.
 | 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/*`, `data/projects.ts` |
 | 04 | מי עומד מאחורי קווריו? (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
 | — | Quote-breaker banner + savings calculator (`savings`) | `sections/SavingsSection.tsx`, `QuoteBreakerBanner.tsx`, `GlassSavingsCalculator.tsx`, `data/savings.ts` |
-| 05 | Pricing & gifts + inquiry (`pricing`, `contact`) | `sections/PricingSection.tsx`, `pricing/*`, `data/pricing.ts` |
+| — | Inquiry / contact (`contact`) | `sections/ContactSection.tsx`, `pricing/InquiryCard.tsx` |
 
-## Pricing & gifts (`src/data/pricing.ts`)
+## Plans data (`src/data/pricing.ts`)
 
-Two modes behind a `layoutId` switch — **בניית אתרים** (Start, Business, Pro & Store, Enterprise) and
-**פתרונות תוכנה** (Automate & Tools, Custom App / SaaS, AI & Enterprise). Each plan has a typed price
-(`range` or `from`), "מתאים ל" items, a gifts list and an optional tag. The website "איזה אתר אתה צריך?"
-pills map to plans through `websiteNeeds`. "בחר מסלול זה" scrolls to `#contact` and pre-fills the plan in
-the inquiry form. Edit prices and texts only in `pricing.ts`.
+The public pricing cards were removed from the site; the plans now only feed the savings calculator's
+suggested plan (`suggestPlan` in `savings.ts`) and the inquiry form's plan pre-fill. Two modes —
+**בניית אתרים** (Start, Business, Pro & Store, Enterprise) and **פתרונות תוכנה** (Automate & Tools,
+Custom App / SaaS, AI & Enterprise). Each plan has a typed price (`range` or `from`), "מתאים ל" items,
+a gifts list and an optional tag. Edit prices and texts only in `pricing.ts`.
 
 ## Savings calculator & quote-breaker (`src/data/savings.ts`)
 

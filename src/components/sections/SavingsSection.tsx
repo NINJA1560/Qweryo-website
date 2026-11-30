@@ -1,7 +1,7 @@
 import { GlassSavingsCalculator } from './GlassSavingsCalculator';
 import { QuoteBreakerBanner } from './QuoteBreakerBanner';
 
-/** Quote-breaker banner + savings calculator, right before the pricing plans. */
+/** Quote-breaker banner + savings calculator, right before the contact card. */
 export function SavingsSection() {
   return (
     <section id="savings" aria-label="שבירת הצעות מחיר ומחשבון חיסכון" className="relative pt-6 pb-4 md:pt-10">

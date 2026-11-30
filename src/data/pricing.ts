@@ -1,6 +1,6 @@
 /**
- * QWERYO pricing & gifts — the single source for the pricing section and the
- * inquiry form. Edit plans, prices and gifts here only.
+ * QWERYO plans & gifts — the single source for the savings calculator's
+ * suggested plan and the inquiry form pre-fill. Edit plans, prices and gifts here only.
  *
  * Rule: every plan whose starting price is at or above brand.qwerControlMinPrice
  * (10,000 ₪) includes QWER Control — `includesQwerControl()` derives it from the price.
@@ -144,18 +144,6 @@ export const plans: readonly Plan[] = [
     gifts: [`${QC} Pro: אנליטיקות בזמן אמת, יומני פעילות והתראות חכמות`, '3 חודשי תחזוקה וליווי טכנולוגי VIP חינם'],
     qwerControlPro: true,
   },
-];
-
-export type WebsiteNeed = 'landing' | 'branding' | 'blog' | 'store' | 'catalog' | 'complex';
-
-/** "איזה אתר אתה צריך?" — each need points at the plan built for it. */
-export const websiteNeeds: readonly { value: WebsiteNeed; label: string; planId: string }[] = [
-  { value: 'landing', label: 'דף נחיתה', planId: 'web-start' },
-  { value: 'branding', label: 'אתר תדמית', planId: 'web-business' },
-  { value: 'blog', label: 'בלוג', planId: 'web-business' },
-  { value: 'store', label: 'חנות אונליין', planId: 'web-pro' },
-  { value: 'catalog', label: 'קטלוג', planId: 'web-business' },
-  { value: 'complex', label: 'מערכת מורכבת', planId: 'web-enterprise' },
 ];
 
 export function plansFor(mode: PricingMode): Plan[] {

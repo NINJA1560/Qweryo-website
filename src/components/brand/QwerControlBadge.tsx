@@ -8,7 +8,7 @@ export interface QwerControlBadgeProps {
   note?: string;
 }
 
-/** Compact "QWER Control" product badge used on portfolio cards and pricing. */
+/** Compact "QWER Control" product badge used on portfolio cards and the QWER Control section. */
 export function QwerControlBadge({ className, note }: QwerControlBadgeProps) {
   return (
     <span

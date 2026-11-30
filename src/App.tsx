@@ -6,10 +6,10 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { AdvantageSection } from '@/components/sections/AdvantageSection';
 import { InquiryProvider } from '@/components/pricing/InquiryContext';
+import { ContactSection } from '@/components/sections/ContactSection';
 import { FounderSection } from '@/components/sections/FounderSection';
 import { Hero } from '@/components/sections/Hero';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
-import { PricingSection } from '@/components/sections/PricingSection';
 import { QwerControlSection } from '@/components/sections/QwerControlSection';
 import { SavingsSection } from '@/components/sections/SavingsSection';
 import { spring } from '@/lib/motion';
@@ -37,7 +37,7 @@ export default function App() {
             <PortfolioSection />
             <FounderSection />
             <SavingsSection />
-            <PricingSection />
+            <ContactSection />
           </main>
         </InquiryProvider>
         <SiteFooter />

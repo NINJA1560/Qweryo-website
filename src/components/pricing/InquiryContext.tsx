@@ -23,7 +23,7 @@ interface InquiryContextValue {
 
 const InquiryContext = createContext<InquiryContextValue | null>(null);
 
-/** Shares the inquiry pre-fill between the savings calculator, pricing cards and the form. */
+/** Shares the inquiry pre-fill between the savings calculator and the form. */
 export function InquiryProvider({ children }: { children: ReactNode }) {
   const [selection, setSelection] = useState<InquirySelection>({ mode: 'websites', planId: '' });
   const value = useMemo(() => ({ selection, setSelection }), [selection]);
