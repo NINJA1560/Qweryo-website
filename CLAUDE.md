@@ -178,7 +178,7 @@ WhatsApp button ("שלחו לי הודעה בוואטסאפ"), click-to-call and
 is set, the WhatsApp button focuses the phone field instead ("השאירו מספר ואחזור אליכם בוואטסאפ").
 
 - **Contact details live in `src/config/brand.ts`:** `PHONE` (058-595-4005) and `brand.contact.email`
-  (qweryodev@gmail.com). The footer and the JSON-LD in `index.html` show them too.
+  (qweryo156dev@gmail.com). The footer and the JSON-LD in `index.html` show them too.
 - `PHONE` may be typed in any usual format. `normalizeWhatsAppNumber` (`src/lib/whatsapp.ts`) turns it into the
   digits wa.me needs (972585954005); an invalid value hides the links instead of rendering a broken one.
 - Build every link with `whatsappHref()` / `telHref()`, never by hand.

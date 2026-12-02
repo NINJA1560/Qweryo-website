@@ -99,7 +99,7 @@ export const brand: BrandConfig = {
     portraitHeight: 1147,
     avatarSrc: '/images/founder-avatar.webp',
   },
-  contact: { email: 'qweryodev@gmail.com', whatsapp: whatsappNumber, phone: whatsappNumber ? PHONE : '' },
+  contact: { email: 'qweryo156dev@gmail.com', whatsapp: whatsappNumber, phone: whatsappNumber ? PHONE : '' },
   assets: {},
 };
 
