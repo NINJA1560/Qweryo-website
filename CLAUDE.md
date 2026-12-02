@@ -49,11 +49,14 @@ The founder asked for a site that looks like a person built it, not an AI. Keep 
   No numbered or icon pills above titles, no gradient text, no centred hero-style blocks for every section.
 - **Lists over icon-card grids.** Reasons and steps sit in hairline-divided columns; cards are solid
   `obsidian-raised` with a crisp border. No coloured icon tiles for decoration, no gift boxes, no glow.
+  The portfolio cards are the one exception: Liquid Glass shells over a dotted plate (see the interaction
+  system below).
 - **Handwritten accents, sparingly** (`ui/HandDrawn.tsx`: `HandUnderline`, `HandArrow`, `HandNote` in
   Amatic SC via `font-hand`). A handful across the whole page (the hero underline and note, the note on the
   style demo), never a repeating pattern.
 - **Quiet motion.** `ui/Reveal.tsx` fades in (no slide-up choreography), a little scroll parallax on photos,
-  no autoplaying demos, no looping animations.
+  no autoplaying demos, no looping animations. The page grid, the dock rail and the card plates only answer
+  the cursor (or the scroll position on touch); nothing plays by itself.
 
 ## Flagship rule — QWER Control (10,000 ₪+)
 
@@ -86,11 +89,41 @@ Install with `npm ci` only (the lockfile is the source of truth); `npm run dev` 
 | Material | Value |
 | --- | --- |
 | Canvas | OLED obsidian `#05070B` (`bg-obsidian`), raised panels `#0A0E15` (`obsidian-raised`) |
-| Glass surface | `bg-white/[0.06]` + `backdrop-blur-2xl backdrop-saturate-[180%]` (`.liquid-blur`) |
-| Rim / shadow | `1px` diagonal specular rim `border-white/15`; `inset 0 1px 1px rgba(255,255,255,0.28), 0 24px 48px -16px rgba(0,0,0,0.65)` |
-| Ambient light | brand-colour caustics at 10–14% **only in the hero stage** (`Hero.tsx`). No glow boxes behind regular sections, cards, pricing or portfolio — crisp `border-white/12`, obsidian surfaces, spacing and type carry the luxury. **Never any glow around the founder portrait or the logo in his hand.** |
+| Glass surface | `bg-white/[0.06]` + `backdrop-filter: blur(16px) saturate(180%)` (`.liquid-blur`, `--lg-blur`; 10px on touch devices) |
+| Rim / shadow | `1px` diagonal specular rim, brightest at the top-start corner; `--lg-inner` stacks the inner shadows (bright thin line on the top and start edges, dark depth edge along the bottom) and `--lg-drop` is `0 24px 48px -16px rgba(0,0,0,0.65)`. Override the variables, not `box-shadow` |
+| Cursor light | `usePointerLight` writes `--mouse-x` / `--mouse-y` / `--sheen` on the hovered surface: a cool-white (`--lg-specular`, 85%) highlight travels along the border. Mouse only |
+| Ambient light | brand-colour caustics at 10–14% **only in the hero stage** (`Hero.tsx`). No glow boxes behind regular sections, cards, pricing or portfolio — crisp `border-white/12`, obsidian surfaces, spacing and type carry the luxury. The only other light is cursor-driven (page grid, dock rail, portfolio plates). **Never any glow around the founder portrait or the logo in his hand.** |
 
-All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx`.
+All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx` (`LiquidGlassSurface`, `LiquidButton`,
+`LiquidLink`). The light falls from the top-start corner, so `--lg-light` / `--lg-rim-angle` flip under
+`html[dir="rtl"]`.
+
+## Interaction system — mechanical precision under Liquid Glass
+
+A grid of micro-dots lives under the glass and answers the cursor. Four territories share one pointer
+state, and **only one of them reacts at a time**:
+
+| Zone | Where | What reacts |
+| --- | --- | --- |
+| `global` | open page and the hero panel | `mechanical/MechanicalGridCanvas.tsx`: dots within 100px of the cursor swell, light up and bulge like a lens. The hero copy sits in a `LiquidGlassSurface zone="global"`, so the waking grid shows through it, blurred |
+| `dock` | the navbar (`layout/LiquidDock.tsx`) | `LiquidDockRail`: only the rail dots behind the hovered `data-dock-item` light up. The page grid rests |
+| `card` | portfolio cards (`portfolio/LiquidPortfolioCard.tsx`) and every other glass panel | the card's own dotted plate lights under the cursor through CSS radial masks (no canvas). The page grid rests |
+| `magnifier` | `mechanical/LiquidMagnifierZone.tsx`, used only by the advantage section | a clear 100px droplet follows the cursor and the page grid turns the dots under it into rings and crosshairs |
+
+- **State:** `src/lib/interaction.ts` is a plain mutable object plus one `requestAnimationFrame` ticker
+  (never React state). It lerps the cursor and the zone weights; every layer reads the same smoothed cursor.
+  Zones are claimed with `claimZone` / `releaseZone`; `LiquidGlassSurface` does it through its `zone` prop.
+- **One canvas on the whole page.** `gridEngine.ts` draws in device pixels (DPR capped at 2), repaints only
+  the cells around the lens, sleeps when nothing moves and stops while the tab is hidden. Numbers (pitch,
+  radius, colours) live in `src/config/mechanical.ts`.
+- **Electric lime `#B8FF3B` (`--color-focal`, `mechanical.focal`) is for active focal energy only:** the dots
+  at the very centre of a lens, the middle of a lit dock rail, the core of a lit card plate. Never text,
+  buttons, borders or decoration. Everything else in the system is cool white.
+- **Touch (`pointer: coarse`):** no cursor tracking and no droplet. The grid shows a faint crest that drifts
+  with the scroll position, and the hero panel and portfolio cards drop their blur (`.liquid-touch-solid`).
+- **Reduced motion:** static grid, no droplet, no cursor light; the dock rail lights up without swelling.
+- The magnifier steps aside over links, buttons, inputs, anything marked `data-magnifier-ignore` and any
+  other zone. Keep it off sections that are mostly controls.
 
 ## Brand constants (source of truth: `src/config/brand.ts`)
 
@@ -101,6 +134,7 @@ All of it lives in `src/index.css` and `src/components/ui/LiquidGlass.tsx`.
 | Cerulean Blue | `#2B88D8` (`brand-blue`; small text on dark: `brand-blue-soft` `#6CB2F0`) |
 | Solar Gold | `#F2CA38` (`brand-gold`) |
 | Emerald Green | `#5AC15A` (`brand-green`) |
+| Electric Lime | `#B8FF3B` (`focal`): interaction accent only, see the interaction system above. Not a brand colour |
 
 Never hard-code these strings or colours in components. Text on the dark canvas: `text-white`, secondary
 `text-white/60`, never below `text-white/50` for real text.
@@ -116,11 +150,12 @@ skill documents the React-18-compatible versions if one is ever added.
 
 | # | Section (id) | Files |
 | --- | --- | --- |
-| — | Floating navbar | `components/layout/SiteHeader.tsx`, `navigation.ts` |
-| — | Hero: founder byline + real work (`top`) | `sections/Hero.tsx`, `showcase/RealWorkStack.tsx`, `founder/FounderAvatar.tsx` |
-| 01 | היתרון שלנו (`advantage`) | `sections/AdvantageSection.tsx` |
+| — | Page grid canvas (fixed, behind everything) | `components/mechanical/MechanicalGridCanvas.tsx`, `gridEngine.ts` |
+| — | Floating navbar (Liquid Glass dock) | `components/layout/SiteHeader.tsx`, `LiquidDock.tsx`, `navigation.ts` |
+| — | Hero: founder byline in a glass panel + real work (`top`) | `sections/Hero.tsx`, `showcase/RealWorkStack.tsx`, `founder/FounderAvatar.tsx` |
+| 01 | היתרון שלנו (`advantage`), the magnifier zone | `sections/AdvantageSection.tsx`, `mechanical/LiquidMagnifierZone.tsx` |
 | 02 | QWER Control simulator (`control`) | `sections/QwerControlSection.tsx`, `simulator/*` |
-| 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/*`, `data/projects.ts` |
+| 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/LiquidPortfolioCard.tsx`, `portfolio/ProjectCover.tsx`, `data/projects.ts` |
 | 04 | מי עומד מאחורי קווריו? (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
 | — | Quote-breaker banner + savings calculator (`savings`) | `sections/SavingsSection.tsx`, `QuoteBreakerBanner.tsx`, `GlassSavingsCalculator.tsx`, `data/savings.ts` |
 | — | Inquiry / contact (`contact`) | `sections/ContactSection.tsx`, `pricing/InquiryCard.tsx` |

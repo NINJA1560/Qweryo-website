@@ -21,7 +21,7 @@ import type { Dispatch, ReactNode } from 'react';
 import { toast } from 'sonner';
 import { QweryoEmblem } from '@/components/brand/QweryoLogo';
 import { AnimatedNumber, AnimatedPrice } from '@/components/ui/AnimatedNumber';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Switch } from '@/components/ui/Switch';
 import { brand } from '@/config/brand';
@@ -234,7 +234,7 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
   };
 
   return (
-    <LiquidSurface className={cn('rounded-[30px] p-5 sm:p-6', className)}>
+    <LiquidGlassSurface className={cn('rounded-[30px] p-5 sm:p-6', className)}>
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid size-11 place-items-center rounded-2xl bg-white/[0.08] shadow-[inset_0_1px_1px_rgb(255_255_255/0.2),0_0_0_1px_rgb(255_255_255/0.08)]">
@@ -459,6 +459,6 @@ export function ControllerPanel({ state, dispatch, visitors, className }: Contro
           )}
         </AnimatePresence>
       </div>
-    </LiquidSurface>
+    </LiquidGlassSurface>
   );
 }

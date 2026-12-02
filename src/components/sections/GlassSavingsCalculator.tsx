@@ -11,7 +11,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useEffect, useId, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import { useInquiry } from '@/components/pricing/InquiryContext';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { Reveal } from '@/components/ui/Reveal';
 import { brand, whatsappNumber } from '@/config/brand';
 import {
@@ -120,7 +120,7 @@ export function GlassSavingsCalculator() {
   return (
     <Reveal className="relative">
       <motion.div animate={ring} className="rounded-[34px]" style={{ boxShadow: RING_IDLE }}>
-        <LiquidSurface
+        <LiquidGlassSurface
           id={SAVINGS_CALCULATOR_ID}
           tabIndex={-1}
           role="region"
@@ -326,7 +326,7 @@ export function GlassSavingsCalculator() {
               </p>
             </div>
           </div>
-        </LiquidSurface>
+        </LiquidGlassSurface>
       </motion.div>
     </Reveal>
   );

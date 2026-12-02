@@ -1,9 +1,9 @@
 import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import { Toaster } from 'sonner';
-import { AmbientCaustics } from '@/components/layout/AmbientCaustics';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { MechanicalGridCanvas } from '@/components/mechanical/MechanicalGridCanvas';
 import { AdvantageSection } from '@/components/sections/AdvantageSection';
 import { InquiryProvider } from '@/components/pricing/InquiryContext';
 import { ContactSection } from '@/components/sections/ContactSection';
@@ -27,7 +27,7 @@ export default function App() {
         דלג לתוכן הראשי
       </a>
       <div className="relative min-h-dvh overflow-x-clip">
-        <AmbientCaustics />
+        <MechanicalGridCanvas />
         <SiteHeader />
         <InquiryProvider>
           <main id="main" className="relative z-10">

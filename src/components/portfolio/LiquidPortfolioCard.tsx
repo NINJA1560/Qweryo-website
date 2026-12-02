@@ -3,33 +3,44 @@ import { ArrowUpLeft, Check } from 'lucide-react';
 import { QwerControlBadge } from '@/components/brand/QwerControlBadge';
 import { Reveal } from '@/components/ui/Reveal';
 import { displayDomain, type Project } from '@/data/projects';
+import { usePointerLight } from '@/hooks/usePointerLight';
 import { spring } from '@/lib/motion';
 import { ProjectCover } from './ProjectCover';
 
-/** Large, open project showcase: a confident browser frame, then the story — no glow, no box. */
-export function ProjectShowcase({ project, delay = 0 }: { project: Project; delay?: number }) {
+/**
+ * Portfolio card in two visual layers: a dark perforated plate underneath and a Liquid Glass shell
+ * on top. Hovering lights the plate's dots right under the cursor and catches a glint on the glass
+ * border, all in CSS (radial masks on --mouse-x / --mouse-y, no canvas). The card claims the 'card'
+ * territory, so the page grid rests while it has the pointer.
+ */
+export function LiquidPortfolioCard({ project, delay = 0 }: { project: Project; delay?: number }) {
   const domain = displayDomain(project.url);
+  const lightProps = usePointerLight<HTMLElement>(null, {}, { zone: 'card' });
 
   return (
     <Reveal delay={delay} className="h-full">
-      <article className="group flex h-full flex-col">
+      <motion.article
+        {...lightProps}
+        data-interaction-zone="card"
+        whileHover={{ y: -4 }}
+        transition={spring}
+        className="liquid-surface liquid-blur liquid-touch-solid portfolio-card group flex h-full flex-col rounded-[30px] p-2.5"
+      >
+        <span aria-hidden className="portfolio-plate" />
+        <span aria-hidden className="portfolio-plate portfolio-plate-lit" />
+        <span aria-hidden className="portfolio-shell" />
+
         <a
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="block rounded-[26px] outline-offset-4"
+          className="block rounded-[20px] outline-offset-4"
           aria-label={`${project.title}, ${domain} (נפתח בלשונית חדשה)`}
         >
-          <motion.div
-            whileHover={{ y: -6 }}
-            transition={spring}
-            className="rounded-[26px] border border-white/12 bg-white/[0.04] p-2 shadow-[inset_0_1px_1px_rgb(255_255_255/0.1),0_34px_70px_-34px_rgb(0_0_0/0.95)]"
-          >
-            <ProjectCover project={project} />
-          </motion.div>
+          <ProjectCover project={project} />
         </a>
 
-        <div className="mt-7 flex flex-1 flex-col px-1">
+        <div className="flex flex-1 flex-col px-4 pt-6 pb-5 sm:px-5">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[13.5px] font-medium text-brand-blue-soft">{project.category}</p>
             {project.qwerControl ? <QwerControlBadge /> : null}
@@ -64,7 +75,9 @@ export function ProjectShowcase({ project, delay = 0 }: { project: Project; dela
             <ArrowUpLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
-      </article>
+
+        <span aria-hidden className="portfolio-glare" />
+      </motion.article>
     </Reveal>
   );
 }

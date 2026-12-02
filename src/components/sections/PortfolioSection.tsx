@@ -1,4 +1,4 @@
-import { ProjectShowcase } from '@/components/portfolio/ProjectCard';
+import { LiquidPortfolioCard } from '@/components/portfolio/LiquidPortfolioCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { projects } from '@/data/projects';
 
@@ -13,9 +13,9 @@ export function PortfolioSection() {
           description="אתרים שבניתי מאפס, כל אחד לפי מה שהלקוח באמת היה צריך. אפשר להיכנס ולבדוק בעצמכם."
         />
 
-        <div className="mt-16 grid gap-x-10 gap-y-20 md:mt-20 md:grid-cols-2">
+        <div className="mt-16 grid gap-8 md:mt-20 md:grid-cols-2 lg:gap-10">
           {projects.map((project, index) => (
-            <ProjectShowcase key={project.id} project={project} delay={(index % 2) * 0.08} />
+            <LiquidPortfolioCard key={project.id} project={project} delay={(index % 2) * 0.08} />
           ))}
         </div>
       </div>

@@ -33,7 +33,7 @@ export function RealWorkStack() {
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-[540px] pt-16">
-      <div aria-hidden className="absolute top-0 start-0 z-20 flex items-start gap-1">
+      <div aria-hidden className="absolute top-0 start-0 z-20 flex items-start gap-1 lg:start-9">
         <HandNote>שני אתרים שבניתי</HandNote>
         <HandArrow flip className="mt-5 size-14 text-brand-gold" />
       </div>

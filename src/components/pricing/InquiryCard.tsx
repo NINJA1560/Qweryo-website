@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { FounderAvatar } from '@/components/founder/FounderAvatar';
 import { GlassToast } from '@/components/simulator/GlassToast';
 import { Flash } from '@/components/ui/Flash';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { brand, whatsappNumber } from '@/config/brand';
 import { findPlan, includesQwerControl, planLabel, pricingModes } from '@/data/pricing';
 import { cn } from '@/lib/cn';
@@ -203,7 +203,7 @@ export function InquiryCard() {
   };
 
   return (
-    <LiquidSurface className="overflow-hidden rounded-[34px] p-6 sm:p-8 md:p-12">
+    <LiquidGlassSurface className="overflow-hidden rounded-[34px] p-6 sm:p-8 md:p-12">
       <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Direct line */}
         <div className="flex flex-col">
@@ -458,6 +458,6 @@ export function InquiryCard() {
           </AnimatePresence>
         </div>
       </div>
-    </LiquidSurface>
+    </LiquidGlassSurface>
   );
 }

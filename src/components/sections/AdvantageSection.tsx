@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { LiquidMagnifierZone } from '@/components/mechanical/LiquidMagnifierZone';
 import { HandNote } from '@/components/ui/HandDrawn';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -105,9 +106,15 @@ function StyleVarietyVisual() {
 
 /* ---------------- Section ---------------- */
 
+/** The one section with the magnifier droplet; the style demo opts out because it has real controls. */
 export function AdvantageSection() {
   return (
-    <section id="advantage" aria-labelledby="advantage-title" className="relative py-28 md:py-36">
+    <LiquidMagnifierZone
+      as="section"
+      id="advantage"
+      aria-labelledby="advantage-title"
+      className="relative py-28 md:py-36"
+    >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="היתרון שלנו"
@@ -130,7 +137,10 @@ export function AdvantageSection() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-14 grid items-center gap-10 rounded-[28px] border border-white/10 bg-obsidian-raised p-6 sm:p-8 md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <Reveal
+          data-magnifier-ignore
+          className="mt-14 grid items-center gap-10 rounded-[28px] border border-white/10 bg-obsidian-raised p-6 sm:p-8 md:p-10 lg:grid-cols-[0.85fr_1.15fr]"
+        >
           <div>
             <HandNote>נסו בעצמכם</HandNote>
             <h3 className="mt-4 font-display text-[1.5rem] font-semibold leading-snug text-white">
@@ -143,6 +153,6 @@ export function AdvantageSection() {
           <StyleVarietyVisual />
         </Reveal>
       </div>
-    </section>
+    </LiquidMagnifierZone>
   );
 }

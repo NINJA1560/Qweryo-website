@@ -4,7 +4,7 @@ import Balancer from 'react-wrap-balancer';
 import { FounderAvatar } from '@/components/founder/FounderAvatar';
 import { RealWorkStack } from '@/components/showcase/RealWorkStack';
 import { HandUnderline } from '@/components/ui/HandDrawn';
-import { LiquidButton } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { brand } from '@/config/brand';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { qwerControlThreshold } from '@/lib/format';
@@ -20,16 +20,24 @@ export function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip pt-32 pb-24 sm:pt-40 md:pb-32">
-      {/* Hero stage light — the only ambient brand glow on the page (10–14%). */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1000px] overflow-hidden">
+      {/* Hero stage light — the only ambient brand glow on the page (10–14%). It fades out through a
+          mask instead of an obsidian overlay, so the page grid behind it stays visible. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1000px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
+      >
         <div className="absolute -top-[28vmax] -end-[14vmax] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgb(43_136_216/0.12),transparent_62%)]" />
         <div className="absolute top-[30%] -start-[30vmax] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgb(242_202_56/0.08),transparent_62%)]" />
         <div className="film-grain absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-b from-transparent to-obsidian" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-        <div>
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.22fr_0.78fr] lg:gap-0">
+        {/* The page grid keeps waking under this panel ('global' zone) and shows through, refracted by the glass. */}
+        <LiquidGlassSurface
+          {...fade(0.05)}
+          zone="global"
+          className="liquid-touch-solid rounded-[32px] p-6 sm:rounded-[40px] sm:p-10 lg:pe-[4.25rem]"
+        >
           {/* A person, not a badge: his face, his name, and whether he's taking work. */}
           <motion.div {...fade(0.1)} className="flex items-center gap-3.5">
             <FounderAvatar size={48} online decorative loading="eager" />
@@ -85,9 +93,10 @@ export function Hero() {
             </span>
             .
           </motion.p>
-        </div>
+        </LiquidGlassSurface>
 
-        <motion.div {...fade(0.45)}>
+        {/* The photos sit a little over the panel's end edge, in front of the glass. */}
+        <motion.div {...fade(0.45)} className="relative z-10 lg:-ms-7">
           <RealWorkStack />
         </motion.div>
       </div>

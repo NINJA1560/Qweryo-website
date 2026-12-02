@@ -1,110 +1,43 @@
 import { motion, type HTMLMotionProps } from 'framer-motion';
-import {
-  forwardRef,
-  useCallback,
-  useRef,
-  type ForwardedRef,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from 'react';
+import { forwardRef, type ReactNode } from 'react';
+import { usePointerLight } from '@/hooks/usePointerLight';
 import { cn } from '@/lib/cn';
+import type { ClaimableZone } from '@/lib/interaction';
 import { spring } from '@/lib/motion';
 
 /* ------------------------------------------------------------------ */
-/*  Pointer / touch light-sheen tracking                               */
+/*  <LiquidGlassSurface>                                               */
 /* ------------------------------------------------------------------ */
 
-type SheenHandlers<T extends HTMLElement> = {
-  onPointerMove?: (event: ReactPointerEvent<T>) => void;
-  onPointerEnter?: (event: ReactPointerEvent<T>) => void;
-  onPointerLeave?: (event: ReactPointerEvent<T>) => void;
-};
-
-/**
- * Writes --mx / --my / --sheen CSS variables straight to the element (no React
- * re-render), so the radial highlight tracks the pointer at full frame rate.
- */
-function useLiquidSheen<T extends HTMLElement>(
-  forwardedRef: ForwardedRef<T>,
-  handlers: SheenHandlers<T>,
-  enabled: boolean,
-) {
-  const localRef = useRef<T | null>(null);
-
-  const setRef = useCallback(
-    (node: T | null) => {
-      localRef.current = node;
-      if (typeof forwardedRef === 'function') forwardedRef(node);
-      else if (forwardedRef) forwardedRef.current = node;
-    },
-    [forwardedRef],
-  );
-
-  const { onPointerMove, onPointerEnter, onPointerLeave } = handlers;
-
-  const track = useCallback((event: ReactPointerEvent<T>) => {
-    const node = localRef.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    node.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    node.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  }, []);
-
-  return {
-    ref: setRef,
-    onPointerMove: (event: ReactPointerEvent<T>) => {
-      if (enabled) track(event);
-      onPointerMove?.(event);
-    },
-    onPointerEnter: (event: ReactPointerEvent<T>) => {
-      if (enabled) {
-        track(event);
-        localRef.current?.style.setProperty('--sheen', '1');
-      }
-      onPointerEnter?.(event);
-    },
-    onPointerLeave: (event: ReactPointerEvent<T>) => {
-      if (enabled) localRef.current?.style.setProperty('--sheen', '0');
-      onPointerLeave?.(event);
-    },
-  };
-}
-
-/* ------------------------------------------------------------------ */
-/*  <LiquidSurface>                                                    */
-/* ------------------------------------------------------------------ */
-
-export type LiquidSurfaceProps = Omit<HTMLMotionProps<'div'>, 'children'> & {
+export type LiquidGlassSurfaceProps = Omit<HTMLMotionProps<'div'>, 'children'> & {
   children?: ReactNode;
-  /** Heavy backdrop blur. Keep false for surfaces nested inside another blurred surface. */
+  /** Backdrop blur. Keep false for surfaces nested inside another blurred surface. */
   blur?: boolean;
-  /** Pointer-tracked interior sheen + caustic rim light. */
+  /** Cursor-tracked specular border and interior light. */
   sheen?: boolean;
+  /**
+   * Territory the surface claims while the cursor is on it. Panels are 'card' by default, which
+   * rests the page grid beneath them; 'global' lets the grid keep reacting, refracted by the glass.
+   */
+  zone?: ClaimableZone | 'global';
 };
 
-export const LiquidSurface = forwardRef<HTMLDivElement, LiquidSurfaceProps>(function LiquidSurface(
-  {
-    blur = true,
-    sheen = true,
-    className,
-    children,
-    onPointerMove,
-    onPointerEnter,
-    onPointerLeave,
-    ...rest
-  },
+export const LiquidGlassSurface = forwardRef<HTMLDivElement, LiquidGlassSurfaceProps>(function LiquidGlassSurface(
+  { blur = true, sheen = true, zone = 'card', className, children, onPointerEnter, onPointerLeave, ...rest },
   ref,
 ) {
-  const sheenProps = useLiquidSheen<HTMLDivElement>(
+  const claimed = zone === 'global' ? undefined : zone;
+  const lightProps = usePointerLight<HTMLDivElement>(
     ref,
-    { onPointerMove, onPointerEnter, onPointerLeave },
-    sheen,
+    { onPointerEnter, onPointerLeave },
+    { light: sheen, zone: claimed },
   );
 
   return (
     <motion.div
       {...rest}
-      {...sheenProps}
+      {...lightProps}
+      data-interaction-zone={claimed}
       className={cn('liquid-surface', blur && 'liquid-blur', className)}
     >
       {sheen ? <span aria-hidden className="liquid-sheen" /> : null}
@@ -117,7 +50,7 @@ export const LiquidSurface = forwardRef<HTMLDivElement, LiquidSurfaceProps>(func
 /*  <LiquidCard>                                                       */
 /* ------------------------------------------------------------------ */
 
-export type LiquidCardProps = LiquidSurfaceProps & {
+export type LiquidCardProps = LiquidGlassSurfaceProps & {
   /** Gentle spring lift on hover. */
   interactive?: boolean;
 };
@@ -127,7 +60,7 @@ export const LiquidCard = forwardRef<HTMLDivElement, LiquidCardProps>(function L
   ref,
 ) {
   return (
-    <LiquidSurface
+    <LiquidGlassSurface
       ref={ref}
       whileHover={interactive ? { y: -4 } : undefined}
       transition={spring}
@@ -177,23 +110,13 @@ type SharedButtonProps = {
 export type LiquidButtonProps = Omit<HTMLMotionProps<'button'>, 'children'> & SharedButtonProps;
 
 export const LiquidButton = forwardRef<HTMLButtonElement, LiquidButtonProps>(function LiquidButton(
-  {
-    variant = 'primary',
-    size = 'md',
-    className,
-    children,
-    type = 'button',
-    onPointerMove,
-    onPointerEnter,
-    onPointerLeave,
-    ...rest
-  },
+  { variant = 'primary', size = 'md', className, children, type = 'button', onPointerEnter, onPointerLeave, ...rest },
   ref,
 ) {
-  const sheenProps = useLiquidSheen<HTMLButtonElement>(
+  const lightProps = usePointerLight<HTMLButtonElement>(
     ref,
-    { onPointerMove, onPointerEnter, onPointerLeave },
-    variant !== 'ghost',
+    { onPointerEnter, onPointerLeave },
+    { light: variant !== 'ghost' },
   );
 
   return (
@@ -203,7 +126,7 @@ export const LiquidButton = forwardRef<HTMLButtonElement, LiquidButtonProps>(fun
       whileTap={rest.disabled ? undefined : { scale: 0.97 }}
       transition={spring}
       {...rest}
-      {...sheenProps}
+      {...lightProps}
       className={liquidButtonClasses(variant, size, className)}
     >
       {variant === 'glass' ? <span aria-hidden className="liquid-sheen" /> : null}
@@ -216,22 +139,13 @@ export const LiquidButton = forwardRef<HTMLButtonElement, LiquidButtonProps>(fun
 export type LiquidLinkProps = Omit<HTMLMotionProps<'a'>, 'children'> & SharedButtonProps;
 
 export const LiquidLink = forwardRef<HTMLAnchorElement, LiquidLinkProps>(function LiquidLink(
-  {
-    variant = 'primary',
-    size = 'md',
-    className,
-    children,
-    onPointerMove,
-    onPointerEnter,
-    onPointerLeave,
-    ...rest
-  },
+  { variant = 'primary', size = 'md', className, children, onPointerEnter, onPointerLeave, ...rest },
   ref,
 ) {
-  const sheenProps = useLiquidSheen<HTMLAnchorElement>(
+  const lightProps = usePointerLight<HTMLAnchorElement>(
     ref,
-    { onPointerMove, onPointerEnter, onPointerLeave },
-    variant === 'glass',
+    { onPointerEnter, onPointerLeave },
+    { light: variant === 'glass' },
   );
 
   return (
@@ -240,7 +154,7 @@ export const LiquidLink = forwardRef<HTMLAnchorElement, LiquidLinkProps>(functio
       whileTap={{ scale: 0.97 }}
       transition={spring}
       {...rest}
-      {...sheenProps}
+      {...lightProps}
       className={liquidButtonClasses(variant, size, className)}
     >
       {variant === 'glass' ? <span aria-hidden className="liquid-sheen" /> : null}

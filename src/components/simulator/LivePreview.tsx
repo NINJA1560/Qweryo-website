@@ -1,7 +1,7 @@
 import { IconAntennaBars5, IconBattery3, IconLock, IconRefresh, IconWifi } from '@tabler/icons-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
-import { LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn } from '@/lib/cn';
 import { BlogPreview } from './BlogPreview';
@@ -94,7 +94,7 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
       : `הפוסט העדכני באתר: ${state.posts[0]?.title ?? ''}.`;
 
   return (
-    <LiquidSurface
+    <LiquidGlassSurface
       sheen={false}
       className={cn(
         'flex h-[540px] flex-col overflow-hidden rounded-[30px] p-3 sm:h-[660px] sm:p-4 lg:h-full lg:min-h-[680px]',
@@ -157,6 +157,6 @@ export function LivePreview({ state, visitors, className }: LivePreviewProps) {
           )}
         </AnimatePresence>
       </div>
-    </LiquidSurface>
+    </LiquidGlassSurface>
   );
 }

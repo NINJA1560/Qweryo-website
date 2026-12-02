@@ -2,14 +2,15 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { ArrowLeft, Menu, X } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 import { QweryoLogo } from '@/components/brand/QweryoLogo';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { cn } from '@/lib/cn';
 import { spring } from '@/lib/motion';
+import { LiquidDock, LiquidDockRail } from './LiquidDock';
 import { navLinks, sectionIds } from './navigation';
 
-/** Detached floating Liquid Glass navbar. */
+/** Detached floating navbar: a Liquid Glass dock with a rail of micro-dots behind its links. */
 export function SiteHeader() {
   const scrollTo = useScrollToSection();
   const active = useActiveSection(sectionIds);
@@ -27,13 +28,13 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-5 z-50 px-4 sm:px-6">
-      <LiquidSurface
+      <LiquidDock
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ ...spring, delay: 0.15 }}
         className={cn(
           'mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full ps-4 pe-2 transition-[background-color,box-shadow] duration-500 sm:ps-5',
-          scrolled && 'bg-[rgb(12_16_24/0.62)] shadow-[inset_0_1px_1px_rgb(255_255_255/0.22),0_24px_48px_-18px_rgb(0_0_0/0.85)]',
+          scrolled && 'bg-[rgb(12_16_24/0.62)] [--lg-drop:0_24px_48px_-18px_rgb(0_0_0/0.85)]',
         )}
       >
         <a
@@ -45,39 +46,42 @@ export function SiteHeader() {
           <QweryoLogo size={34} wordmarkClassName="max-[359px]:hidden" />
         </a>
 
-        <nav aria-label="ניווט ראשי" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = active === link.id;
-              return (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    onClick={go(link.id)}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={cn(
-                      'relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors duration-300 xl:px-4',
-                      isActive ? 'text-white' : 'text-white/60 hover:text-white',
-                    )}
-                  >
-                    {isActive ? (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        transition={spring}
-                        className="absolute inset-0 rounded-full bg-white/[0.1] shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_0_0_1px_rgb(255_255_255/0.1)]"
-                      />
-                    ) : null}
-                    <span
-                      lang={link.latin ? 'en' : undefined}
-                      className={cn('relative z-10', link.latin && 'font-brand tracking-[-0.01em]')}
+        <nav aria-label="ניווט ראשי" className="hidden self-stretch lg:block">
+          <LiquidDockRail className="flex h-full items-center">
+            <ul className="relative flex items-center gap-1">
+              {navLinks.map((link) => {
+                const isActive = active === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      data-dock-item
+                      href={`#${link.id}`}
+                      onClick={go(link.id)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={cn(
+                        'relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors duration-300 xl:px-4',
+                        isActive ? 'text-white' : 'text-white/60 hover:text-white',
+                      )}
                     >
-                      {link.label}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                      {isActive ? (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          transition={spring}
+                          className="absolute inset-0 rounded-full bg-white/[0.1] shadow-[inset_0_1px_1px_rgb(255_255_255/0.25),0_0_0_1px_rgb(255_255_255/0.1)]"
+                        />
+                      ) : null}
+                      <span
+                        lang={link.latin ? 'en' : undefined}
+                        className={cn('relative z-10', link.latin && 'font-brand tracking-[-0.01em]')}
+                      >
+                        {link.label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </LiquidDockRail>
         </nav>
 
         <div className="flex items-center gap-1.5">
@@ -96,13 +100,14 @@ export function SiteHeader() {
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
-      </LiquidSurface>
+      </LiquidDock>
 
       <AnimatePresence>
         {menuOpen ? (
-          <LiquidSurface
+          <LiquidGlassSurface
             id="mobile-menu"
             key="mobile-menu"
+            zone="dock"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -127,7 +132,7 @@ export function SiteHeader() {
                 ))}
               </ul>
             </nav>
-          </LiquidSurface>
+          </LiquidGlassSurface>
         ) : null}
       </AnimatePresence>
     </header>

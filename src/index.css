@@ -12,6 +12,8 @@
   --color-brand-green: #5ac15a;
   --color-pearl: #f8fafc;
   --color-ink: #0b0d12;
+  /* Electric lime: active focal energy only (lit dots, magnifier rings). Mirrors mechanical.focal. */
+  --color-focal: #b8ff3b;
 
   --font-sans: "Heebo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-display: "Rubik", "Heebo", ui-sans-serif, system-ui, sans-serif;
@@ -21,7 +23,41 @@
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Cursor position inside a glass element, written by usePointerLight. Registered as non-inherited
+   so a mouse move restyles only the layers that opt in with `inherit`, never the whole subtree. */
+@property --mouse-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --mouse-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer base {
+  :root {
+    --lg-blur: 16px;
+    --lg-specular: rgb(255 255 255 / 0.85);
+    /* Light falls from the top-start corner, so its direction mirrors with the page. */
+    --lg-light: 1;
+    --lg-rim-angle: 135deg;
+  }
+
+  html[dir="rtl"] {
+    --lg-light: -1;
+    --lg-rim-angle: 225deg;
+  }
+
+  /* Touch devices get a lighter blur. */
+  @media (pointer: coarse) {
+    :root {
+      --lg-blur: 10px;
+    }
+  }
+
   html {
     background-color: var(--color-obsidian);
     color: var(--color-pearl);
@@ -64,24 +100,42 @@
 /*  Apple Liquid Glass — dark material                                  */
 /* ------------------------------------------------------------------ */
 @layer components {
-  /* Frosted translucency, luminous rim, inner top highlight, deep optical shadow. */
+  /*
+   * Thick curved glass. --lg-inner stacks the inner shadows: a thin bright specular line on the top
+   * and start edges with a soft bloom under it, and a dark depth edge along the bottom.
+   * --lg-drop is the optical shadow; override either variable instead of the whole box-shadow.
+   */
   .liquid-surface {
+    --lg-inner:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset calc(var(--lg-light) * 1px) 0 0 rgb(255 255 255 / 0.12),
+      inset 0 14px 20px -18px rgb(255 255 255 / 0.2),
+      inset 0 -1px 0 rgb(0 0 0 / 0.4),
+      inset 0 -18px 24px -20px rgb(0 0 0 / 0.5);
+    --lg-drop: 0 24px 48px -16px rgb(0 0 0 / 0.65);
     position: relative;
     isolation: isolate;
     background-color: rgb(255 255 255 / 0.06);
     border: 1px solid rgb(255 255 255 / 0.12);
-    box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.22),
-      0 24px 48px -16px rgb(0 0 0 / 0.65);
+    box-shadow: var(--lg-inner), var(--lg-drop);
   }
 
-  /* Heavy optical blur — budgeted: never nest one .liquid-blur inside another. */
+  /* Optical blur, budgeted: never nest one .liquid-blur inside another. */
   .liquid-blur {
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+    backdrop-filter: blur(var(--lg-blur)) saturate(180%);
   }
 
-  /* Diagonal 1px specular rim. */
+  /* Large shells laid over the page grid drop the blur on touch devices and use a denser fill. */
+  @media (pointer: coarse) {
+    .liquid-touch-solid {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: rgb(12 16 24 / 0.8);
+    }
+  }
+
+  /* Diagonal 1px specular rim, brightest at the top-start corner. */
   .liquid-surface::before {
     content: "";
     position: absolute;
@@ -90,9 +144,9 @@
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(
-      135deg,
-      rgb(255 255 255 / 0.32) 0%,
-      rgb(255 255 255 / 0.06) 32%,
+      var(--lg-rim-angle),
+      rgb(255 255 255 / 0.4) 0%,
+      rgb(255 255 255 / 0.07) 32%,
       rgb(255 255 255 / 0.02) 62%,
       rgb(255 255 255 / 0.16) 100%
     );
@@ -107,8 +161,10 @@
     pointer-events: none;
   }
 
-  /* Pointer-lit rim light (--mx / --my / --sheen) — neutral, no neon. */
+  /* Specular border highlight that follows the cursor (--mouse-x / --mouse-y / --sheen). Cool white only. */
   .liquid-surface::after {
+    --mouse-x: inherit;
+    --mouse-y: inherit;
     content: "";
     position: absolute;
     inset: -1px;
@@ -116,10 +172,10 @@
     border-radius: inherit;
     padding: 1px;
     background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.5),
-      rgb(108 178 240 / 0.22) 40%,
-      rgb(108 178 240 / 0) 72%
+      260px circle at var(--mouse-x) var(--mouse-y),
+      var(--lg-specular),
+      rgb(255 255 255 / 0.24) 40%,
+      rgb(255 255 255 / 0) 72%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -134,16 +190,18 @@
     pointer-events: none;
   }
 
-  /* Interior light sheen following pointer / touch. */
+  /* Interior light that follows the cursor. */
   .liquid-sheen {
+    --mouse-x: inherit;
+    --mouse-y: inherit;
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(
-      440px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.11),
+      440px circle at var(--mouse-x) var(--mouse-y),
+      rgb(255 255 255 / 0.1),
       rgb(255 255 255 / 0) 46%
     );
     opacity: var(--sheen, 0);
@@ -155,7 +213,8 @@
     background-color: rgb(255 255 255 / 0.05);
     border: 1px solid rgb(255 255 255 / 0.1);
     box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      inset 0 -1px 0 rgb(0 0 0 / 0.3),
       0 12px 28px -18px rgb(0 0 0 / 0.8);
   }
 
@@ -163,7 +222,7 @@
   .liquid-rim-brand::before {
     padding: 1px;
     background: linear-gradient(
-      135deg,
+      var(--lg-rim-angle),
       rgb(108 178 240 / 0.75),
       rgb(255 255 255 / 0.14) 50%,
       rgb(108 178 240 / 0.4)
@@ -176,6 +235,171 @@
       linear-gradient(to right, rgb(43 136 216 / 0.13) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(43 136 216 / 0.13) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /*  Mechanical precision under the glass                             */
+  /* ---------------------------------------------------------------- */
+
+  /*
+   * Dock rail: a track of micro-dots in the dock's back layer. LiquidDockRail sets --e (0–1) on the
+   * dots behind the hovered item, so they swell and light up; --f tints the middle ones lime and
+   * --d staggers them outwards from the item's centre.
+   */
+  .dock-rail {
+    position: absolute;
+    inset-inline: -1.25rem;
+    bottom: 0.25rem;
+    height: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .dock-rail > span {
+    flex: none;
+    width: 2px;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-focal) calc(var(--f, 0) * 100%), white);
+    opacity: calc(0.18 + var(--e, 0) * 0.72);
+    transform: scale(calc(1 + var(--e, 0) * 1.2));
+    transition:
+      transform 0.5s var(--ease-liquid),
+      opacity 0.5s var(--ease-liquid),
+      background-color 0.5s var(--ease-liquid);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /*
+   * Portfolio card, bottom layer: a dark perforated plate. The lit copy paints a radial light
+   * centred on the cursor through the same dot mask, so only the dots under the pointer glow:
+   * lime at the core, cool white around it.
+   */
+  .portfolio-plate {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(0 0 0 / 0.55) 1px, transparent 1.7px);
+    background-size: 18px 18px;
+  }
+
+  .portfolio-plate-lit {
+    --mouse-x: inherit;
+    --mouse-y: inherit;
+    background-image: radial-gradient(
+      160px circle at var(--mouse-x) var(--mouse-y),
+      color-mix(in srgb, var(--color-focal) 78%, white) 0%,
+      color-mix(in srgb, var(--color-focal) 78%, white) 9%,
+      var(--lg-specular) 28%,
+      rgb(255 255 255 / 0.3) 58%,
+      rgb(255 255 255 / 0) 100%
+    );
+    background-size: auto;
+    -webkit-mask-image: radial-gradient(circle, #000 1.2px, transparent 1.9px);
+    -webkit-mask-size: 18px 18px;
+    mask-image: radial-gradient(circle, #000 1.2px, transparent 1.9px);
+    mask-size: 18px 18px;
+    /* Capped well below the text's brightness, so copy stays readable over the lit dots. */
+    opacity: calc(var(--sheen, 0) * 0.62);
+    transition: opacity 0.5s var(--ease-liquid);
+  }
+
+  /* Portfolio card, top layer: the glass shell. Its gloss and inner shadows sit above the plate. */
+  .portfolio-card {
+    box-shadow: var(--lg-drop);
+  }
+
+  .portfolio-shell {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(var(--lg-rim-angle), rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 42%);
+    box-shadow: var(--lg-inner);
+  }
+
+  /* A faint reflection that crosses the whole shell, screenshot included. */
+  .portfolio-glare {
+    --mouse-x: inherit;
+    --mouse-y: inherit;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--mouse-x) var(--mouse-y),
+      rgb(255 255 255 / 0.07),
+      rgb(255 255 255 / 0) 60%
+    );
+    opacity: var(--sheen, 0);
+    transition: opacity 0.5s var(--ease-liquid);
+  }
+
+  /*
+   * Magnifier droplet: a clear lens that follows the cursor inside a LiquidMagnifierZone. No blur,
+   * so the text and the grid rings under it stay sharp; it only lifts the light a little.
+   */
+  .liquid-droplet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    background:
+      radial-gradient(circle at calc(50% - var(--lg-light) * 20%) 22%, rgb(255 255 255 / 0.13), transparent 46%),
+      radial-gradient(circle at calc(50% + var(--lg-light) * 16%) 84%, rgb(255 255 255 / 0.06), transparent 40%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset calc(var(--lg-light) * 2px) 3px 6px -2px rgb(255 255 255 / 0.26),
+      inset 0 -1px 0 rgb(0 0 0 / 0.45),
+      inset calc(var(--lg-light) * -4px) -10px 18px -10px rgb(0 0 0 / 0.55),
+      0 22px 44px -22px rgb(0 0 0 / 0.85);
+    -webkit-backdrop-filter: brightness(1.12) saturate(180%);
+    backdrop-filter: brightness(1.12) saturate(180%);
+  }
+
+  /* The droplet's crisp specular rim. */
+  .liquid-droplet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      var(--lg-rim-angle),
+      var(--lg-specular) 0%,
+      rgb(255 255 255 / 0.22) 30%,
+      rgb(255 255 255 / 0.06) 62%,
+      rgb(255 255 255 / 0.4) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* Reduced motion: the rail still lights up behind the item, without swelling or staggering. */
+  @media (prefers-reduced-motion: reduce) {
+    .dock-rail > span {
+      transform: none;
+      transition-delay: 0s;
+    }
   }
 }
 
@@ -213,13 +437,15 @@
 
 /* Pointer-tracked caustic shimmer for the solid (primary) button. */
 .liquid-sheen-primary {
+  --mouse-x: inherit;
+  --mouse-y: inherit;
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
   background: radial-gradient(
-    220px circle at var(--mx, 50%) var(--my, 50%),
+    220px circle at var(--mouse-x) var(--mouse-y),
     rgb(43 136 216 / 0.16),
     transparent 65%
   );

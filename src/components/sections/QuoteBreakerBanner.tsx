@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import Balancer from 'react-wrap-balancer';
-import { LiquidButton, LiquidSurface } from '@/components/ui/LiquidGlass';
+import { LiquidButton, LiquidGlassSurface } from '@/components/ui/LiquidGlass';
 import { Reveal } from '@/components/ui/Reveal';
 import { BANNER_MARKET_QUOTE, computeSavings, SAVINGS_CALCULATOR_ID } from '@/data/savings';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
@@ -19,7 +19,7 @@ export function QuoteBreakerBanner() {
   return (
     <Reveal className="relative">
 
-      <LiquidSurface
+      <LiquidGlassSurface
         aria-labelledby="quote-breaker-title"
         role="region"
         className="rounded-3xl p-6 sm:p-8 lg:p-10"
@@ -76,7 +76,7 @@ export function QuoteBreakerBanner() {
             </LiquidButton>
           </div>
         </div>
-      </LiquidSurface>
+      </LiquidGlassSurface>
     </Reveal>
   );
 }
