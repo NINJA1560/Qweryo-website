@@ -1,0 +1,759 @@
+/*
+ * Font Lab styles (dev only).
+ *
+ * Plain CSS on purpose. Tailwind scans every source file, dev-only ones included, so utilities used
+ * only by the lab would be written into the production stylesheet. This file is imported by the
+ * lab's entry, which a production build never reaches.
+ */
+
+/* The lab's own controls use the system font: they must hold still while the fonts under them change. */
+.fl-ui {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.fl-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Today's fonts have no letter. */
+.fl-letter:empty::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.55);
+}
+
+.fl-status {
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.fl-status:empty {
+  display: none;
+}
+
+.fl-status[data-tone="warning"] {
+  color: var(--color-brand-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Switcher (on the site)                                             */
+/* ------------------------------------------------------------------ */
+
+.fl-switcher {
+  position: fixed;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: 1rem;
+  /* Over the page and the magnifier droplet (40), under the navbar and its menu (50). */
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  /* The navbar ends 84px from the top. The panel always stops 16px short of it. */
+  max-height: calc(100dvh - 7.25rem);
+  border-radius: 22px;
+  background-color: rgb(12 16 24 / 0.72);
+}
+
+.fl-switcher[data-open="true"] {
+  width: min(21rem, calc(100vw - 2rem));
+}
+
+.fl-toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 21px;
+  color: #fff;
+  font-weight: 600;
+  text-align: start;
+}
+
+.fl-toggle:focus-visible,
+.fl-option:focus-visible {
+  outline-offset: -3px;
+}
+
+.fl-toggle-current {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.6);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-toggle svg {
+  flex: none;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.fl-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.fl-panel[hidden] {
+  display: none;
+}
+
+.fl-options {
+  display: grid;
+  gap: 2px;
+  min-height: 0;
+  padding: 0.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.fl-option {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border-radius: 14px;
+  text-align: start;
+  transition: background-color 0.2s;
+}
+
+.fl-option:hover {
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+/* Same material as the navbar's active pill. */
+.fl-option[aria-pressed="true"] {
+  background-color: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.25),
+    0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.fl-option-name {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+}
+
+.fl-option-families {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.fl-option svg {
+  margin-top: 0.375rem;
+  color: var(--color-brand-green);
+}
+
+.fl-switcher .fl-status {
+  margin: 0;
+  padding: 0.125rem 1rem 0.5rem;
+}
+
+.fl-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.fl-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.fl-action:hover {
+  background-color: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Specimen page: its own chrome                                      */
+/* ------------------------------------------------------------------ */
+
+.fl-page {
+  min-height: 100dvh;
+  padding-bottom: 6rem;
+}
+
+.fl-wrap {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+
+.fl-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  background-color: var(--color-obsidian-raised);
+}
+
+.fl-bar .fl-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 3.5rem;
+  padding-block: 0.5rem;
+}
+
+.fl-bar-title {
+  margin-inline-end: auto;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fl-jump {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.fl-jump a {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  padding: 0.25rem;
+  transition: background-color 0.2s;
+}
+
+.fl-jump a:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.fl-intro {
+  padding-block: 3rem 2rem;
+}
+
+.fl-intro h1 {
+  color: #fff;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fl-intro p {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.fl-intro p + p {
+  color: rgb(255 255 255 / 0.6);
+  font-size: 14px;
+}
+
+.fl-section-title {
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* At a glance: one line per pairing. */
+.fl-glance {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 20px;
+  background-color: var(--color-obsidian-raised);
+}
+
+.fl-glance-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  transition: background-color 0.2s;
+}
+
+.fl-glance-row + .fl-glance-row {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.fl-glance-row:hover {
+  background-color: rgb(255 255 255 / 0.04);
+}
+
+.fl-glance-row:first-child {
+  border-start-start-radius: 19px;
+  border-start-end-radius: 19px;
+}
+
+.fl-glance-row:last-child {
+  border-end-start-radius: 19px;
+  border-end-end-radius: 19px;
+}
+
+.fl-glance-row:focus-visible {
+  outline-offset: -3px;
+}
+
+.fl-glance-name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.fl-glance-he,
+.fl-glance-en,
+.fl-glance-mono {
+  line-height: 1.25;
+}
+
+.fl-glance-he {
+  font-family: var(--font-he-display);
+  font-size: clamp(1.125rem, 1.85vw, 1.625rem);
+  font-weight: var(--fl-heading-weight);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.fl-glance-en {
+  font-family: var(--font-en-display);
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: var(--fl-en-weight);
+  color: #fff;
+  text-align: end;
+}
+
+.fl-glance-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: var(--fl-mono-weight);
+  color: rgb(255 255 255 / 0.72);
+  text-align: end;
+}
+
+/*
+ * Wide screens: one line per pairing. The columns are fixed sizes, not content sizes, because every
+ * row is its own grid and they must line up. Narrow screens stack the samples and let them wrap.
+ */
+@media (min-width: 64rem) {
+  .fl-glance-row {
+    grid-template-columns: 13rem minmax(0, 1fr) 17rem 12rem;
+    gap: 1.5rem;
+  }
+
+  .fl-glance-he,
+  .fl-glance-en,
+  .fl-glance-mono {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.fl-preset {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  scroll-margin-top: 4.5rem;
+}
+
+.fl-preset-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.fl-preset-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fl-roles {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.125rem 1rem;
+  margin-top: 0.875rem;
+  font-size: 13px;
+}
+
+/* Each dt/dd pair is wrapped in a div, which steps out of the way of the grid. */
+.fl-roles > div {
+  display: contents;
+}
+
+.fl-roles dt {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.fl-roles dd {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.fl-preset-head .fl-status {
+  margin-top: 0.75rem;
+}
+
+.fl-apply,
+.fl-active {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fl-apply {
+  background-color: var(--color-pearl);
+  color: var(--color-ink);
+  transition: background-color 0.2s;
+}
+
+.fl-apply:hover {
+  background-color: #fff;
+}
+
+.fl-active {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+.fl-active svg {
+  color: var(--color-brand-green);
+}
+
+/* The two views of one pairing: a wide frame and a 390px one. */
+.fl-frames {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 72rem) {
+  .fl-frames {
+    grid-template-columns: minmax(0, 1fr) 390px;
+  }
+}
+
+.fl-frame {
+  min-width: 0;
+}
+
+.fl-frame[data-view="mobile"] {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* On a phone the wide frame would be exactly as narrow as the mobile one. */
+@media (max-width: 47.99rem) {
+  .fl-frame[data-view="desktop"] {
+    display: none;
+  }
+}
+
+.fl-frame-label {
+  margin-bottom: 0.5rem;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.fl-frame-body {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 28px;
+  background-color: var(--color-obsidian-raised);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Specimen page: the sample itself                                   */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Everything below reads the four font roles, which each pairing sets on its own wrapper. The type
+ * rules are the ones from the brief: heavy tight Hebrew headings, light airy body, tracked English
+ * overlines, mono for indices and tags. They are shown here only; the site keeps its own styles.
+ */
+.fl-sample {
+  container-type: inline-size;
+  padding: 2rem 1rem;
+  font-family: var(--font-he-body);
+}
+
+.fl-frame[data-view="desktop"] .fl-sample {
+  padding: 2.5rem;
+}
+
+.fl-sample-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.fl-sample-text {
+  min-width: 0;
+}
+
+.fl-overline {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-en-display);
+  font-size: 0.75rem;
+  font-weight: var(--fl-overline-weight);
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-soft);
+}
+
+.fl-index {
+  font-family: var(--font-mono);
+  font-weight: var(--fl-mono-weight);
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.fl-headline {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-he-display);
+  font-size: 2.35rem;
+  font-weight: var(--fl-heading-weight);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.fl-headline-sub {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.78em;
+  line-height: 1.12;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.fl-body {
+  max-width: 36rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: var(--fl-body-weight);
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.fl-nums {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fl-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.fl-en {
+  margin-top: 2.75rem;
+  font-family: var(--font-en-display);
+  font-size: 2rem;
+  font-weight: var(--fl-en-weight);
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: #fff;
+  text-align: end;
+}
+
+.fl-accent {
+  font-family: var(--fl-en-accent, var(--font-en-display));
+}
+
+/* A serif accent runs small next to a grotesque, so it gets a little more size. */
+.fl-preset[data-accent] .fl-accent {
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.fl-marquee {
+  margin-top: 2.75rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Two identical groups side by side; sliding by half the track loops without a seam. */
+.fl-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fl-marquee 36s linear infinite;
+}
+
+.fl-marquee[data-paused="true"] .fl-marquee-track {
+  animation-play-state: paused;
+}
+
+.fl-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2.5rem;
+  padding-inline-end: 2.5rem;
+}
+
+.fl-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* A drawn separator, so no pairing is judged by a glyph it may not have. */
+.fl-marquee-item::after {
+  content: "";
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.3);
+}
+
+.fl-marquee-item [lang="he"] {
+  font-family: var(--font-he-display);
+  font-weight: var(--fl-heading-weight);
+}
+
+/* Latin display type keeps its own spacing: the -0.02em rule is for the Hebrew headings. */
+.fl-marquee-item [lang="en"] {
+  font-family: var(--font-en-display);
+  font-weight: var(--fl-en-weight);
+  letter-spacing: 0;
+}
+
+/* Hebrew reads right to left, so the line travels to the right. */
+@keyframes fl-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-marquee-track {
+    animation: none;
+  }
+}
+
+.fl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--fl-mono-weight);
+  line-height: 1.2;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.fl-tags li {
+  padding: 0.4375rem 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 8px;
+}
+
+.fl-card {
+  min-width: 0;
+  max-width: 34rem;
+}
+
+/* A frame wide enough for desktop sizes. */
+@container (min-width: 36rem) {
+  .fl-headline {
+    font-size: 3.35rem;
+  }
+
+  .fl-body {
+    font-size: 1.25rem;
+  }
+
+  .fl-actions {
+    flex-direction: row;
+  }
+
+  .fl-en {
+    font-size: 2.75rem;
+  }
+
+  .fl-marquee-item {
+    font-size: 2.5rem;
+  }
+}
+
+/* And wide enough to put the card beside the text. */
+@container (min-width: 68rem) {
+  .fl-sample-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: start;
+  }
+}

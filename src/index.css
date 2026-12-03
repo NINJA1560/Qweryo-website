@@ -15,12 +15,31 @@
   /* Electric lime: active focal energy only (lit dots, magnifier rings). Mirrors mechanical.focal. */
   --color-focal: #b8ff3b;
 
-  --font-sans: "Heebo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-display: "Rubik", "Heebo", ui-sans-serif, system-ui, sans-serif;
-  --font-brand: "Plus Jakarta Sans", "Heebo", ui-sans-serif, system-ui, sans-serif;
+  /* The mono font role (the other three roles are below). Today: the system's own mono. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-hand: "Amatic SC", "Heebo", cursive;
 
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Font roles: Hebrew headings, Hebrew body and Latin display, plus --font-mono above. Components keep
+ * using font-display, font-sans and font-brand. `inline` makes those utilities read the role on the
+ * element itself (font-family: var(--font-he-display)), so a role can be swapped on :root or on any
+ * wrapper. Without it they would read a copy that was resolved once, on :root.
+ */
+@theme inline {
+  --font-display: var(--font-he-display);
+  --font-sans: var(--font-he-body);
+  --font-brand: var(--font-en-display);
+}
+
+@layer base {
+  :root {
+    --font-he-display: "Rubik", "Heebo", ui-sans-serif, system-ui, sans-serif;
+    --font-he-body: "Heebo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-en-display: "Plus Jakarta Sans", "Heebo", ui-sans-serif, system-ui, sans-serif;
+  }
 }
 
 /* Cursor position inside a glass element, written by usePointerLight. Registered as non-inherited

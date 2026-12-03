@@ -148,6 +148,20 @@ framer-motion · lenis · Phosphor / Lucide / Tabler icons · @number-flow/react
 react-wrap-balancer · clsx + tailwind-merge (`cn()`). No 3D runtime is installed on this site; the arsenal
 skill documents the React-18-compatible versions if one is ever added.
 
+## Fonts
+
+- **Four roles in `src/index.css`:** `--font-he-display` (Hebrew headings, today Rubik), `--font-he-body`
+  (Heebo), `--font-en-display` (Latin brand text, Plus Jakarta Sans) and `--font-mono` (the system's mono;
+  nothing on the site uses it yet). Components keep using `font-display`, `font-sans` and `font-brand`, which
+  read those roles. `--font-hand` (Amatic SC) stands apart. The families load from the one Google Fonts link in
+  `index.html`.
+- **Font Lab, dev only** (`src/dev/font-lab/`, loaded from `src/main.tsx` behind `import.meta.env.DEV`): a
+  floating "גופנים" switcher on the site and a `/font-lab` specimen page for trying five candidate pairings.
+  None of it reaches production: no code, no font request. Today's fonts stay the default until the founder
+  picks a pairing. Then follow "Lock a pairing" in `src/dev/font-lab/README.md` and delete the folder.
+- The specimen page's marquee, English overline and mono tags are samples for judging the typefaces. They are
+  not part of the site and must not be added to it (see "Human-built feel").
+
 ## Page structure
 
 | # | Section (id) | Files |
