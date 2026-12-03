@@ -56,7 +56,9 @@ The founder asked for a site that looks like a person built it, not an AI. Keep 
   style demo), never a repeating pattern.
 - **Quiet motion.** `ui/Reveal.tsx` fades in (no slide-up choreography), a little scroll parallax on photos,
   no autoplaying demos, no looping animations. The page grid, the dock rail and the card plates only answer
-  the cursor (or the scroll position on touch); nothing plays by itself.
+  the cursor (or the scroll position on touch); nothing plays by itself. The portfolio covers follow the same
+  rule: each holds a six-second screen recording of the live site that plays only while the mouse is on the
+  card (on touch, while the cover rests in the middle of the screen) and then fades back to a still.
 
 ## Flagship rule — QWER Control (10,000 ₪+)
 
@@ -155,7 +157,7 @@ skill documents the React-18-compatible versions if one is ever added.
 | — | Hero: founder byline in a glass panel + real work (`top`) | `sections/Hero.tsx`, `showcase/RealWorkStack.tsx`, `founder/FounderAvatar.tsx` |
 | 01 | היתרון שלנו (`advantage`), the magnifier zone | `sections/AdvantageSection.tsx`, `mechanical/LiquidMagnifierZone.tsx` |
 | 02 | QWER Control simulator (`control`) | `sections/QwerControlSection.tsx`, `simulator/*` |
-| 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/LiquidPortfolioCard.tsx`, `portfolio/ProjectCover.tsx`, `data/projects.ts` |
+| 03 | תיק עבודות (`work`) | `sections/PortfolioSection.tsx`, `portfolio/LiquidPortfolioCard.tsx`, `portfolio/ProjectCover.tsx`, `portfolio/CoverRecording.tsx`, `data/projects.ts` |
 | 04 | מי עומד מאחורי קווריו? (`founder`) | `sections/FounderSection.tsx`, `founder/FounderPortrait.tsx` |
 | — | Quote-breaker banner + savings calculator (`savings`) | `sections/SavingsSection.tsx`, `QuoteBreakerBanner.tsx`, `GlassSavingsCalculator.tsx`, `data/savings.ts` |
 | — | Inquiry / contact (`contact`) | `sections/ContactSection.tsx`, `pricing/InquiryCard.tsx` |
@@ -189,8 +191,32 @@ names are spelled "טוקאר". No empty "coming soon" boxes on the page.
    as a 1600×900 WebP (current files: `tokar.webp`, `moreshet.webp`). The browser frame in `ProjectCover` is
    `aspect-video`, so a 16:9 shot shows uncropped.
 2. Append a new object to `projects` with `title`, `url`, `category`, a short human-story `description`,
-   three `proof` pills, `screenshotUrl`, `accent` and `coverStyle`.
+   three `proof` pills, `screenshotUrl`, `accent` and `coverStyle`. A `recording` is optional (see below).
 3. Commit → CI → Vercel redeploys. If a screenshot fails to load, a clean UI preview renders (never a broken image).
+
+### Screen recordings (`public/portfolio/`, `portfolio/CoverRecording.tsx`)
+
+A project may carry a `recording`: a silent six-second scroll-through of the live site, played inside its
+portfolio card. The hero stack keeps the still screenshots. Without a `recording`, or if its poster fails to
+load, the card shows the screenshot.
+
+- **Files:** `<id>.webm` (VP9), `<id>.mp4` (H.264 High, `yuv420p`, faststart) and `<id>-poster.webp`, all
+  1280×800 (the card's media box is 16:10 for that reason). 30fps, no audio track, tagged BT.709 with the sRGB
+  curve so the video's colours match the poster. Budget: 2.5 MB per video, 150 kB per poster.
+- **One picture at both ends.** The recording opens on the poster's exact frame and dissolves back into it at
+  the end, so the loop has no seam and the fade from poster to video is invisible.
+- **Loading:** the page fetches only the poster (`<img loading="lazy">`). The `<video preload="none">` is created
+  the first time it is needed, so a visitor who never reaches a card downloads no video.
+- **Desktop:** plays while the mouse is on the card, fades back to the poster and rewinds on leave.
+- **Touch (`pointer: coarse`):** plays only after the cover has rested in the middle band of the viewport for
+  350ms (IntersectionObserver), and stops when it leaves. Never with Android's Data Saver.
+- **Reduced motion:** poster only.
+- **How they were made** (a one-off script, not kept in the repo): Playwright `recordVideo` at 1280×800 over
+  the live site, filmed in slow motion. The page ran at a twelfth of its speed (CSS animations too, through the
+  DevTools animation playback rate) while a script scrolled it one delivered frame at a time along an eased path
+  that pauses on a key section. Every frame rested on screen and one capture per rest was kept. Then ffmpeg: the
+  closing dissolve, BT.601 to BT.709, two-pass VP9 and x264. Filmed in real time, a heavy page drops frames and
+  the scroll stutters. To redo one, keep the size, the length and the first frame.
 
 ## Founder portrait
 

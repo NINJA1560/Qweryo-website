@@ -2,6 +2,7 @@ import { IconLock } from '@tabler/icons-react';
 import { useState } from 'react';
 import { displayDomain, type Project } from '@/data/projects';
 import { cn } from '@/lib/cn';
+import { CoverRecording } from './CoverRecording';
 
 const accentHex = {
   blue: { solid: '#2B88D8', soft: 'rgb(43 136 216 / 0.22)', faint: 'rgb(43 136 216 / 0.1)' },
@@ -103,9 +104,20 @@ function StoreMock({ project }: { project: Project }) {
 }
 
 /** Browser-framed cover: the real screenshot when provided, otherwise a branded vector mock. */
-export function ProjectCover({ project, className }: { project: Project; className?: string }) {
+export function ProjectCover({
+  project,
+  className,
+  hovered,
+}: {
+  project: Project;
+  className?: string;
+  /** The surrounding card's hover state. Passing it lets the cover play the project's screen recording. */
+  hovered?: boolean;
+}) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
   const showImage = Boolean(project.screenshotUrl) && !imageFailed;
+  const recording = hovered === undefined || posterFailed ? undefined : project.recording;
   const domain = displayDomain(project.url);
 
   return (
@@ -128,25 +140,29 @@ export function ProjectCover({ project, className }: { project: Project; classNa
         </span>
         <span className="w-[30px]" />
       </div>
-      {/* 16:9, the shape of a full-width desktop screenshot, so the real site shows uncropped. */}
-      <div className="aspect-video">
-        {showImage ? (
-          <img
-            src={project.screenshotUrl}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={() => setImageFailed(true)}
-            className="size-full object-cover object-right-top"
-          />
-        ) : project.coverStyle === 'engineering' ? (
-          <EngineeringMock project={project} />
-        ) : project.coverStyle === 'community' ? (
-          <CommunityMock project={project} />
-        ) : (
-          <StoreMock project={project} />
-        )}
-      </div>
+      {recording ? (
+        <CoverRecording recording={recording} hovered={hovered === true} onPosterError={() => setPosterFailed(true)} />
+      ) : (
+        /* 16:9, the shape of a full-width desktop screenshot, so the real site shows uncropped. */
+        <div className="aspect-video">
+          {showImage ? (
+            <img
+              src={project.screenshotUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              onError={() => setImageFailed(true)}
+              className="size-full object-cover object-right-top"
+            />
+          ) : project.coverStyle === 'engineering' ? (
+            <EngineeringMock project={project} />
+          ) : project.coverStyle === 'community' ? (
+            <CommunityMock project={project} />
+          ) : (
+            <StoreMock project={project} />
+          )}
+        </div>
+      )}
     </div>
   );
 }

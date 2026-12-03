@@ -7,11 +7,22 @@
  *   3. Commit — CI checks the build and Vercel redeploys automatically.
  *
  * If a screenshot is missing or fails to load, a clean UI preview renders instead (never a broken image).
+ * A screen recording is optional: without `recording` the portfolio card shows the screenshot.
  */
 import type { BrandColorKey } from '@/config/brand';
 
 /** Fallback preview style used when the screenshot can't be shown. */
 export type CoverStyle = 'engineering' | 'community' | 'store';
+
+/** A short silent scroll-through of the live site, 1280×800, played inside the portfolio card. */
+export interface ScreenRecording {
+  /** Still shown until the recording plays: the same frame the recording opens on. */
+  poster: string;
+  /** VP9, for every browser that plays WebM. */
+  webm: string;
+  /** H.264, for the rest. */
+  mp4: string;
+}
 
 export interface Project {
   /** Unique, URL-safe id. */
@@ -26,6 +37,8 @@ export interface Project {
   description: string;
   /** Screenshot path under /public, e.g. '/projects/my-site.webp'. */
   screenshotUrl: string;
+  /** Files under /public/portfolio. */
+  recording?: ScreenRecording;
   /** Three short, honest proof points shown as pills. */
   proof: readonly string[];
   /** Brand colour that tints the fallback preview. */
@@ -44,6 +57,11 @@ export const projects: readonly Project[] = [
     description:
       'אתר תדמית וניהול פרויקטים לחברת הנדסה ותשתיות. בנינו אותו מחדש כדי לשדר סמכות מקצועית, להציג פרויקטים בצורה ברורה ולהיטען בשבריר שנייה מכל טלפון.',
     screenshotUrl: '/projects/tokar.webp',
+    recording: {
+      poster: '/portfolio/tokar-engineering-poster.webp',
+      webm: '/portfolio/tokar-engineering.webm',
+      mp4: '/portfolio/tokar-engineering.mp4',
+    },
     proof: ['טעינה מתחת לשנייה', 'מותאם 100% למובייל', 'מקודם בגוגל (SEO)'],
     accent: 'blue',
     coverStyle: 'engineering',
@@ -57,6 +75,11 @@ export const projects: readonly Project[] = [
     description:
       'אתר תוכן וקהילה שנבנה במקביל לטוקאר הנדסה, עם היררכיית מידע נקייה, ניווט פשוט ונוח לכל גיל, ומהירות טעינה גבוהה.',
     screenshotUrl: '/projects/moreshet.webp',
+    recording: {
+      poster: '/portfolio/tokar-moreshet-poster.webp',
+      webm: '/portfolio/tokar-moreshet.webm',
+      mp4: '/portfolio/tokar-moreshet.mp4',
+    },
     proof: ['ממשק נקי ונגיש', 'מהירות שיא', 'חיבור דומיין ותשתית מלאה'],
     accent: 'gold',
     coverStyle: 'community',

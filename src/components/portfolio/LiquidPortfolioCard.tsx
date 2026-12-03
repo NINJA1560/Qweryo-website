@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpLeft, Check } from 'lucide-react';
+import { useState } from 'react';
 import { QwerControlBadge } from '@/components/brand/QwerControlBadge';
 import { Reveal } from '@/components/ui/Reveal';
 import { displayDomain, type Project } from '@/data/projects';
@@ -11,10 +12,12 @@ import { ProjectCover } from './ProjectCover';
  * Portfolio card in two visual layers: a dark perforated plate underneath and a Liquid Glass shell
  * on top. Hovering lights the plate's dots right under the cursor and catches a glint on the glass
  * border, all in CSS (radial masks on --mouse-x / --mouse-y, no canvas). The card claims the 'card'
- * territory, so the page grid rests while it has the pointer.
+ * territory, so the page grid rests while it has the pointer. The hover also plays the project's
+ * screen recording inside the cover.
  */
 export function LiquidPortfolioCard({ project, delay = 0 }: { project: Project; delay?: number }) {
   const domain = displayDomain(project.url);
+  const [hovered, setHovered] = useState(false);
   const lightProps = usePointerLight<HTMLElement>(null, {}, { zone: 'card' });
 
   return (
@@ -22,6 +25,8 @@ export function LiquidPortfolioCard({ project, delay = 0 }: { project: Project; 
       <motion.article
         {...lightProps}
         data-interaction-zone="card"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         whileHover={{ y: -4 }}
         transition={spring}
         className="liquid-surface liquid-blur liquid-touch-solid portfolio-card group flex h-full flex-col rounded-[30px] p-2.5"
@@ -37,7 +42,7 @@ export function LiquidPortfolioCard({ project, delay = 0 }: { project: Project; 
           className="block rounded-[20px] outline-offset-4"
           aria-label={`${project.title}, ${domain} (נפתח בלשונית חדשה)`}
         >
-          <ProjectCover project={project} />
+          <ProjectCover project={project} hovered={hovered} />
         </a>
 
         <div className="flex flex-1 flex-col px-4 pt-6 pb-5 sm:px-5">
